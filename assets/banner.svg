@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="TaxLab VN — Lương, Thuế TNCN và Bảo hiểm">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2f2a"/>
+      <stop offset="0.55" stop-color="#125246"/>
+      <stop offset="1" stop-color="#1a7a63"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cf2d0"/>
+      <stop offset="1" stop-color="#43c7a4"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#7cf2d0" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5ee6c0" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#5ee6c0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" fill="url(#bg)"/>
+  <rect width="1280" height="340" fill="url(#grid)"/>
+  <circle cx="1120" cy="170" r="300" fill="url(#glow)"/>
+
+  <!-- Tax bracket bars -->
+  <g opacity="0.9">
+    <rect x="892" y="188" width="52" height="92" rx="10" fill="url(#bar)"/>
+    <rect x="960" y="150" width="52" height="130" rx="10" fill="url(#bar)"/>
+    <rect x="1028" y="112" width="52" height="168" rx="10" fill="url(#bar)"/>
+    <rect x="1096" y="74" width="52" height="206" rx="10" fill="url(#bar)"/>
+    <rect x="1164" y="128" width="52" height="152" rx="10" fill="url(#bar)"/>
+  </g>
+  <text x="1130" y="336" fill="#ffffff" fill-opacity="0.06" font-family="'Segoe UI', system-ui, sans-serif" font-size="220" font-weight="800" text-anchor="middle">₫</text>
+
+  <!-- Label -->
+  <rect x="64" y="52" width="304" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#7cf2d0" stroke-opacity="0.45"/>
+  <circle cx="84" cy="69" r="5" fill="#7cf2d0"/>
+  <text x="98" y="74" fill="#c8f7e9" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">OFFLINE · PRIVACY-FIRST · V3.0</text>
+
+  <!-- Title -->
+  <text x="62" y="158" font-family="'Segoe UI', 'Be Vietnam Pro', system-ui, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">
+    <tspan fill="#ffffff">TaxLab</tspan><tspan fill="url(#accent)" dx="18">VN</tspan>
+  </text>
+  <text x="66" y="202" fill="#c7eee3" font-family="'Segoe UI', 'Be Vietnam Pro', system-ui, sans-serif" font-size="23" font-weight="500" letter-spacing="0.2">Lương · Thuế TNCN · Bảo hiểm — tính chính xác, ngay trên trình duyệt</text>
+
+  <!-- Feature chips -->
+  <g font-family="'Segoe UI', 'Be Vietnam Pro', system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="64" y="242" width="132" height="38" rx="10" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="130" y="266" fill="#e4f7f1" text-anchor="middle">Gross ↔ Net</text>
+
+    <rect x="208" y="242" width="158" height="38" rx="10" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="287" y="266" fill="#e4f7f1" text-anchor="middle">Quyết toán năm</text>
+
+    <rect x="378" y="242" width="202" height="38" rx="10" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="479" y="266" fill="#e4f7f1" text-anchor="middle">Bảng lương hàng loạt</text>
+
+    <rect x="592" y="242" width="134" height="38" rx="10" fill="#7cf2d0" fill-opacity="0.16" stroke="#7cf2d0" stroke-opacity="0.5"/>
+    <text x="659" y="266" fill="#aef7e1" text-anchor="middle">2025 – 2026</text>
+  </g>
+
+  <text x="1216" y="306" fill="#ffffff" fill-opacity="0.45" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" text-anchor="end" letter-spacing="0.5">github.com/sonicific/vntax</text>
+</svg>

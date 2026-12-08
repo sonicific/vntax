@@ -4,14 +4,26 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>TaxLab VN 2.0 — Lương, Thuế &amp; Bảo hiểm</title>
+    <meta
+      name="description"
+      content="Công cụ tính lương, thuế TNCN và bảo hiểm Việt Nam 2025–2026: Gross ↔ Net, quyết toán năm, bảng lương hàng loạt — chạy offline trong trình duyệt."
+    />
+    <meta name="theme-color" content="#176b5b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzE3NmI1YiIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKCqzwvdGV4dD48L3N2Zz4="
+    />
+    <title>TaxLab VN 3.0 — Lương, Thuế &amp; Bảo hiểm</title>
     <style>
       :root {
         color-scheme: light;
+        --font-sans: "Be Vietnam Pro", "Segoe UI Variable Text", "Segoe UI",
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Noto Sans",
+          Roboto, "Helvetica Neue", Arial, sans-serif;
         --bg: #f4f6fa;
         --paper: #fff;
         --ink: #14233c;
-        --muted: #65758b;
+        --muted: #5b6b81;
         --line: #e1e7ef;
         --accent: #176b5b;
         --accent2: #dff4ed;
@@ -27,12 +39,14 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font:
-          14px/1.55 system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        font-weight: 400;
+        letter-spacing: 0.002em;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
       body.dark {
         color-scheme: dark;
@@ -597,7 +611,7 @@
         --shadow: 0 3px 12px #183f4a08;
       }
       body {
-        font-size: 14px;
+        font-size: 15px;
       }
       .top {
         gap: 12px;
@@ -1005,6 +1019,384 @@
           font-size: 18px;
         }
       }
+      .workstatus {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        margin: 14px 0;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      .statusdot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #27977b;
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+      .has-invalid .hero,
+      .has-invalid .kpi {
+        opacity: 0.53;
+      }
+      .has-invalid .hero:after {
+        content: "KẾT QUẢ CŨ · SỬA DỮ LIỆU";
+        display: block;
+        font-weight: 700;
+        font-size: 12px;
+        margin-top: 8px;
+      }
+      .nav {
+        flex-wrap: wrap;
+      }
+      .top {
+        flex-wrap: wrap;
+      }
+      .actions {
+        flex-wrap: wrap;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        background: var(--paper);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 12px;
+        font: inherit;
+      }
+      .tablewrap {
+        overflow-x: auto;
+      }
+      .big {
+        font-size: clamp(26px, 4vw, 42px);
+        font-weight: 800;
+        margin: 8px 0;
+      }
+      .field input,
+      .field select {
+        min-width: 0;
+      }
+      .nav button {
+        white-space: nowrap;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      @media (max-width: 600px) {
+        .workstatus {
+          font-size: 11px;
+        }
+        .nav {
+          width: 100%;
+          overflow-x: auto;
+          flex-wrap: nowrap;
+        }
+        .nav button {
+          flex-shrink: 0;
+        }
+        .actions {
+          width: 100%;
+        }
+        .panelhead {
+          flex-wrap: wrap;
+        }
+        .big {
+          overflow-wrap: anywhere;
+        }
+      }
+      @media print {
+        .workstatus,
+        #tTransfer,
+        #bSample,
+        #bRun,
+        #bExport {
+          display: none !important;
+        }
+      }
+      .top {
+        display: grid !important;
+        grid-template-columns: 1fr auto;
+        row-gap: 8px;
+        align-items: center;
+      }
+      .top .brand {
+        grid-row: 1;
+        grid-column: 1;
+      }
+      .top .actions {
+        grid-row: 1;
+        grid-column: 2;
+        justify-content: flex-end;
+      }
+      .top .nav {
+        grid-row: 2;
+        grid-column: 1/-1;
+        justify-content: flex-start;
+        max-width: 100%;
+        width: 100%;
+        overflow: auto;
+        flex-wrap: nowrap;
+      }
+      .nav button {
+        flex-shrink: 0;
+      }
+      .mobile-summary {
+        display: none;
+      }
+      .has-invalid .mobile-summary b {
+        opacity: 0.45;
+      }
+      .has-invalid .mobile-summary span:after {
+        content: " (cũ)";
+      }
+      @media (max-width: 700px) {
+        .top {
+          grid-template-columns: 1fr;
+        }
+        .top .brand {
+          grid-row: 1;
+          grid-column: 1;
+        }
+        .top .actions {
+          grid-row: 2;
+          grid-column: 1;
+          justify-content: flex-start;
+        }
+        .top .nav {
+          grid-row: 3;
+          grid-column: 1;
+        }
+        .mobile-summary {
+          position: sticky;
+          top: 0;
+          z-index: 8;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+          background: var(--paper);
+          border: 1px solid var(--line);
+          padding: 10px;
+          border-radius: 12px;
+          margin: 10px 0;
+          box-shadow: 0 2px 10px #0001;
+        }
+        .mobile-summary b {
+          font-size: 17px;
+          color: var(--accent);
+          flex: 1;
+        }
+        .mobile-summary span {
+          font-size: 12px;
+        }
+        .mobile-summary button {
+          font-size: 11px;
+          padding: 5px 8px;
+        }
+        .workstatus {
+          display: none;
+        }
+      }
+      @media print {
+        .mobile-summary {
+          display: none !important;
+        }
+      }
+
+      /* ==========================================================
+         Typography & readability polish
+         System font stack with full Vietnamese diacritic support.
+         ========================================================== */
+      :root {
+        --muted: #4d6072;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      body {
+        font-family: var(--font-sans);
+        font-optical-sizing: auto;
+        letter-spacing: 0.003em;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand,
+      button,
+      th,
+      .eyebrow,
+      .pill,
+      label {
+        font-family: var(--font-sans);
+      }
+      h1 {
+        font-size: clamp(25px, 3.1vw, 35px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.6px;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 750;
+        line-height: 1.35;
+        letter-spacing: -0.2px;
+      }
+      h3 {
+        font-size: 14.5px;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 0;
+      }
+      p {
+        line-height: 1.68;
+        text-wrap: pretty;
+      }
+      b,
+      strong {
+        font-weight: 700;
+      }
+      small {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* Align digits so money values scan vertically */
+      .hero strong,
+      .big,
+      .kpi strong,
+      .line,
+      table,
+      .quickfacts strong,
+      input,
+      .money-preview {
+        font-variant-numeric: tabular-nums lining-nums;
+        font-feature-settings: "tnum" 1, "lnum" 1;
+      }
+      .hero strong {
+        letter-spacing: -0.7px;
+        line-height: 1.3;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        font-weight: 700;
+      }
+      .pill {
+        font-size: 12px;
+        letter-spacing: 0.01em;
+        font-weight: 650;
+      }
+      .brand {
+        letter-spacing: -0.35px;
+      }
+
+      /* Form controls and labels */
+      .field > span,
+      .field-title {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .field > small {
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.85;
+      }
+      button {
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.005em;
+      }
+      .nav button {
+        font-size: 13.5px;
+      }
+      button.primary {
+        font-weight: 650;
+      }
+      .check {
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      /* Tables and lists */
+      table {
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      th {
+        font-size: 11.5px;
+        letter-spacing: 0.025em;
+        font-weight: 700;
+      }
+      .line {
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .notice {
+        font-size: 12.5px;
+        line-height: 1.7;
+      }
+      .dialog-content,
+      .source {
+        font-size: 13.5px;
+        line-height: 1.7;
+      }
+      .footer,
+      .workstatus,
+      .footnote {
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      ::selection {
+        background: #176b5b26;
+        color: var(--ink);
+      }
+
+      @media (max-width: 760px) {
+        /* 16px keeps iOS from zooming form fields */
+        input:not([type="checkbox"]),
+        select,
+        textarea {
+          font-size: 16px;
+        }
+        .field > span,
+        .field-title {
+          font-size: 13.5px;
+        }
+        h1 {
+          letter-spacing: -0.3px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1022,6 +1414,8 @@
           ><button data-view="annual">Quyết toán năm</button
           ><button data-view="compare">So sánh</button
           ><button data-view="other">Thuế khác</button
+          ><button data-view="tools">Tiện ích</button
+          ><button data-view="batch">Bảng lương hàng loạt</button
           ><button data-view="rules">Chính sách</button>
         </nav>
         <div class="actions">
@@ -1043,7 +1437,16 @@
       </div>
     </header>
     <main class="wrap">
+      <div class="workstatus">
+        <span><i class="statusdot"></i> TaxLab 3.0 · Dữ liệu cục bộ</span
+        ><span id="storageStatus" role="status">Kiểm tra lưu trữ…</span
+        ><span>Chính sách 2025–2026</span>
+      </div>
       <section class="view" id="salary">
+        <div class="mobile-summary">
+          <span>Net dự kiến</span><b id="mobileNet">—</b
+          ><button id="jumpResult" type="button">Chi tiết ↓</button>
+        </div>
         <div class="intro">
           <div>
             <div class="eyebrow">01 / Công cụ tính lương</div>
@@ -1189,7 +1592,7 @@
                 <div class="fields">
                   <div class="field">
                     <label class="field-title" for="pension"
-                      >Hưu trí / nhân thọ đủ điều kiện</label
+                      >Hưu trí / nhân thọ đủ điều kiện theo năm</label
                     ><input data-money="" id="pension" value="0" />
                   </div>
                   <div class="field">
@@ -1476,7 +1879,8 @@
             </div>
             <div class="field">
               <label class="field-title" for="acredit"
-                >Thuế nước ngoài được khấu trừ hợp lệ</label
+                >Thuế nước ngoài đủ điều kiện được trừ (đã xác định) hợp
+                lệ</label
               ><input data-money="" id="acredit" value="0" />
             </div>
             <div class="field">
@@ -1513,7 +1917,7 @@
                   <th>Tháng</th>
                   <th>Thu nhập chịu thuế (mọi nguồn)</th>
                   <th>BH bắt buộc thực đóng</th>
-                  <th>Hưu trí / nhân thọ đủ điều kiện</th>
+                  <th>Hưu trí / nhân thọ đủ điều kiện theo năm</th>
                   <th>Thuế đã khấu trừ</th>
                 </tr>
               </thead>
@@ -1688,6 +2092,20 @@
         <div class="twocol">
           <div class="panel">
             <h2>Tham số theo năm</h2>
+            <div class="notice">
+              <b>Đã ban hành, chưa áp dụng: 01/01/2027</b>
+              <p>
+                NĐ 399/2026/NĐ-CP: lương tối thiểu tháng vùng I–IV lần lượt 5,70
+                / 5,08 / 4,45 / 4,04 triệu. Chưa kích hoạt tính lương 2027 vì
+                chưa xác nhận toàn bộ thông số năm mới.
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-tu-01-01-2027-11926110315241276.htm"
+                  >Xem văn bản</a
+                >
+              </p>
+            </div>
             <div class="tablewrap">
               <table>
                 <thead>
@@ -1930,7 +2348,7 @@
         <div class="panel" style="margin-top: 16px">
           <h2>Giới hạn sử dụng &amp; kiểm soát</h2>
           <p>
-            Phiên bản 2.0 · đối chiếu ngày 08/12/2026. Tính theo dữ liệu người
+            Phiên bản 3.0 · đối chiếu ngày 08/12/2026. Tính theo dữ liệu người
             dùng xác nhận; không tự xác định cư trú, miễn thuế, diện đóng BH
             hoặc hồ sơ người phụ thuộc. Không hỗ trợ thuế bình quân nhiều quốc
             gia, hiệp định thuế, thuế hộ kinh doanh, tiền lương NET có điều
@@ -1949,6 +2367,289 @@
         TaxLab VN · Công cụ ước tính độc lập, không thay thế bảng lương chính
         thức hoặc tư vấn thuế. · VNĐ
       </div>
+      <section class="view" id="tools" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">06 / Tiện ích lao động</div>
+            <h1>Ngày công, tăng ca &amp; thất nghiệp</h1>
+            <p class="muted">
+              Tính từng khoản độc lập, kiểm tra trước khi chuyển vào bảng lương.
+              Các ô tiện ích không tự lưu trong JSON.
+            </p>
+          </div>
+        </div>
+        <div class="layout">
+          <div class="stack">
+            <div class="panel">
+              <div class="panelhead">
+                <h2>Ngày công &amp; lương theo giờ</h2>
+              </div>
+              <div class="fields">
+                <label class="field full"
+                  >Lương tháng theo thỏa thuận<input
+                    id="tSalary"
+                    data-money
+                    value="30.000.000" /></label
+                ><label class="field"
+                  >Ngày công chuẩn<input
+                    id="tDays"
+                    type="number"
+                    min="1"
+                    max="31"
+                    value="26" /></label
+                ><label class="field"
+                  >Ngày công được trả lương<input
+                    id="tPaid"
+                    type="number"
+                    min="0"
+                    max="31"
+                    step="0.5"
+                    value="26" /></label
+                ><label class="field"
+                  >Giờ làm việc chuẩn/ngày<input
+                    id="tHours"
+                    type="number"
+                    min="1"
+                    max="12"
+                    step="0.5"
+                    value="8" /></label
+                ><label class="field"
+                  >Lương giờ thực trả (0 = ước tính)<input
+                    id="tHourly"
+                    data-money
+                    value="0"
+                /></label>
+              </div>
+              <p class="muted">
+                Ngày được trả lương gồm ngày nghỉ hưởng lương. Lương giờ tính OT
+                có thể khác lương tháng chia giờ chuẩn; nhập mức thực trả theo
+                Điều 55 NĐ 145.
+              </p>
+            </div>
+            <div class="panel">
+              <h2>Tăng ca &amp; làm đêm</h2>
+              <div class="fields">
+                <label class="field"
+                  >Năm tính thuế<select id="tYear">
+                    <option>2026</option>
+                    <option>2025</option>
+                  </select></label
+                ><label class="field"
+                  >Giờ làm đêm thường (không OT)<input
+                    id="tNight"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT ngày thường (ban ngày)<input
+                    id="tWeek"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT ngày nghỉ tuần (ban ngày)<input
+                    id="tRest"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT lễ, tết (ban ngày)<input
+                    id="tHoliday"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT đêm ngày thường, không OT trước đó ban ngày<input
+                    id="tNWeek"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT đêm ngày thường, có OT trước đó ban ngày<input
+                    id="tNWeek2"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT đêm ngày nghỉ tuần<input
+                    id="tNRest"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0" /></label
+                ><label class="field"
+                  >OT đêm ngày lễ<input
+                    id="tNHoliday"
+                    type="number"
+                    min="0"
+                    max="744"
+                    step="0.5"
+                    value="0"
+                /></label>
+              </div>
+              <label class="check"
+                ><input id="tEligible" type="checkbox" /> Xác nhận các giờ và
+                khoản lương đủ điều kiện miễn thuế theo luật</label
+              >
+              <p class="muted">
+                Mức tối thiểu theo Điều 98 BLLĐ, Điều 55–57 NĐ 145/2020; chưa
+                tính phần lương ngày lễ đã bao gồm trong lương chính. Không nhập
+                trùng giờ giữa các ô.
+                <a
+                  href="https://thuvienphapluat.vn/van-ban/Lao-dong-Tien-luong/Nghi-dinh-145-2020-ND-CP-huong-dan-Bo-luat-Lao-dong-ve-dieu-kien-lao-dong-quan-he-lao-dong-459400.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Điều 55–57 NĐ 145/2020</a
+                >
+                ·
+                <a
+                  href="https://xaydungchinhsach.chinhphu.vn/noi-dung-chinh-cua-luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15-119260123144204743.htm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Thuế OT 2026</a
+                >
+              </p>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel hero">
+              <div class="eyebrow">TỔNG TIỀN LƯƠNG ƯỚC TÍNH</div>
+              <div class="big" id="tTotal">—</div>
+              <div id="tBreak"></div>
+            </div>
+            <div class="panel">
+              <h2>Chi tiết ngày công &amp; OT</h2>
+              <div id="tLines"></div>
+              <div class="notice" id="tWarn"></div>
+              <button id="tTransfer">Chuyển sang bảng lương</button>
+            </div>
+            <div class="panel">
+              <h2>Trợ cấp thất nghiệp 2026</h2>
+              <div class="fields">
+                <label class="field full"
+                  >Bình quân lương đóng BHTN 6 tháng gần nhất<input
+                    data-money
+                    id="uAvg"
+                    value="15.000.000" /></label
+                ><label class="field"
+                  >Số tháng đóng chưa hưởng<input
+                    type="number"
+                    min="0"
+                    max="600"
+                    id="uMonths"
+                    value="36" /></label
+                ><label class="field"
+                  >Vùng tại tháng cuối đóng<select id="uRegion">
+                    <option value="0">I</option>
+                    <option value="1">II</option>
+                    <option value="2">III</option>
+                    <option value="3">IV</option>
+                  </select></label
+                >
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="uEligible" /> Xác nhận đủ điều kiện
+                theo Điều 38 Luật Việc làm 2025 (chấm dứt đúng luật, đủ thời
+                gian đóng trong cửa sổ 24/36 tháng, hồ sơ trong 3 tháng và không
+                thuộc diện loại trừ sau 10 ngày làm việc).</label
+              >
+              <div id="uLines"></div>
+              <p class="muted">
+                Mức dự kiến, không xác nhận quyền hưởng; chưa tính trường hợp
+                dừng, bảo lưu hoặc đã hưởng một phần.
+              </p>
+              <a
+                href="https://baochinhphu.vn/bon-dieu-kien-huong-tro-cap-that-nghiep-tu-2026-102260116155112955.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Căn cứ Điều 38–39 Luật 74/2025/QH15</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="batch" hidden>
+        <div class="intro">
+          <div>
+            <div class="eyebrow">07 / Bảng lương hàng loạt</div>
+            <h1>Tính nhanh nhiều nhân sự</h1>
+            <p class="muted">
+              Dán dữ liệu từ Excel (tab) hoặc CSV không có dấu phân cách hàng
+              nghìn. Tối đa 500 dòng. Áp dụng chính sách 2025–2026 cho cá nhân
+              cư trú HĐ từ 3 tháng, đủ BH thông thường.
+            </p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="fields">
+            <label class="field"
+              >Năm<select id="bYear">
+                <option>2026</option>
+                <option>2025</option>
+              </select></label
+            ><label class="field">Tháng<select id="bMonth"></select></label
+            ><label class="field"
+              >Vùng<select id="bRegion">
+                <option value="0">I</option>
+                <option value="1">II</option>
+                <option value="2">III</option>
+                <option value="3">IV</option>
+              </select></label
+            >
+          </div>
+          <label class="field"
+            >Mã, Gross, người phụ thuộc, căn cứ BH, thưởng (tùy chọn)<textarea
+              id="bInput"
+              rows="7"
+              spellcheck="false"
+              placeholder="NV001,30000000,0,30000000,0"
+            ></textarea>
+          </label>
+          <p class="muted">
+            Không dùng tên thật nếu không cần. Căn cứ BH bỏ trống = Gross. Không
+            hỗ trợ nhiều chế độ BH/thuế trên một lô. Dữ liệu lô không tự lưu và
+            không có trong JSON sao lưu; xuất CSV để lưu kết quả.
+          </p>
+          <div class="panelhead">
+            <button id="bSample">Dữ liệu mẫu</button
+            ><button id="bRun">Tính bảng lương</button
+            ><button id="bExport" disabled>Xuất CSV</button>
+          </div>
+          <div class="notice" id="bStatus" role="status">Chưa tính.</div>
+        </div>
+        <div class="panel">
+          <h2>Kết quả bảng lương</h2>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Gross</th>
+                  <th>BH NLĐ</th>
+                  <th>Thuế</th>
+                  <th>Net</th>
+                  <th>Chi phí DN</th>
+                </tr>
+              </thead>
+              <tbody id="bRows"></tbody>
+              <tfoot id="bFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
     </main>
     <div class="toast" hidden="" id="toast" role="status"></div>
     <dialog aria-labelledby="helpTitle" id="helpDialog">
@@ -2108,11 +2809,11 @@
           rhi = s.hi ? rnd(b * rate("rhi")) : 0,
           rui = s.ui ? rnd(u * rate("rui")) : 0,
           racc = s.acc ? rnd(b * rate("racc")) : 0,
-          runion = s.union && s.si ? rnd(b * rate("runion")) : 0,
+          runion = s.union ? rnd(b * rate("runion")) : 0,
           er = rsi + rhi + rui + racc + runion;
         const cash = gross + s.bonus + s.allow + s.exempt,
           beforeHouse = gross + s.bonus + s.allow + s.benefit,
-          houseTax = Math.min(s.housing || 0, beforeHouse * 0.15),
+          houseTax = rnd(Math.min(s.housing || 0, beforeHouse * 0.15)),
           taxable = beforeHouse + houseTax,
           family =
             s.regime === "long" ? (s.self ? p.self : 0) + p.dep * s.deps : 0,
@@ -2221,10 +2922,13 @@
           }
           for (let g = Math.max(a, lo - 30); g <= Math.min(b, lo + 30); g++) {
             const d = calc(s, g);
-            if (d.net >= target && (!best || d.gross < best.gross)) {
+            if (
+              d.net >= target &&
+              (!best ||
+                d.net - target < best.net - target ||
+                (d.net === best.net && d.gross < best.gross))
+            )
               best = d;
-              break;
-            }
           }
         }
         return (
@@ -2318,6 +3022,7 @@
         last = d;
         $("base").disabled = s.baseMode !== "custom";
         text("netOut", money(d.net));
+        text("mobileNet", d.solveError ? "Không có nghiệm" : money(d.net));
         text("taxOut", money(d.tax));
         text("empOut", money(d.emp));
         text("costOut", money(d.cost));
@@ -2420,7 +3125,7 @@
             s.regime === "long" ? d.emp : 0,
           ),
           line("Giảm trừ gia cảnh", d.family),
-          line("Hưu trí / nhân thọ được trừ", d.pen),
+          line("Hưu trí / nhân thọ được trừ theo năm", d.pen),
           line("BH đủ điều kiện bổ sung", d.extraIns),
           line("Từ thiện & giảm trừ khác", d.other - d.extraIns),
           line("Trong thu nhập chịu thuế: tiền nhà", d.houseTax),
@@ -2447,6 +3152,14 @@
         if (s.mode === "net" && d.net !== s.amount)
           warns.push(
             "Net mục tiêu không khớp chính xác do ngưỡng khấu trừ, khoản cộng thêm hoặc làm tròn. Hiển thị kết quả khả dụng.",
+          );
+        if (+s.year === 2025 && s.pension && s.regime === "long")
+          warns.push(
+            "2025: chỉ nhập khoản hưu trí tự nguyện đủ điều kiện theo quy định cũ; không mặc định phí bảo hiểm nhân thọ thông thường được giảm trừ.",
+          );
+        if (d.net < 0)
+          warns.push(
+            "Net âm: tổng khoản trừ vượt tiền mặt; kiểm tra dữ liệu và cách thanh toán.",
           );
         if (s.pension > d.pen && s.regime === "long")
           warns.push("Khoản bảo hiểm tự nguyện vượt giới hạn giảm trừ.");
@@ -2594,20 +3307,27 @@
         $("annualLines").innerHTML = [
           line("Tổng thu nhập chịu thuế", d.sums[0]),
           line("BH bắt buộc", -d.sums[1]),
-          line("Hưu trí / nhân thọ được trừ", -d.pen),
+          line("Hưu trí / nhân thọ được trừ theo năm", -d.pen),
           line("Giảm trừ gia cảnh", -d.family),
           line("Y tế đủ điều kiện", -d.med),
           line("Giáo dục đủ điều kiện", -d.edu),
           line("Giảm trừ khác", -a.aother),
           line("Thu nhập tính thuế năm", d.x, true),
           line("Thuế lũy tiến trước khấu trừ", d.before),
-          line("Thuế nước ngoài được khấu trừ", -d.credit),
+          line(
+            "Thuế nước ngoài đủ điều kiện được trừ (đã xác định)",
+            -d.credit,
+          ),
           line("Thuế phải nộp", d.tax, true),
           line("Đã nộp", d.paid),
           line(d.diff >= 0 ? "Nộp thêm" : "Nộp thừa", Math.abs(d.diff), true),
         ].join("");
         $("amed").disabled = $("aedu").disabled = +a.ayear !== 2026;
         const aw = [];
+        if (a.acredit)
+          aw.push(
+            "Chỉ nhập khoản thuế nước ngoài đã xác định đủ điều kiện được trừ theo hồ sơ/hiệp định; hệ thống không tự tính giới hạn pháp lý.",
+          );
         if (+a.ayear === 2026 && (a.amed || a.aedu))
           aw.push(
             "Có giảm trừ y tế/giáo dục: phải tự quyết toán, không ủy quyền; chỉ nhập chi phí đáp ứng điều kiện.",
@@ -2824,7 +3544,13 @@
           return;
         try {
           localStorage.setItem("taxlab-v1", JSON.stringify(snapshot()));
-        } catch (e) {}
+          if ($("storageStatus")) text("storageStatus", "Đã lưu trên thiết bị");
+        } catch (e) {
+          const status = $("storageStatus");
+          if (status)
+            status.textContent =
+              "Không lưu được trên thiết bị — hãy xuất JSON.";
+        }
       }
       let timer;
       function toast(t) {
@@ -2841,6 +3567,7 @@
           typeof obj.salary !== "object"
         )
           throw Error("Tệp không đúng định dạng TaxLab.");
+        validateBackup(obj);
         const baseline = initial;
         const sanitize = (s) => {
           const out = { ...baseline };
@@ -3011,6 +3738,21 @@
           document.querySelector("#" + view + " .intro").after(el);
         }
         el.hidden = !invalid.length;
+        document
+          .querySelector("#" + view)
+          .classList.toggle("has-invalid", !!invalid.length);
+        if (view === "salary") {
+          for (const id of [
+            "saveScenario",
+            "csvSalary",
+            "copySalary",
+            "fillAnnual",
+            "transferMonth",
+            "saveCurrent",
+            "compareYears",
+          ])
+            $(id).disabled = !!invalid.length;
+        }
         el.textContent = invalid.length
           ? "Dữ liệu chưa hợp lệ. Nhập số tiền nguyên không âm, tối đa 10.000 tỷ; kiểm tra giới hạn số lượng/tỷ lệ. Kết quả đang giữ giá trị hợp lệ trước đó."
           : "";
@@ -3093,7 +3835,12 @@
         [2025, 2026].forEach((year) =>
           scenarios.push({
             name: "Chính sách " + year,
-            s: { ...current(), year: String(year) },
+            s: {
+              ...current(),
+              mode: "gross",
+              amount: last.gross,
+              year: String(year),
+            },
           }),
         );
         renderScenarios();
@@ -3114,8 +3861,8 @@
         set("aedu", 0);
         set("acredit", 0);
         set("apaid", 0);
-        set("aself", 12);
-        set("adeps", s.deps * 12);
+        set("aself", s.self ? 12 : 0);
+        set("adeps", s.regime === "long" ? s.deps * 12 : 0);
         set(
           "aother",
           fmt(
@@ -3216,7 +3963,20 @@
         document.body.classList.toggle("dark");
         persist();
       };
-      $("print").onclick = () => window.print();
+      $("print").onclick = () => {
+        if (
+          ["salary", "annual", "other"].includes(activeView) &&
+          !checkValid(activeView)
+        )
+          return toast("Sửa dữ liệu không hợp lệ trước khi in.");
+        if (activeView === "salary" && last.solveError)
+          return toast("Chưa có nghiệm lương hợp lệ.");
+        if (activeView === "tools" && !workLast)
+          return toast("Sửa dữ liệu tiện ích trước khi in.");
+        if (activeView === "batch" && !batchData.length)
+          return toast("Hãy tính bảng lương trước khi in.");
+        window.print();
+      };
       $("backup").onclick = () => {
         if (["salary", "annual", "other"].every(checkValid) && !last.solveError)
           download(
@@ -3562,7 +4322,7 @@
             "medical",
           ],
           acredit: [
-            "Thuế nước ngoài được khấu trừ",
+            "Thuế nước ngoài đủ điều kiện được trừ (đã xác định)",
             "Nhập số thuế được khấu trừ đã xác định theo quy định và hiệp định (nếu có), không phải tổng thuế đã đóng ở nước ngoài. Giới hạn còn phụ thuộc tỷ trọng thu nhập nước ngoài; công cụ chỉ chặn vượt tổng thuế.",
             "Không nhập lại số thuế đã khấu trừ trong bảng 12 tháng.",
             "wage",
@@ -3858,6 +4618,8 @@
           compare: "chart",
           other: "wallet",
           rules: "book",
+          tools: "calculator",
+          batch: "file",
         };
         document
           .querySelectorAll("[data-view]")
@@ -3942,6 +4704,419 @@
         }
       });
       decorate();
+
+      function validateBackup(o) {
+        if (
+          !o ||
+          o.version !== 1 ||
+          !o.salary ||
+          !o.annualConfig ||
+          !Array.isArray(o.annual) ||
+          o.annual.length !== 12 ||
+          !Array.isArray(o.scenarios) ||
+          o.scenarios.length > 100 ||
+          !o.other
+        )
+          throw Error("Bản sao lưu thiếu dữ liệu hoặc không đúng schema v1.");
+        const good = (s) =>
+          s &&
+          typeof s === "object" &&
+          moneyIds.every((k) => !(k in s) || validMoney(s[k])) &&
+          rates.every(
+            ([k]) =>
+              !(k in s) ||
+              (typeof s[k] === "number" &&
+                Number.isFinite(s[k]) &&
+                s[k] >= 0 &&
+                s[k] <= 100),
+          ) &&
+          ["gross", "net"].includes(s.mode) &&
+          ["2025", "2026"].includes(String(s.year)) &&
+          Number.isInteger(+s.month) &&
+          +s.month >= 1 &&
+          +s.month <= 12 &&
+          ["long", "short", "foreign"].includes(s.regime) &&
+          ["0", "1", "2", "3"].includes(String(s.region)) &&
+          ["salary", "custom", "none"].includes(s.baseMode) &&
+          Number.isInteger(+s.deps) &&
+          +s.deps >= 0 &&
+          +s.deps <= 100;
+        if (
+          !good(o.salary) ||
+          o.scenarios.some((v) => !v || !good(v.s)) ||
+          o.annual.some(
+            (row) =>
+              !Array.isArray(row) || row.length !== 4 || !row.every(validMoney),
+          ) ||
+          !["2025", "2026"].includes(String(o.annualConfig.ayear)) ||
+          !Object.hasOwn(otherTypes, o.other.type) ||
+          !validMoney(o.other.value) ||
+          !validMoney(o.other.cost)
+        )
+          throw Error(
+            "Bản sao lưu có dữ liệu không hợp lệ; không thay đổi dữ liệu hiện tại.",
+          );
+        for (const k of annualKeys) {
+          if (k === "ayear") continue;
+          const v = o.annualConfig[k];
+          if (
+            !validMoney(v) ||
+            (k === "aself" && +v > 12) ||
+            (k === "adeps" && +v > 1200)
+          )
+            throw Error("Thông số quyết toán không hợp lệ.");
+        }
+      }
+      function workCalc(a) {
+        const base = r((a.salary * a.paid) / a.days),
+          h = a.hourly || a.salary / (a.days * a.hours),
+          otH =
+            a.week +
+            a.rest +
+            a.holiday +
+            a.nweek +
+            a.nweek2 +
+            a.nrest +
+            a.nholiday,
+          ot = r(
+            h *
+              (1.5 * a.week +
+                2 * a.rest +
+                3 * a.holiday +
+                2 * a.nweek +
+                2.1 * a.nweek2 +
+                2.7 * a.nrest +
+                3.9 * a.nholiday),
+          ),
+          night = r(h * 0.3 * a.night),
+          total = ot + night,
+          exempt = a.eligible
+            ? Math.max(0, a.year === 2026 ? total : total - r(h * otH))
+            : 0;
+        return {
+          base,
+          h,
+          otH,
+          ot,
+          night,
+          total,
+          exempt,
+          taxable: total - exempt,
+          gross: base + total,
+        };
+      }
+      function unemployment(avg, months, region, eligible) {
+        const cap = policy(2026, 12, region).min * 5,
+          duration =
+            months < 12
+              ? 0
+              : Math.min(12, 3 + Math.floor(Math.max(0, months - 36) / 12)),
+          monthly = eligible && duration ? Math.min(cap, r(avg * 0.6)) : 0;
+        return {
+          cap,
+          duration: eligible ? duration : 0,
+          monthly,
+          total: monthly * duration,
+        };
+      }
+      let workLast = null;
+      function renderTools() {
+        if (!checkValid("tools")) {
+          workLast = null;
+          $("tTransfer").disabled = true;
+          text("tTotal", "—");
+          $("tLines").textContent = "";
+          $("uLines").textContent = "";
+          return;
+        }
+        const a = {
+          salary: num("tSalary"),
+          paid: +raw("tPaid"),
+          days: +raw("tDays"),
+          hours: +raw("tHours"),
+          hourly: num("tHourly"),
+          year: +raw("tYear"),
+          night: +raw("tNight"),
+          week: +raw("tWeek"),
+          rest: +raw("tRest"),
+          holiday: +raw("tHoliday"),
+          nweek: +raw("tNWeek"),
+          nweek2: +raw("tNWeek2"),
+          nrest: +raw("tNRest"),
+          nholiday: +raw("tNHoliday"),
+          eligible: checked("tEligible"),
+        };
+        const d = workCalc(a);
+        if (
+          a.paid > a.days ||
+          d.otH + a.night > 744 ||
+          a.night > a.paid * a.hours ||
+          d.gross > 1e13
+        ) {
+          workLast = null;
+          text("tWarn", "Dữ liệu ngày/giờ vượt giới hạn hoặc tổng quá lớn.");
+          $("tTransfer").disabled = true;
+          text("tTotal", "—");
+          $("tLines").textContent = "";
+        } else {
+          workLast = { a, d };
+          $("tTransfer").disabled = false;
+          text("tTotal", money(d.gross));
+          $("tLines").innerHTML = [
+            line("Lương theo công", d.base),
+            line("Lương giờ", d.h),
+            line("OT", d.ot),
+            line("Phụ trội ca đêm thường", d.night),
+            line("Khoản chịu thuế bổ sung", d.taxable),
+            line("Khoản miễn thuế bổ sung", d.exempt),
+          ].join("");
+          text(
+            "tWarn",
+            (d.otH > 40
+              ? "OT vượt 40 giờ/tháng: cần kiểm tra giới hạn và ngoại lệ. "
+              : "") +
+              (!a.eligible
+                ? "Chưa xác nhận điều kiện miễn thuế: tính toàn bộ phần bổ sung là chịu thuế. "
+                : "") +
+              "Công cụ chỉ tính tiền theo giờ nhập, không kiểm tra bảng chấm công hoặc giới hạn OT ngày/năm; áp dụng phương pháp miễn thuế cá nhân cư trú.",
+          );
+        }
+        const u = unemployment(
+          num("uAvg"),
+          +raw("uMonths"),
+          +raw("uRegion"),
+          checked("uEligible"),
+        );
+        $("uLines").innerHTML = [
+          line("Trần mỗi tháng", u.cap),
+          line("Số tháng dự kiến", String(u.duration)),
+          line("Mỗi tháng", u.monthly),
+          line("Tổng dự kiến", u.total, true),
+        ].join("");
+      }
+      $("tTransfer").onclick = () => {
+        if (!workLast) return;
+        const { a, d } = workLast;
+        if (raw("regime") === "foreign")
+          return toast(
+            "Chuyển tự động chỉ hỗ trợ cá nhân cư trú; hãy nhập thủ công theo kỳ và điều kiện miễn thuế.",
+          );
+        if (
+          !confirm(
+            "Chuyển lương theo công, thay thế Gross và cộng khoản OT vào thưởng/miễn thuế? Kiểm tra không tính trùng. Căn cứ BH sẽ không đổi theo ngày công tự động.",
+          )
+        )
+          return;
+        if (!checkValid("salary"))
+          return toast("Sửa dữ liệu bảng lương trước.");
+        const s = current(),
+          base = last.base;
+        if (s.bonus + d.taxable > 1e13 || s.exempt + d.exempt > 1e13)
+          return toast("Tổng khoản nhập vượt giới hạn.");
+        apply({
+          ...s,
+          mode: "gross",
+          year: String(a.year),
+          amount: d.base,
+          bonus: s.bonus + d.taxable,
+          exempt: s.exempt + d.exempt,
+          baseMode: s.baseMode === "salary" ? "custom" : s.baseMode,
+          base: s.baseMode === "salary" ? base : s.base,
+        });
+        recalc();
+        showView("salary");
+        toast("Đã chuyển. Kiểm tra căn cứ bảo hiểm và điều kiện miễn thuế.");
+      };
+      let batchData = [];
+      $("bMonth").innerHTML = $("month").innerHTML;
+      set("bMonth", 12);
+      function clearBatch() {
+        batchData = [];
+        $("bExport").disabled = true;
+        $("bRows").innerHTML = "";
+        $("bFoot").innerHTML = "";
+        text("bStatus", "Dữ liệu thay đổi — hãy tính lại.");
+      }
+      function runBatch() {
+        clearBatch();
+        const rows = raw("bInput")
+          .trim()
+          .split(/\r?\n/)
+          .filter((x) => x.trim());
+        if (
+          !raw("bInput").trim() ||
+          rows.length > 500 ||
+          raw("bInput").length > 150000
+        )
+          return text("bStatus", "Nhập 1–500 dòng, tối đa 150 KB.");
+        const seen = new Set(),
+          out = [],
+          errors = [];
+        rows.forEach((row, i) => {
+          const parts = row
+              .split(row.includes("\t") ? "\t" : ",")
+              .map((x) => x.trim()),
+            [id, g, dep, b, bonus = "0"] = parts;
+          const digits = (v) => /^\d+$/.test(v) && validMoney(v);
+          if (
+            parts.length < 3 ||
+            parts.length > 5 ||
+            !id ||
+            id.length > 100 ||
+            seen.has(id) ||
+            !digits(g) ||
+            !digits(dep) ||
+            +dep > 100 ||
+            (b !== undefined && b !== "" && !digits(b)) ||
+            !digits(bonus)
+          ) {
+            errors.push(i + 1);
+            return;
+          }
+          seen.add(id);
+          const st = {
+            ...initial,
+            ...defaultRates,
+            mode: "gross",
+            year: raw("bYear"),
+            month: raw("bMonth"),
+            region: raw("bRegion"),
+            regime: "long",
+            self: true,
+            deps: +dep,
+            amount: +g,
+            baseMode: b === undefined || b === "" ? "salary" : "custom",
+            base: +b || 0,
+            bonus: +bonus,
+          };
+          moneyIds
+            .filter((k) => !["amount", "base", "bonus"].includes(k))
+            .forEach((k) => (st[k] = 0));
+          ["si", "hi", "ui", "union", "acc"].forEach((k) => (st[k] = true));
+          const d = calc(st, +g);
+          out.push({ id, d });
+        });
+        if (errors.length)
+          return text(
+            "bStatus",
+            "Không tính: sửa dòng " +
+              errors.slice(0, 30).join(", ") +
+              (errors.length > 30 ? "…" : "") +
+              " (mã trùng hoặc dữ liệu sai).",
+          );
+        batchData = out;
+        const vals = (d) => [d.gross, d.emp, d.tax, d.net, d.cost];
+        $("bRows").innerHTML = out
+          .map(
+            ({ id, d }) =>
+              "<tr><td>" +
+              esc(id) +
+              "</td>" +
+              vals(d)
+                .map((v) => "<td>" + fmt(v) + "</td>")
+                .join("") +
+              "</tr>",
+          )
+          .join("");
+        $("bFoot").innerHTML =
+          "<tr><th>Tổng</th>" +
+          vals({ gross: 0, emp: 0, tax: 0, net: 0, cost: 0 })
+            .map(
+              (_, i) =>
+                "<th>" +
+                fmt(out.reduce((a, x) => a + vals(x.d)[i], 0)) +
+                "</th>",
+            )
+            .join("") +
+          "</tr>";
+        text(
+          "bStatus",
+          "Đã tính " +
+            out.length +
+            " dòng. " +
+            out.filter((x) => x.d.base < x.d.min).length +
+            " dòng có căn cứ BH thấp hơn tối thiểu vùng; cần kiểm tra.",
+        );
+        $("bExport").disabled = false;
+      }
+      $("bSample").onclick = () => {
+        set(
+          "bInput",
+          "NV001,30000000,0,30000000,0\nNV002,45000000,1,40000000,5000000\nNV003,12000000,0,,0",
+        );
+        clearBatch();
+      };
+      $("bRun").onclick = runBatch;
+      $("bExport").onclick = () => {
+        if (batchData.length)
+          csv("taxlab-payroll.csv", [
+            ["Mã", "Gross", "BH NLĐ", "Thuế", "Net", "Chi phí DN"],
+            ...batchData.map(({ id, d }) => [
+              id,
+              d.gross,
+              d.emp,
+              d.tax,
+              d.net,
+              d.cost,
+            ]),
+          ]);
+      };
+      document.addEventListener("input", (e) => {
+        if (e.target.closest("#tools")) renderTools();
+        if (e.target.closest("#batch")) clearBatch();
+      });
+      for (const [k, h] of Object.entries({
+        tSalary: [
+          "Lương tháng",
+          "Lương theo thỏa thuận trước khi tính tỷ lệ ngày công.",
+          "Không bao gồm OT.",
+        ],
+        tDays: [
+          "Ngày công chuẩn",
+          "Ngày làm việc chuẩn theo lịch của doanh nghiệp.",
+          "Ví dụ 26 ngày.",
+        ],
+        tPaid: [
+          "Ngày công trả lương",
+          "Bao gồm ngày làm việc và ngày nghỉ được hưởng lương.",
+          "Không vượt ngày công chuẩn.",
+        ],
+        tHourly: [
+          "Lương giờ thực trả",
+          "Nhập mức lương giờ làm căn cứ tính OT theo Điều 55 NĐ 145.",
+          "0 chỉ là ước tính từ lương tháng.",
+        ],
+        tEligible: [
+          "Miễn thuế OT",
+          "Năm 2025 chỉ miễn phần trả cao hơn mức làm việc bình thường; 2026 miễn khoản OT/làm đêm đủ điều kiện.",
+          "Ca đêm thường chỉ nhập phần giờ hưởng phụ trội, lương chính đã có trong Gross.",
+        ],
+        uAvg: [
+          "Bình quân BHTN",
+          "Bình quân lương tháng đóng BHTN của 6 tháng đã đóng gần nhất.",
+          "Không dùng Net.",
+        ],
+        uMonths: [
+          "Thời gian đóng",
+          "Tổng số tháng đóng chưa được dùng để hưởng trợ cấp.",
+          "Không bao gồm tháng đã dùng hưởng.",
+        ],
+        uEligible: [
+          "Điều kiện hưởng",
+          "Tự xác nhận đủ Điều 38; công cụ không thay cơ quan BHXH xét duyệt.",
+          "Đủ 12 tháng đóng trong 24 hoặc 36 tháng tùy hợp đồng.",
+        ],
+      })) {
+        HELP_DATA[k] = h;
+        const el = $(k),
+          label = el.closest("label");
+        if (label) label.append(helpButton(k));
+      }
+      // New navigation icon, consistent with existing icon system.
+
+      $("jumpResult").onclick = () =>
+        $("netOut").scrollIntoView({ behavior: "smooth", block: "center" });
+      renderTools();
     </script>
   </body>
 </html>
