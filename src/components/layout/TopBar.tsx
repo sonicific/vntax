@@ -14,6 +14,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useTaxLab, VIEW_LIST } from '../../context/TaxLabContext';
+import { BrandLogoMark } from '../common/BrandLogo';
 
 interface TopBarProps {
   onOpenMobileMenu: () => void;
@@ -22,6 +23,7 @@ interface TopBarProps {
 export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
   const {
     activeView,
+    setActiveView,
     prefs,
     toggleDark,
     canUndo,
@@ -51,15 +53,24 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenMobileMenu }) => {
   };
 
   return (
-    <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md lg:px-6 dark:border-slate-800 dark:bg-[#0f1721]/90">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md lg:px-6 dark:border-slate-800 dark:bg-[#0f1721]/90">
+      <div className="flex min-w-0 items-center gap-2.5">
         <button
           type="button"
           onClick={onOpenMobileMenu}
           aria-label="Mở danh mục"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 lg:hidden dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 lg:hidden dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <Menu className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveView('salary')}
+          aria-label="TaxLab VN"
+          className="inline-flex shrink-0 items-center rounded-[10px] shadow-[0_3px_10px_rgba(15,122,102,0.24)] lg:hidden"
+        >
+          <BrandLogoMark size={32} />
         </button>
 
         <div className="flex min-w-0 items-center gap-2 text-sm">

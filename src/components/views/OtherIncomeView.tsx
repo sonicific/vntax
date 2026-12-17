@@ -6,6 +6,7 @@ import {
   type BusinessHouseholdSector,
   type OtherIncomeCategory,
 } from '../../engine';
+import { CheckboxField, SelectField } from '../common/FormControls';
 import { MoneyInput } from '../common/MoneyInput';
 
 const CATEGORY_GROUPS: Array<{
@@ -142,19 +143,15 @@ export const OtherIncomeView: React.FC = () => {
         <section className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 xl:col-span-5 dark:border-slate-800 dark:bg-[#131c26]">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Thông số giao dịch</h2>
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Thời điểm áp dụng chính sách
-            </label>
-            <select
-              value={period}
-              onChange={(e) => setPeriod(e.target.value === 'old' ? 'old' : 'new')}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            >
-              <option value="new">Từ 01/07/2026 (Chính sách mới)</option>
-              <option value="old">2025 – 30/06/2026 (Kỳ cũ)</option>
-            </select>
-          </div>
+          <SelectField<'new' | 'old'>
+            label="Thời điểm áp dụng chính sách"
+            value={period}
+            onChange={setPeriod}
+            options={[
+              { value: 'new', label: 'Từ 01/07/2026 (Chính sách mới)' },
+              { value: 'old', label: '2025 – 30/06/2026 (Kỳ cũ)' },
+            ]}
+          />
 
           <MoneyInput label={valueLabel} value={value} onChange={setValue} />
 
@@ -163,55 +160,40 @@ export const OtherIncomeView: React.FC = () => {
           )}
 
           {category === 'household' && (
-            <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Nhóm ngành nghề (Phụ lục I TT 40/2021)
-              </label>
-              <select
-                value={householdSector}
-                onChange={(e) => setHouseholdSector(e.target.value as BusinessHouseholdSector)}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-              >
-                {(Object.keys(HOUSEHOLD_SECTOR_RATES) as BusinessHouseholdSector[]).map((k) => {
-                  const s = HOUSEHOLD_SECTOR_RATES[k];
-                  return (
-                    <option key={k} value={k}>
-                      {s.label} ({(s.vat * 100).toLocaleString('vi-VN')}% GTGT + {(s.pit * 100).toLocaleString('vi-VN')}% TNCN)
-                    </option>
-                  );
-                })}
-              </select>
-            </div>
+            <SelectField<BusinessHouseholdSector>
+              label="Nhóm ngành nghề (Phụ lục I TT 40/2021)"
+              value={householdSector}
+              onChange={setHouseholdSector}
+              options={(Object.keys(HOUSEHOLD_SECTOR_RATES) as BusinessHouseholdSector[]).map((k) => {
+                const s = HOUSEHOLD_SECTOR_RATES[k];
+                return {
+                  value: k,
+                  label: `${s.label} (${(s.vat * 100).toLocaleString('vi-VN')}% GTGT + ${(s.pit * 100).toLocaleString('vi-VN')}% TNCN)`,
+                };
+              })}
+            />
           )}
 
           {category === 'freelancer' && (
-            <div className="space-y-2 pt-1">
-              <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={freelancerHasCommit}
-                  onChange={(e) => setFreelancerHasCommit(e.target.checked)}
-                  className="h-4 w-4 rounded accent-teal-700"
-                />
-                <span>Có bản cam kết mẫu 08/CK-TNCN hợp lệ (tạm không khấu trừ 10%)</span>
-              </label>
+            <div className="space-y-2.5 pt-1">
+              <CheckboxField
+                checked={freelancerHasCommit}
+                onChange={setFreelancerHasCommit}
+                label="Có bản cam kết mẫu 08/CK-TNCN hợp lệ (tạm không khấu trừ 10%)"
+              />
               {period === 'new' && (
-                <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={freelancerRequest10}
-                    disabled={freelancerHasCommit}
-                    onChange={(e) => setFreelancerRequest10(e.target.checked)}
-                    className="h-4 w-4 rounded accent-teal-700"
-                  />
-                  <span>Yêu cầu khấu trừ 10% dù dưới ngưỡng 5 triệu/lần (từ 07/2026)</span>
-                </label>
+                <CheckboxField
+                  checked={freelancerRequest10}
+                  disabled={freelancerHasCommit}
+                  onChange={setFreelancerRequest10}
+                  label="Yêu cầu khấu trừ 10% dù dưới ngưỡng 5 triệu/lần (từ 07/2026)"
+                />
               )}
             </div>
           )}
 
           {category === 'foreignIncome' && (
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <MoneyInput
                 label="Số thuế đã nộp tại nước ngoài (có chứng từ)"
                 value={foreignTaxPaid}
@@ -225,15 +207,13 @@ export const OtherIncomeView: React.FC = () => {
             </div>
           )}
 
-          <label className="flex items-center gap-2 pt-1 text-xs text-slate-700 dark:text-slate-300">
-            <input
-              type="checkbox"
+          <div className="pt-1">
+            <CheckboxField
               checked={exempt}
-              onChange={(e) => setExempt(e.target.checked)}
-              className="h-4 w-4 rounded accent-teal-700"
+              onChange={setExempt}
+              label="Xác nhận giao dịch thuộc diện miễn thuế toàn bộ theo luật"
             />
-            <span>Xác nhận giao dịch thuộc diện miễn thuế toàn bộ theo luật</span>
-          </label>
+          </div>
         </section>
 
         {/* Results */}

@@ -19,6 +19,7 @@ import {
   type AnnualSource,
 } from '../../engine';
 import type { PolicyYear } from '../../policies';
+import { CheckboxField, NumberField, SelectField } from '../common/FormControls';
 import { MoneyInput } from '../common/MoneyInput';
 
 export const AnnualView: React.FC = () => {
@@ -231,61 +232,36 @@ export const AnnualView: React.FC = () => {
         <h2 className="mb-4 text-sm font-bold text-slate-900 dark:text-slate-100">
           Thông số quyết toán &amp; Mô phỏng khoản giảm trừ
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Năm quyết toán</label>
-            <select
-              value={annualConfig.ayear}
-              onChange={(e) =>
-                setAnnualConfig((prev) => ({
-                  ...prev,
-                  ayear: (Number(e.target.value) === 2025 ? 2025 : 2026) as PolicyYear,
-                }))
-              }
-              className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            >
-              <option value={2026}>2026 (15,5tr · 5 bậc)</option>
-              <option value={2025}>2025 (11tr · 7 bậc)</option>
-            </select>
-          </div>
+        <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+          <SelectField<PolicyYear>
+            label="Năm quyết toán"
+            value={annualConfig.ayear}
+            onChange={(v) => setAnnualConfig((prev) => ({ ...prev, ayear: v }))}
+            options={[
+              { value: 2026, label: '2026 (15,5tr · 5 bậc)' },
+              { value: 2025, label: '2025 (11tr · 7 bậc)' },
+            ]}
+          />
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Số tháng giảm trừ bản thân
-            </label>
-            <input
-              type="number"
-              min={0}
-              max={12}
-              value={annualConfig.aself}
-              onChange={(e) =>
-                setAnnualConfig((prev) => ({
-                  ...prev,
-                  aself: Math.max(0, Math.min(12, Math.floor(Number(e.target.value) || 0))),
-                }))
-              }
-              className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            />
-          </div>
+          <NumberField
+            label="Số tháng giảm trừ bản thân"
+            value={annualConfig.aself}
+            min={0}
+            max={12}
+            step={1}
+            stepper
+            onChange={(v) => setAnnualConfig((prev) => ({ ...prev, aself: Math.floor(v) }))}
+          />
 
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Tổng tháng-người phụ thuộc
-            </label>
-            <input
-              type="number"
-              min={0}
-              max={1200}
-              value={annualConfig.adeps}
-              onChange={(e) =>
-                setAnnualConfig((prev) => ({
-                  ...prev,
-                  adeps: Math.max(0, Math.min(1200, Math.floor(Number(e.target.value) || 0))),
-                }))
-              }
-              className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            />
-          </div>
+          <NumberField
+            label="Tổng tháng-người phụ thuộc"
+            value={annualConfig.adeps}
+            min={0}
+            max={1200}
+            step={1}
+            suffix="tháng"
+            onChange={(v) => setAnnualConfig((prev) => ({ ...prev, adeps: Math.floor(v) }))}
+          />
 
           <MoneyInput
             label="Giảm trừ hợp lệ khác cả năm"
@@ -317,15 +293,13 @@ export const AnnualView: React.FC = () => {
           />
         </div>
 
-        <label className="mt-4 flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-          <input
-            type="checkbox"
+        <div className="mt-4 pt-1">
+          <CheckboxField
             checked={annualConfig.delegated}
-            onChange={(e) => setAnnualConfig((prev) => ({ ...prev, delegated: e.target.checked }))}
-            className="h-4 w-4 rounded accent-teal-700"
+            onChange={(v) => setAnnualConfig((prev) => ({ ...prev, delegated: v }))}
+            label="Ủy quyền quyết toán cho nơi trả lương chính (chỉ chọn khi đủ điều kiện pháp luật)"
           />
-          <span>Ủy quyền quyết toán cho nơi trả lương chính (chỉ chọn khi đủ điều kiện pháp luật)</span>
-        </label>
+        </div>
       </section>
 
       {/* Multiple Employer / External Sources */}
@@ -402,14 +376,17 @@ export const AnnualView: React.FC = () => {
                       </td>
                     ))}
                     <td className="py-2 pl-3">
-                      <select
+                      <SelectField<'settle' | 'separate'>
+                        size="sm"
+                        ariaLabel="Xử lý quyết toán"
+                        className="w-44"
                         value={src.treatment}
-                        onChange={(e) => updateSource(src.id, 'treatment', e.target.value === 'separate' ? 'separate' : 'settle')}
-                        className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900"
-                      >
-                        <option value="settle">Gộp quyết toán</option>
-                        <option value="separate">Tách (đã khấu trừ 10%)</option>
-                      </select>
+                        onChange={(v) => updateSource(src.id, 'treatment', v)}
+                        options={[
+                          { value: 'settle', label: 'Gộp quyết toán' },
+                          { value: 'separate', label: 'Tách (đã khấu trừ 10%)' },
+                        ]}
+                      />
                     </td>
                     <td className="py-2 pl-2 text-right">
                       <button
@@ -553,15 +530,11 @@ export const AnnualView: React.FC = () => {
                     : 'border-slate-100 opacity-60 dark:border-slate-800/50'
                 }`}
               >
-                <label className="flex cursor-pointer items-start gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={Boolean(checkedDocs[idx])}
-                    onChange={(e) => setCheckedDocs((prev) => ({ ...prev, [idx]: e.target.checked }))}
-                    className="mt-0.5 h-4 w-4 rounded accent-teal-700"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                <CheckboxField
+                  checked={Boolean(checkedDocs[idx])}
+                  onChange={(v) => setCheckedDocs((prev) => ({ ...prev, [idx]: v }))}
+                  label={
+                    <span className="flex flex-wrap items-center gap-1.5">
                       <span
                         className={`font-semibold ${
                           checkedDocs[idx]
@@ -574,10 +547,10 @@ export const AnnualView: React.FC = () => {
                       <span className="text-[11px] font-medium text-teal-700 dark:text-teal-400">
                         · {doc.required ? 'Cần chuẩn bị' : 'Tùy chọn'}
                       </span>
-                    </div>
-                    <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{doc.reason}</p>
-                  </div>
-                </label>
+                    </span>
+                  }
+                  description={doc.reason}
+                />
               </li>
             ))}
           </ul>

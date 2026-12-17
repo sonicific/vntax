@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   BookmarkPlus,
   CheckCircle2,
+  ChevronDown,
   Copy,
   Download,
   FileText,
@@ -25,6 +26,7 @@ import {
 } from '../../engine';
 import type { PolicyYear, RegionIndex } from '../../policies';
 import { AuditTrailPanel } from '../common/AuditTrailPanel';
+import { CheckboxField, NumberField, SelectField } from '../common/FormControls';
 import { MoneyInput } from '../common/MoneyInput';
 
 export const SalaryView: React.FC = () => {
@@ -218,7 +220,7 @@ export const SalaryView: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
               <MoneyInput
                 id="salary-amount"
                 className="sm:col-span-2"
@@ -237,82 +239,60 @@ export const SalaryView: React.FC = () => {
                 }
               />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Năm chính sách
-                </label>
-                <select
-                  value={salaryInput.year}
-                  onChange={(e) => patch('year', (Number(e.target.value) === 2025 ? 2025 : 2026) as PolicyYear)}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  <option value={2026}>2026 (5 bậc · 15,5tr)</option>
-                  <option value={2025}>2025 (7 bậc · 11tr)</option>
-                </select>
-              </div>
+              <SelectField<PolicyYear>
+                label="Năm chính sách"
+                value={salaryInput.year}
+                onChange={(v) => patch('year', v)}
+                options={[
+                  { value: 2026, label: '2026 (5 bậc · 15,5tr)' },
+                  { value: 2025, label: '2025 (7 bậc · 11tr)' },
+                ]}
+              />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Tháng tính lương
-                </label>
-                <select
-                  value={salaryInput.month}
-                  onChange={(e) => patch('month', Number(e.target.value))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  {Array.from({ length: 12 }, (_, i) => (
-                    <option key={i + 1} value={i + 1}>
-                      Tháng {i + 1} {salaryInput.year === 2026 && i + 1 === 7 ? '(mốc mới H2)' : ''}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <SelectField<number>
+                label="Tháng tính lương"
+                value={salaryInput.month}
+                onChange={(v) => patch('month', v)}
+                options={Array.from({ length: 12 }, (_, i) => ({
+                  value: i + 1,
+                  label: `Tháng ${i + 1}${salaryInput.year === 2026 && i + 1 === 7 ? ' (mốc mới H2)' : ''}`,
+                }))}
+              />
 
-              <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Đối tượng &amp; phương pháp khấu trừ
-                </label>
-                <select
-                  value={salaryInput.regime}
-                  onChange={(e) => patch('regime', e.target.value as TaxRegime)}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  <option value="long">Cá nhân cư trú · HĐLĐ từ 3 tháng (lũy tiến)</option>
-                  <option value="short">Cá nhân cư trú · Không HĐ / HĐ dưới 3 tháng (10%)</option>
-                  <option value="foreign">Cá nhân không cư trú · Thuế toàn phần 20%</option>
-                </select>
-              </div>
+              <SelectField<TaxRegime>
+                className="sm:col-span-2"
+                label="Đối tượng & phương pháp khấu trừ"
+                value={salaryInput.regime}
+                onChange={(v) => patch('regime', v)}
+                options={[
+                  { value: 'long', label: 'Cá nhân cư trú · HĐLĐ từ 3 tháng (lũy tiến)' },
+                  { value: 'short', label: 'Cá nhân cư trú · Không HĐ / HĐ dưới 3 tháng (10%)' },
+                  { value: 'foreign', label: 'Cá nhân không cư trú · Thuế toàn phần 20%' },
+                ]}
+              />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Vùng lương tối thiểu
-                </label>
-                <select
-                  value={salaryInput.region}
-                  onChange={(e) => patch('region', Number(e.target.value) as RegionIndex)}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  <option value={0}>Vùng I ({fmtNumber(d.policy.minimumWage[0])} ₫)</option>
-                  <option value={1}>Vùng II ({fmtNumber(d.policy.minimumWage[1])} ₫)</option>
-                  <option value={2}>Vùng III ({fmtNumber(d.policy.minimumWage[2])} ₫)</option>
-                  <option value={3}>Vùng IV ({fmtNumber(d.policy.minimumWage[3])} ₫)</option>
-                </select>
-              </div>
+              <SelectField<RegionIndex>
+                label="Vùng lương tối thiểu"
+                value={salaryInput.region}
+                onChange={(v) => patch('region', v)}
+                options={[
+                  { value: 0, label: `Vùng I (${fmtNumber(d.policy.minimumWage[0])} ₫)` },
+                  { value: 1, label: `Vùng II (${fmtNumber(d.policy.minimumWage[1])} ₫)` },
+                  { value: 2, label: `Vùng III (${fmtNumber(d.policy.minimumWage[2])} ₫)` },
+                  { value: 3, label: `Vùng IV (${fmtNumber(d.policy.minimumWage[3])} ₫)` },
+                ]}
+              />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Người phụ thuộc hợp lệ
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={100}
-                  disabled={salaryInput.regime !== 'long'}
-                  value={salaryInput.deps}
-                  onChange={(e) => patch('deps', Math.max(0, Math.min(100, Math.floor(Number(e.target.value) || 0))))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                />
-              </div>
+              <NumberField
+                label="Người phụ thuộc hợp lệ"
+                value={salaryInput.deps}
+                min={0}
+                max={100}
+                step={1}
+                stepper
+                disabled={salaryInput.regime !== 'long'}
+                onChange={(v) => patch('deps', Math.floor(v))}
+              />
 
               <MoneyInput
                 label="Thưởng / hoa hồng chịu thuế"
@@ -364,13 +344,18 @@ export const SalaryView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAdvancedDeduct((s) => !s)}
-                  className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                  className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-50/70 dark:text-teal-400 dark:hover:bg-teal-950/40"
                 >
-                  {showAdvancedDeduct ? '▾ Ẩn giảm trừ & khấu trừ bổ sung' : '▸ Mở giảm trừ & khấu trừ bổ sung'}
+                  <span>Giảm trừ &amp; khấu trừ bổ sung</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-150 ${
+                      showAdvancedDeduct ? 'rotate-180' : ''
+                    }`}
+                  />
                 </button>
 
                 {showAdvancedDeduct && (
-                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="mt-3 grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
                     <MoneyInput
                       label="Hưu trí / nhân thọ đủ ĐK"
                       value={salaryInput.pension}
@@ -413,37 +398,25 @@ export const SalaryView: React.FC = () => {
                       onChange={(v) => patch('othercut', v)}
                     />
 
-                    <div className="space-y-2 pt-1 sm:col-span-2">
-                      <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <input
-                          type="checkbox"
-                          checked={salaryInput.self}
-                          disabled={salaryInput.regime !== 'long'}
-                          onChange={(e) => patch('self', e.target.checked)}
-                          className="h-4 w-4 rounded accent-teal-700"
-                        />
-                        <span>Áp dụng giảm trừ bản thân tại nơi trả lương tháng này</span>
-                      </label>
-                      <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <input
-                          type="checkbox"
-                          checked={salaryInput.commit}
-                          disabled={salaryInput.regime !== 'short'}
-                          onChange={(e) => patch('commit', e.target.checked)}
-                          className="h-4 w-4 rounded accent-teal-700"
-                        />
-                        <span>Có cam kết hợp lệ tạm không khấu trừ 10%</span>
-                      </label>
-                      <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <input
-                          type="checkbox"
-                          checked={salaryInput.request10}
-                          disabled={salaryInput.regime !== 'short' || salaryInput.commit || !d.policy.late}
-                          onChange={(e) => patch('request10', e.target.checked)}
-                          className="h-4 w-4 rounded accent-teal-700"
-                        />
-                        <span>Yêu cầu khấu trừ 10% dù dưới ngưỡng 5 triệu (từ 07/2026)</span>
-                      </label>
+                    <div className="space-y-2.5 pt-1 sm:col-span-2">
+                      <CheckboxField
+                        checked={salaryInput.self}
+                        disabled={salaryInput.regime !== 'long'}
+                        onChange={(v) => patch('self', v)}
+                        label="Áp dụng giảm trừ bản thân tại nơi trả lương tháng này"
+                      />
+                      <CheckboxField
+                        checked={salaryInput.commit}
+                        disabled={salaryInput.regime !== 'short'}
+                        onChange={(v) => patch('commit', v)}
+                        label="Có cam kết hợp lệ tạm không khấu trừ 10%"
+                      />
+                      <CheckboxField
+                        checked={salaryInput.request10}
+                        disabled={salaryInput.regime !== 'short' || salaryInput.commit || !d.policy.late}
+                        onChange={(v) => patch('request10', v)}
+                        label="Yêu cầu khấu trừ 10% dù dưới ngưỡng 5 triệu (từ 07/2026)"
+                      />
                     </div>
                   </div>
                 )}
@@ -462,41 +435,30 @@ export const SalaryView: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-3.5">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Chọn nhanh theo tình huống
-                </label>
-                <select
-                  defaultValue=""
-                  onChange={(e) => {
-                    applyPreset(e.target.value);
-                    e.target.value = '';
-                  }}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  <option value="">Áp dụng mẫu cấu hình nhanh…</option>
-                  <option value="standard">Lao động Việt Nam, đủ BH bắt buộc</option>
-                  <option value="freelance">Cư trú, dịch vụ độc lập / không HĐ</option>
-                  <option value="foreign">Lao động nước ngoài (BHXH + BHYT, không BHTN)</option>
-                  <option value="none">Không đóng bảo hiểm tại đơn vị này</option>
-                </select>
-              </div>
+            <div className="space-y-4">
+              <SelectField<string>
+                label="Chọn nhanh theo tình huống"
+                value=""
+                placeholder="Áp dụng mẫu cấu hình nhanh…"
+                onChange={(v) => applyPreset(v)}
+                options={[
+                  { value: 'standard', label: 'Lao động Việt Nam, đủ BH bắt buộc' },
+                  { value: 'freelance', label: 'Cư trú, dịch vụ độc lập / không HĐ' },
+                  { value: 'foreign', label: 'Lao động nước ngoài (BHXH + BHYT, không BHTN)' },
+                  { value: 'none', label: 'Không đóng bảo hiểm tại đơn vị này' },
+                ]}
+              />
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  Căn cứ đóng bảo hiểm
-                </label>
-                <select
-                  value={salaryInput.baseMode}
-                  onChange={(e) => patch('baseMode', e.target.value as InsuranceBaseMode)}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium text-slate-900 focus:border-teal-700 focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                >
-                  <option value="salary">Tự động: Lương cơ bản + Phụ cấp thường xuyên</option>
-                  <option value="custom">Mức lương đóng bảo hiểm riêng</option>
-                  <option value="none">Không đóng bảo hiểm tại đây</option>
-                </select>
-              </div>
+              <SelectField<InsuranceBaseMode>
+                label="Căn cứ đóng bảo hiểm"
+                value={salaryInput.baseMode}
+                onChange={(v) => patch('baseMode', v)}
+                options={[
+                  { value: 'salary', label: 'Tự động: Lương cơ bản + Phụ cấp thường xuyên' },
+                  { value: 'custom', label: 'Mức lương đóng bảo hiểm riêng' },
+                  { value: 'none', label: 'Không đóng bảo hiểm tại đây' },
+                ]}
+              />
 
               {salaryInput.baseMode === 'custom' && (
                 <MoneyInput
@@ -507,7 +469,7 @@ export const SalaryView: React.FC = () => {
                 />
               )}
 
-              <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 pt-0.5 sm:grid-cols-3">
                 {(
                   [
                     ['si', 'BHXH'],
@@ -517,16 +479,14 @@ export const SalaryView: React.FC = () => {
                     ['acc', 'TNLĐ-BNN (DN)'],
                   ] as const
                 ).map(([k, label]) => (
-                  <label key={k} className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={salaryInput[k]}
-                      disabled={salaryInput.baseMode === 'none'}
-                      onChange={(e) => patch(k, e.target.checked)}
-                      className="h-4 w-4 rounded accent-teal-700"
-                    />
-                    <span>{label}</span>
-                  </label>
+                  <CheckboxField
+                    key={k}
+                    variant="tile"
+                    checked={salaryInput[k]}
+                    disabled={salaryInput.baseMode === 'none'}
+                    onChange={(v) => patch(k, v)}
+                    label={label}
+                  />
                 ))}
               </div>
 
@@ -535,27 +495,29 @@ export const SalaryView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowCustomRates((s) => !s)}
-                    className="text-xs font-semibold text-teal-700 hover:underline dark:text-teal-400"
+                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-50/70 dark:text-teal-400 dark:hover:bg-teal-950/40"
                   >
-                    {showCustomRates ? '▾ Ẩn tùy chỉnh tỷ lệ & trần' : '▸ Tùy chỉnh tỷ lệ đóng & trần'}
+                    <span>Tùy chỉnh tỷ lệ đóng &amp; trần bảo hiểm</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform duration-150 ${
+                        showCustomRates ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
                   {showCustomRates && (
-                    <div className="mt-3 grid grid-cols-2 gap-3">
+                    <div className="mt-3 grid grid-cols-2 gap-x-3.5 gap-y-3.5">
                       {INSURANCE_RATE_FIELDS.map((f) => (
-                        <div key={f.key} className="flex flex-col gap-1">
-                          <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-                            {f.label} (%)
-                          </label>
-                          <input
-                            type="number"
-                            min={0}
-                            max={100}
-                            step={0.01}
-                            value={salaryInput[f.key]}
-                            onChange={(e) => patch(f.key, Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-                            className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-2.5 py-1.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-900/60"
-                          />
-                        </div>
+                        <NumberField
+                          key={f.key}
+                          compact
+                          label={f.label}
+                          suffix="%"
+                          min={0}
+                          max={100}
+                          step={0.01}
+                          value={salaryInput[f.key]}
+                          onChange={(v) => patch(f.key, v)}
+                        />
                       ))}
                       <MoneyInput
                         label="Mức tham chiếu riêng (0 = tự động)"

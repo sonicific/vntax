@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTaxLab, type AppViewId } from '../../context/TaxLabContext';
+import { BrandLogo } from '../common/BrandLogo';
 
 interface SidebarProps {
   mobileOpen: boolean;
@@ -56,21 +57,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
 
   const content = (
     <div className="flex h-full flex-col bg-white dark:bg-[#101822]">
-      <div className="flex h-14 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
+      <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
         <button
           type="button"
           onClick={() => {
             setActiveView('salary');
             onCloseMobile();
           }}
-          className="flex items-center gap-2.5 text-left"
+          className="text-left focus-visible:rounded-lg"
+          aria-label="TaxLab VN — Về trang tính lương"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-base font-extrabold text-white">
-            ₫
-          </span>
-          <span className="text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap dark:text-slate-100">
-            TaxLab <span className="text-teal-700 dark:text-teal-400">VN</span>
-          </span>
+          <BrandLogo />
         </button>
         <button
           type="button"

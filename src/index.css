@@ -23,6 +23,71 @@
     font-variant-numeric: tabular-nums lining-nums;
     font-feature-settings: "tnum" 1, "lnum" 1;
   }
+
+  /* Remove default browser number spinners across Chrome, Safari, Edge, Firefox */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Custom range input styling for RangeField */
+  input[type="range"].taxlab-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"].taxlab-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: transparent;
+  }
+
+  input[type="range"].taxlab-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2.5px solid #0f766e;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+    margin-top: -5px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  input[type="range"].taxlab-range:hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+
+  .dark input[type="range"].taxlab-range::-webkit-slider-thumb {
+    background: #0f172a;
+    border-color: #2dd4bf;
+  }
+
+  input[type="range"].taxlab-range::-moz-range-track {
+    height: 6px;
+    background: transparent;
+  }
+
+  input[type="range"].taxlab-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2.5px solid #0f766e;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  }
+
+  .dark input[type="range"].taxlab-range::-moz-range-thumb {
+    background: #0f172a;
+    border-color: #2dd4bf;
+  }
 }
 
 @media print {

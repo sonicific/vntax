@@ -18,6 +18,7 @@ import {
   runBulkPayroll,
 } from '../../engine';
 import type { PolicyYear, RegionIndex } from '../../policies';
+import { SelectField } from '../common/FormControls';
 
 export const BulkPayrollView: React.FC = () => {
   const {
@@ -140,45 +141,36 @@ export const BulkPayrollView: React.FC = () => {
 
       {/* Input Panel */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#131c26]">
-        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">Năm chính sách</label>
-            <select
-              value={year}
-              onChange={(e) => setYear((Number(e.target.value) === 2025 ? 2025 : 2026) as PolicyYear)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            >
-              <option value={2026}>2026 (5 bậc)</option>
-              <option value={2025}>2025 (7 bậc)</option>
-            </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">Tháng</label>
-            <select
-              value={month}
-              onChange={(e) => setMonth(Number(e.target.value))}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            >
-              {Array.from({ length: 12 }, (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  Tháng {i + 1}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">Vùng lương tối thiểu</label>
-            <select
-              value={region}
-              onChange={(e) => setRegion(Number(e.target.value) as RegionIndex)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900"
-            >
-              <option value={0}>Vùng I</option>
-              <option value={1}>Vùng II</option>
-              <option value={2}>Vùng III</option>
-              <option value={3}>Vùng IV</option>
-            </select>
-          </div>
+        <div className="mb-4 grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-3">
+          <SelectField<PolicyYear>
+            label="Năm chính sách"
+            value={year}
+            onChange={setYear}
+            options={[
+              { value: 2026, label: '2026 (5 bậc)' },
+              { value: 2025, label: '2025 (7 bậc)' },
+            ]}
+          />
+          <SelectField<number>
+            label="Tháng"
+            value={month}
+            onChange={setMonth}
+            options={Array.from({ length: 12 }, (_, i) => ({
+              value: i + 1,
+              label: `Tháng ${i + 1}`,
+            }))}
+          />
+          <SelectField<RegionIndex>
+            label="Vùng lương tối thiểu"
+            value={region}
+            onChange={setRegion}
+            options={[
+              { value: 0, label: 'Vùng I' },
+              { value: 1, label: 'Vùng II' },
+              { value: 2, label: 'Vùng III' },
+              { value: 3, label: 'Vùng IV' },
+            ]}
+          />
         </div>
 
         <div className="flex flex-col gap-1.5">
@@ -335,18 +327,20 @@ export const BulkPayrollView: React.FC = () => {
                 Bảng lương chi tiết nhân sự ({filteredRows.length})
               </h2>
               <div className="flex flex-wrap items-center gap-2">
-                <select
+                <SelectField<string>
+                  size="sm"
+                  ariaLabel="Lọc theo phòng ban"
+                  className="w-48"
                   value={deptFilter}
-                  onChange={(e) => setDeptFilter(e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value="ALL">Tất cả phòng ban</option>
-                  {bulkOutput.departments.map((d) => (
-                    <option key={d.department} value={d.department}>
-                      {d.department} ({d.headcount})
-                    </option>
-                  ))}
-                </select>
+                  onChange={setDeptFilter}
+                  options={[
+                    { value: 'ALL', label: 'Tất cả phòng ban' },
+                    ...bulkOutput.departments.map((d) => ({
+                      value: d.department,
+                      label: `${d.department} (${d.headcount})`,
+                    })),
+                  ]}
+                />
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                   <input
@@ -354,7 +348,7 @@ export const BulkPayrollView: React.FC = () => {
                     value={filterText}
                     onChange={(e) => setFilterText(e.target.value)}
                     placeholder="Lọc mã NV…"
-                    className="rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900"
+                    className="h-8 rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-xs text-slate-900 transition-all hover:border-slate-300 focus:border-teal-700 focus:bg-white focus:ring-2 focus:ring-teal-600/15 focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
                   />
                 </div>
               </div>

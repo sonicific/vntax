@@ -16,6 +16,7 @@ import {
   type UnemploymentInput,
 } from '../../engine';
 import type { PolicyYear, RegionIndex } from '../../policies';
+import { CheckboxField, NumberField, SelectField } from '../common/FormControls';
 import { MoneyInput } from '../common/MoneyInput';
 
 type BenefitTab = 'overtime' | 'unemployment' | 'maternity' | 'severance' | 'leave' | 'pension';
@@ -152,7 +153,7 @@ export const LaborBenefitsView: React.FC = () => {
             <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
               Ngày công &amp; Giờ làm thêm (Điều 98 BLLĐ, NĐ 145/2020)
             </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
               <MoneyInput
                 className="sm:col-span-2"
                 label="Lương tháng theo hợp đồng"
@@ -161,23 +162,21 @@ export const LaborBenefitsView: React.FC = () => {
               />
               {(
                 [
-                  ['days', 'Ngày công chuẩn', 1, 31, 1],
-                  ['paidDays', 'Ngày công hưởng lương', 0, 31, 0.5],
-                  ['hoursPerDay', 'Giờ làm chuẩn / ngày', 1, 12, 0.5],
+                  ['days', 'Ngày công chuẩn', 1, 31, 1, 'ngày'],
+                  ['paidDays', 'Ngày công hưởng lương', 0, 31, 0.5, 'ngày'],
+                  ['hoursPerDay', 'Giờ làm chuẩn / ngày', 1, 12, 0.5, 'giờ'],
                 ] as const
-              ).map(([k, label, min, max, step]) => (
-                <div key={k} className="flex flex-col gap-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">{label}</label>
-                  <input
-                    type="number"
-                    min={min}
-                    max={max}
-                    step={step}
-                    value={ot[k]}
-                    onChange={(e) => setOt((p) => ({ ...p, [k]: Number(e.target.value) || 0 }))}
-                    className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  />
-                </div>
+              ).map(([k, label, min, max, step, suffix]) => (
+                <NumberField
+                  key={k}
+                  label={label}
+                  min={min}
+                  max={max}
+                  step={step}
+                  suffix={suffix}
+                  value={ot[k]}
+                  onChange={(v) => setOt((p) => ({ ...p, [k]: v }))}
+                />
               ))}
               <MoneyInput
                 label="Lương giờ thực trả (0 = tự tính)"
@@ -185,17 +184,16 @@ export const LaborBenefitsView: React.FC = () => {
                 onChange={(v) => setOt((p) => ({ ...p, hourlyOverride: v }))}
               />
 
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Năm tính miễn thuế OT</label>
-                <select
-                  value={ot.year}
-                  onChange={(e) => setOt((p) => ({ ...p, year: (Number(e.target.value) === 2025 ? 2025 : 2026) as PolicyYear }))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value={2026}>2026 (miễn toàn bộ phần OT đủ ĐK)</option>
-                  <option value={2025}>2025 (chỉ miễn phần chênh lệch tăng thêm)</option>
-                </select>
-              </div>
+              <SelectField<PolicyYear>
+                className="sm:col-span-2"
+                label="Năm tính miễn thuế OT"
+                value={ot.year}
+                onChange={(v) => setOt((p) => ({ ...p, year: v }))}
+                options={[
+                  { value: 2026, label: '2026 (miễn toàn bộ phần OT đủ ĐK)' },
+                  { value: 2025, label: '2025 (chỉ miễn phần chênh lệch tăng thêm)' },
+                ]}
+              />
 
               {(
                 [
@@ -209,30 +207,26 @@ export const LaborBenefitsView: React.FC = () => {
                   ['nightHolidayOt', 'OT đêm ngày lễ, Tết (390%)'],
                 ] as const
               ).map(([k, label]) => (
-                <div key={k} className="flex flex-col gap-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">{label}</label>
-                  <input
-                    type="number"
-                    min={0}
-                    max={744}
-                    step={0.5}
-                    value={ot[k]}
-                    onChange={(e) => setOt((p) => ({ ...p, [k]: Math.max(0, Number(e.target.value) || 0) }))}
-                    className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                  />
-                </div>
+                <NumberField
+                  key={k}
+                  label={label}
+                  min={0}
+                  max={744}
+                  step={0.5}
+                  suffix="giờ"
+                  value={ot[k]}
+                  onChange={(v) => setOt((p) => ({ ...p, [k]: v }))}
+                />
               ))}
             </div>
 
-            <label className="flex items-center gap-2 pt-1 text-xs text-slate-700 dark:text-slate-300">
-              <input
-                type="checkbox"
+            <div className="pt-1">
+              <CheckboxField
                 checked={ot.eligibleExempt}
-                onChange={(e) => setOt((p) => ({ ...p, eligibleExempt: e.target.checked }))}
-                className="h-4 w-4 rounded accent-teal-700"
+                onChange={(v) => setOt((p) => ({ ...p, eligibleExempt: v }))}
+                label="Xác nhận giờ làm thêm & ca đêm đủ điều kiện miễn thuế TNCN"
               />
-              <span>Xác nhận giờ làm thêm &amp; ca đêm đủ điều kiện miễn thuế TNCN</span>
-            </label>
+            </div>
           </section>
 
           <div className="space-y-5 xl:col-span-6">
@@ -307,52 +301,45 @@ export const LaborBenefitsView: React.FC = () => {
               value={unemp.avgSalary6m}
               onChange={(v) => setUnemp((p) => ({ ...p, avgSalary6m: v }))}
             />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số tháng đóng chưa hưởng</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={600}
-                  value={unemp.monthsPaid}
-                  onChange={(e) => setUnemp((p) => ({ ...p, monthsPaid: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Năm chính sách</label>
-                <select
-                  value={unemp.year}
-                  onChange={(e) => setUnemp((p) => ({ ...p, year: (Number(e.target.value) === 2025 ? 2025 : 2026) as PolicyYear }))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value={2026}>2026</option>
-                  <option value={2025}>2025</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1 sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Vùng lương tối thiểu tháng cuối đóng</label>
-                <select
-                  value={unemp.region}
-                  onChange={(e) => setUnemp((p) => ({ ...p, region: Number(e.target.value) as RegionIndex }))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value={0}>Vùng I</option>
-                  <option value={1}>Vùng II</option>
-                  <option value={2}>Vùng III</option>
-                  <option value={3}>Vùng IV</option>
-                </select>
-              </div>
-            </div>
-            <label className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-              <input
-                type="checkbox"
-                checked={unemp.eligible}
-                onChange={(e) => setUnemp((p) => ({ ...p, eligible: e.target.checked }))}
-                className="mt-0.5 h-4 w-4 rounded accent-teal-700"
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
+              <NumberField
+                label="Số tháng đóng chưa hưởng"
+                min={0}
+                max={600}
+                step={1}
+                suffix="tháng"
+                value={unemp.monthsPaid}
+                onChange={(v) => setUnemp((p) => ({ ...p, monthsPaid: Math.floor(v) }))}
               />
-              <span>Xác nhận đủ điều kiện Điều 38 Luật Việc làm 2025 (chấm dứt HĐ đúng luật, nộp hồ sơ trong 3 tháng).</span>
-            </label>
+              <SelectField<PolicyYear>
+                label="Năm chính sách"
+                value={unemp.year}
+                onChange={(v) => setUnemp((p) => ({ ...p, year: v }))}
+                options={[
+                  { value: 2026, label: '2026' },
+                  { value: 2025, label: '2025' },
+                ]}
+              />
+              <SelectField<RegionIndex>
+                className="sm:col-span-2"
+                label="Vùng lương tối thiểu tháng cuối đóng"
+                value={unemp.region}
+                onChange={(v) => setUnemp((p) => ({ ...p, region: v }))}
+                options={[
+                  { value: 0, label: 'Vùng I' },
+                  { value: 1, label: 'Vùng II' },
+                  { value: 2, label: 'Vùng III' },
+                  { value: 3, label: 'Vùng IV' },
+                ]}
+              />
+            </div>
+            <div className="pt-1">
+              <CheckboxField
+                checked={unemp.eligible}
+                onChange={(v) => setUnemp((p) => ({ ...p, eligible: v }))}
+                label="Xác nhận đủ điều kiện Điều 38 Luật Việc làm 2025 (chấm dứt HĐ đúng luật, nộp hồ sơ trong 3 tháng)."
+              />
+            </div>
           </section>
 
           <div className="space-y-5 xl:col-span-7">
@@ -399,55 +386,51 @@ export const LaborBenefitsView: React.FC = () => {
               value={mat.avgSalary6m}
               onChange={(v) => setMat((p) => ({ ...p, avgSalary6m: v }))}
             />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Tháng đóng trong 12T trước sinh</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={12}
-                  value={mat.monthsPaidLast12m}
-                  onChange={(e) => setMat((p) => ({ ...p, monthsPaidLast12m: Number(e.target.value) || 0 }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số con sinh lần này</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={5}
-                  value={mat.babiesCount}
-                  onChange={(e) => setMat((p) => ({ ...p, babiesCount: Math.max(1, Number(e.target.value) || 1) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Thời điểm sinh (mức tham chiếu)</label>
-                <select
-                  value={`${mat.year}-${mat.month >= 7 ? 'H2' : 'H1'}`}
-                  onChange={(e) => {
-                    const [y, h] = e.target.value.split('-');
-                    setMat((p) => ({ ...p, year: (Number(y) === 2025 ? 2025 : 2026) as PolicyYear, month: h === 'H2' ? 8 : 3 }));
-                  }}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value="2026-H2">Từ 07/2026 (2,53 triệu)</option>
-                  <option value="2026-H1">H1/2026 (2,34 triệu)</option>
-                  <option value="2025-H2">2025 (2,34 triệu)</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Hình thức sinh</label>
-                <select
-                  value={mat.birthType}
-                  onChange={(e) => setMat((p) => ({ ...p, birthType: e.target.value === 'normal' ? 'normal' : 'csection_or_twins' }))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value="normal">Sinh thường (dưỡng sức 5 ngày)</option>
-                  <option value="csection_or_twins">Sinh mổ / phẫu thuật (7 ngày)</option>
-                </select>
-              </div>
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
+              <NumberField
+                label="Tháng đóng trong 12T trước sinh"
+                min={0}
+                max={12}
+                step={1}
+                stepper
+                value={mat.monthsPaidLast12m}
+                onChange={(v) => setMat((p) => ({ ...p, monthsPaidLast12m: Math.floor(v) }))}
+              />
+              <NumberField
+                label="Số con sinh lần này"
+                min={1}
+                max={5}
+                step={1}
+                stepper
+                value={mat.babiesCount}
+                onChange={(v) => setMat((p) => ({ ...p, babiesCount: Math.max(1, Math.floor(v)) }))}
+              />
+              <SelectField<string>
+                label="Thời điểm sinh (mức tham chiếu)"
+                value={`${mat.year}-${mat.month >= 7 ? 'H2' : 'H1'}`}
+                onChange={(val) => {
+                  const [y, h] = val.split('-');
+                  setMat((p) => ({
+                    ...p,
+                    year: (Number(y) === 2025 ? 2025 : 2026) as PolicyYear,
+                    month: h === 'H2' ? 8 : 3,
+                  }));
+                }}
+                options={[
+                  { value: '2026-H2', label: 'Từ 07/2026 (2,53 triệu)' },
+                  { value: '2026-H1', label: 'H1/2026 (2,34 triệu)' },
+                  { value: '2025-H2', label: '2025 (2,34 triệu)' },
+                ]}
+              />
+              <SelectField<'normal' | 'csection_or_twins'>
+                label="Hình thức sinh"
+                value={mat.birthType}
+                onChange={(v) => setMat((p) => ({ ...p, birthType: v }))}
+                options={[
+                  { value: 'normal', label: 'Sinh thường (dưỡng sức 5 ngày)' },
+                  { value: 'csection_or_twins', label: 'Sinh mổ / phẫu thuật (7 ngày)' },
+                ]}
+              />
             </div>
           </section>
 
@@ -491,48 +474,38 @@ export const LaborBenefitsView: React.FC = () => {
               value={sev.avgSalary6m}
               onChange={(v) => setSev((p) => ({ ...p, avgSalary6m: v }))}
             />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Tổng số năm làm việc</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={50}
-                  step={0.5}
-                  value={sev.totalYearsWorked}
-                  onChange={(e) => setSev((p) => ({ ...p, totalYearsWorked: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số năm đã đóng BHTN</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={50}
-                  step={0.5}
-                  value={sev.yearsWithUi}
-                  onChange={(e) => setSev((p) => ({ ...p, yearsWithUi: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
+              <NumberField
+                label="Tổng số năm làm việc"
+                min={0}
+                max={50}
+                step={0.5}
+                suffix="năm"
+                value={sev.totalYearsWorked}
+                onChange={(v) => setSev((p) => ({ ...p, totalYearsWorked: v }))}
+              />
+              <NumberField
+                label="Số năm đã đóng BHTN"
+                min={0}
+                max={50}
+                step={0.5}
+                suffix="năm"
+                value={sev.yearsWithUi}
+                onChange={(v) => setSev((p) => ({ ...p, yearsWithUi: v }))}
+              />
             </div>
-            <div className="flex flex-col gap-1">
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Loại trợ cấp</label>
-              <select
-                value={sev.reason}
-                onChange={(e) =>
-                  setSev((p) => ({
-                    ...p,
-                    reason: e.target.value === 'restructure_redundancy' ? 'restructure_redundancy' : 'resignation_or_expiry',
-                  }))
-                }
-                className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-              >
-                <option value="resignation_or_expiry">Trợ cấp thôi việc (0,5 tháng lương / năm)</option>
-                <option value="restructure_redundancy">Trợ cấp mất việc làm do tái cơ cấu (1 tháng / năm, tối thiểu 2T)</option>
-              </select>
-            </div>
+            <SelectField<'resignation_or_expiry' | 'restructure_redundancy'>
+              label="Loại trợ cấp"
+              value={sev.reason}
+              onChange={(v) => setSev((p) => ({ ...p, reason: v }))}
+              options={[
+                { value: 'resignation_or_expiry', label: 'Trợ cấp thôi việc (0,5 tháng lương / năm)' },
+                {
+                  value: 'restructure_redundancy',
+                  label: 'Trợ cấp mất việc làm do tái cơ cấu (1 tháng / năm, tối thiểu 2T)',
+                },
+              ]}
+            />
           </section>
 
           <div className="space-y-5 xl:col-span-7">
@@ -562,30 +535,25 @@ export const LaborBenefitsView: React.FC = () => {
               value={leaveSalary.monthlySalary}
               onChange={(v) => setLeaveSalary((p) => ({ ...p, monthlySalary: v }))}
             />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Ngày công chuẩn / tháng</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={31}
-                  value={leaveSalary.standardDays}
-                  onChange={(e) => setLeaveSalary((p) => ({ ...p, standardDays: Number(e.target.value) || 26 }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số ngày phép còn dư</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={60}
-                  step={0.5}
-                  value={leaveSalary.unusedLeaveDays}
-                  onChange={(e) => setLeaveSalary((p) => ({ ...p, unusedLeaveDays: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
+              <NumberField
+                label="Ngày công chuẩn / tháng"
+                min={1}
+                max={31}
+                step={1}
+                suffix="ngày"
+                value={leaveSalary.standardDays}
+                onChange={(v) => setLeaveSalary((p) => ({ ...p, standardDays: Math.max(1, v) }))}
+              />
+              <NumberField
+                label="Số ngày phép còn dư"
+                min={0}
+                max={60}
+                step={0.5}
+                suffix="ngày"
+                value={leaveSalary.unusedLeaveDays}
+                onChange={(v) => setLeaveSalary((p) => ({ ...p, unusedLeaveDays: v }))}
+              />
             </div>
           </section>
 
@@ -613,40 +581,35 @@ export const LaborBenefitsView: React.FC = () => {
               value={pension.avgAdjustedSalary}
               onChange={(v) => setPension((p) => ({ ...p, avgAdjustedSalary: v }))}
             />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số năm đóng BHXH</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={50}
-                  value={pension.yearsPaid}
-                  onChange={(e) => setPension((p) => ({ ...p, yearsPaid: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Giới tính</label>
-                <select
-                  value={pension.gender}
-                  onChange={(e) => setPension((p) => ({ ...p, gender: e.target.value === 'female' ? 'female' : 'male' }))}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                >
-                  <option value="male">Nam (20 năm = 45%; 15–19 năm = 40%+1%/năm)</option>
-                  <option value="female">Nữ (15 năm = 45%, thêm 2%/năm)</option>
-                </select>
-              </div>
-              <div className="flex flex-col gap-1 sm:col-span-2">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Số năm nghỉ hưu sớm trước tuổi (trừ 2%/năm)</label>
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={pension.earlyRetireYears}
-                  onChange={(e) => setPension((p) => ({ ...p, earlyRetireYears: Math.max(0, Number(e.target.value) || 0) }))}
-                  className="tnum rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-4 sm:grid-cols-2">
+              <NumberField
+                label="Số năm đóng BHXH"
+                min={0}
+                max={50}
+                step={1}
+                suffix="năm"
+                value={pension.yearsPaid}
+                onChange={(v) => setPension((p) => ({ ...p, yearsPaid: Math.floor(v) }))}
+              />
+              <SelectField<'male' | 'female'>
+                label="Giới tính"
+                value={pension.gender}
+                onChange={(v) => setPension((p) => ({ ...p, gender: v }))}
+                options={[
+                  { value: 'male', label: 'Nam (20 năm = 45%; 15–19 năm = 40%+1%/năm)' },
+                  { value: 'female', label: 'Nữ (15 năm = 45%, thêm 2%/năm)' },
+                ]}
+              />
+              <NumberField
+                className="sm:col-span-2"
+                label="Số năm nghỉ hưu sớm trước tuổi (trừ 2%/năm)"
+                min={0}
+                max={10}
+                step={1}
+                stepper
+                value={pension.earlyRetireYears}
+                onChange={(v) => setPension((p) => ({ ...p, earlyRetireYears: Math.floor(v) }))}
+              />
             </div>
           </section>
 

@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { HelpCircle } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
 import { fmtNumber, isValidMoney, parseMoney } from '../../engine';
-import { useTaxLab } from '../../context/TaxLabContext';
+import { FieldLabel } from './FormControls';
 
 interface MoneyInputProps {
   id?: string;
@@ -26,7 +25,8 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
   className = '',
   placeholder = '0',
 }) => {
-  const { openHelp } = useTaxLab();
+  const autoId = useId();
+  const controlId = id || autoId;
   const [text, setText] = useState(() => fmtNumber(value));
   const [focused, setFocused] = useState(false);
   const [invalid, setInvalid] = useState(false);
@@ -62,28 +62,11 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
   };
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
-      <div className="flex items-center justify-between gap-1.5">
-        <label
-          htmlFor={id}
-          className="text-xs font-semibold text-slate-700 dark:text-slate-300"
-        >
-          {label}
-        </label>
-        {helpKey && (
-          <button
-            type="button"
-            onClick={() => openHelp(helpKey)}
-            aria-label={`Giải thích: ${label}`}
-            className="inline-flex h-5 w-5 items-center justify-center rounded text-slate-400 transition-colors hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700 dark:hover:text-teal-400"
-          >
-            <HelpCircle className="h-3.5 w-3.5" />
-          </button>
-        )}
-      </div>
+    <div className={`flex h-full flex-col ${className}`}>
+      <FieldLabel htmlFor={controlId} label={label} helpKey={helpKey} />
       <div className="relative">
         <input
-          id={id}
+          id={controlId}
           type="text"
           inputMode="numeric"
           autoComplete="off"
@@ -94,22 +77,26 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
           onBlur={handleBlur}
           onChange={handleChange}
           aria-invalid={invalid}
-          className={`tnum w-full rounded-lg border bg-slate-50/70 px-3 py-2 pr-8 text-sm font-medium text-slate-900 transition-colors placeholder:text-slate-400 focus:border-teal-700 focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900/60 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-slate-900 ${
+          className={`tnum h-10 w-full rounded-lg border bg-slate-50/70 px-3 pr-8 text-sm font-medium text-slate-900 transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-700 focus:bg-white focus:ring-2 focus:ring-teal-600/15 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-slate-600 dark:focus:border-teal-400 dark:focus:bg-slate-900 dark:focus:ring-teal-400/15 ${
             invalid
-              ? 'border-red-500 bg-red-50/40 dark:border-red-500'
+              ? 'border-red-500 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500'
               : 'border-slate-200 dark:border-slate-700'
           }`}
         />
-        <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400">
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 dark:text-slate-500">
           ₫
         </span>
       </div>
       {invalid ? (
-        <p className="text-[11px] font-medium text-red-600 dark:text-red-400">
+        <p className="mt-1 text-[11px] font-medium text-red-600 dark:text-red-400">
           Nhập số nguyên không âm, tối đa 10.000 tỷ.
         </p>
       ) : (
-        hint && <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{hint}</p>
+        hint && (
+          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            {hint}
+          </p>
+        )
       )}
     </div>
   );

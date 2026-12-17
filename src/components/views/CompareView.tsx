@@ -17,6 +17,7 @@ import {
   SOLVE_STATUS_META,
   solveSalary,
 } from '../../engine';
+import { RangeField, SelectField } from '../common/FormControls';
 
 export const CompareView: React.FC = () => {
   const {
@@ -264,45 +265,34 @@ export const CompareView: React.FC = () => {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  Gross khởi điểm (từ bảng lương hiện tại)
-                </p>
-                <p className="font-mono-num mt-1 text-lg font-bold text-slate-900 dark:text-slate-100">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-3">
+              <div className="flex h-full flex-col">
+                <div className="flex flex-1 items-end pb-1.5">
+                  <span className="text-xs leading-snug font-semibold text-slate-700 dark:text-slate-300">
+                    Gross khởi điểm (từ bảng lương hiện tại)
+                  </span>
+                </div>
+                <div className="font-mono-num flex h-10 items-center rounded-lg border border-slate-200 bg-slate-50/70 px-3 text-sm font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100">
                   {fmtMoney(salaryResult.gross)}
-                </p>
+                </div>
               </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  Tốc độ tăng lương mỗi năm ({annualRaisePct}%)
-                </label>
-                <input
-                  type="range"
-                  min={0}
-                  max={30}
-                  step={1}
-                  value={annualRaisePct}
-                  onChange={(e) => setAnnualRaisePct(Number(e.target.value))}
-                  className="mt-1 accent-teal-700"
-                />
-              </div>
-              <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                  Số năm mô phỏng
-                </label>
-                <select
-                  value={yearsCount}
-                  onChange={(e) => setYearsCount(Number(e.target.value))}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900"
-                >
-                  {[3, 5, 7, 10].map((y) => (
-                    <option key={y} value={y}>
-                      {y} năm
-                    </option>
-                  ))}
-                </select>
-              </div>
+
+              <RangeField
+                label="Tốc độ tăng lương mỗi năm"
+                value={annualRaisePct}
+                min={0}
+                max={30}
+                step={1}
+                valueDisplay={`${annualRaisePct}% / năm`}
+                onChange={setAnnualRaisePct}
+              />
+
+              <SelectField<number>
+                label="Số năm mô phỏng"
+                value={yearsCount}
+                onChange={setYearsCount}
+                options={[3, 5, 7, 10].map((y) => ({ value: y, label: `${y} năm` }))}
+              />
             </div>
 
             <div className="mt-5 overflow-x-auto">

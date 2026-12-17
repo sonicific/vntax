@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Building2, FileText, ImagePlus, Printer, Users, X } from 'lucide-react';
 import { useTaxLab } from '../../context/TaxLabContext';
 import { fmtMoney, fmtNumber, type SalaryInput, type SalaryResult } from '../../engine';
+import { CheckboxField, SelectField, TextField } from '../common/FormControls';
 
 interface SinglePayslipCardProps {
   companyName: string;
@@ -335,7 +336,7 @@ export const PayslipView: React.FC = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 gap-3.5">
             {(
               [
                 ['companyName', 'Tên công ty'],
@@ -345,15 +346,12 @@ export const PayslipView: React.FC = () => {
                 ['payDate', 'Ngày chi trả'],
               ] as const
             ).map(([k, label]) => (
-              <div key={k} className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</label>
-                <input
-                  type="text"
-                  value={payslipMeta[k]}
-                  onChange={(e) => updateMeta(k, e.target.value)}
-                  className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                />
-              </div>
+              <TextField
+                key={k}
+                label={label}
+                value={payslipMeta[k]}
+                onChange={(v) => updateMeta(k, v)}
+              />
             ))}
 
             {!isBatchMode && (
@@ -368,64 +366,52 @@ export const PayslipView: React.FC = () => {
                     ['bankAccount', 'Số tài khoản ngân hàng'],
                   ] as const
                 ).map(([k, label]) => (
-                  <div key={k} className="flex flex-col gap-1">
-                    <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">{label}</label>
-                    <input
-                      type="text"
-                      value={payslipMeta[k]}
-                      onChange={(e) => updateMeta(k, e.target.value)}
-                      className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
-                    />
-                  </div>
+                  <TextField
+                    key={k}
+                    label={label}
+                    value={payslipMeta[k]}
+                    onChange={(v) => updateMeta(k, v)}
+                  />
                 ))}
               </>
             )}
 
-            <div className="flex flex-col gap-1">
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Ghi chú cuối phiếu lương
               </label>
               <textarea
                 rows={3}
                 value={payslipMeta.note}
                 onChange={(e) => updateMeta('note', e.target.value)}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs text-slate-900 focus:border-teal-700 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
+                className="rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm text-slate-900 transition-all hover:border-slate-300 focus:border-teal-700 focus:bg-white focus:ring-2 focus:ring-teal-600/15 focus:outline-none dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-100"
               />
             </div>
           </div>
 
           {isBatchMode && (
-            <div className="space-y-3 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <div className="space-y-3.5 border-t border-slate-200 pt-4 dark:border-slate-800">
               <div className="text-xs font-bold text-slate-900 dark:text-slate-100">
                 Chế độ hàng loạt ({selectedBulkPayslipRows.length} phiếu)
               </div>
-              <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                <input
-                  type="checkbox"
-                  checked={printAllBatch}
-                  onChange={(e) => setPrintAllBatch(e.target.checked)}
-                  className="h-4 w-4 rounded accent-teal-700"
-                />
-                <span>Hiển thị &amp; in toàn bộ {selectedBulkPayslipRows.length} phiếu lương cùng lúc (mỗi phiếu 1 trang A4)</span>
-              </label>
+              <CheckboxField
+                variant="switch"
+                checked={printAllBatch}
+                onChange={setPrintAllBatch}
+                label={`Hiển thị & in toàn bộ ${selectedBulkPayslipRows.length} phiếu cùng lúc`}
+                description="Mỗi phiếu lương tự động tách 1 trang A4 khi xuất PDF."
+              />
 
               {!printAllBatch && (
-                <div className="flex flex-col gap-1">
-                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-400">
-                    Xem trước nhân sự
-                  </label>
-                  <select
-                    value={activeBatchIdx}
-                    onChange={(e) => setActiveBatchIdx(Number(e.target.value))}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    {selectedBulkPayslipRows.map((r, i) => (
-                      <option key={r.id} value={i}>
-                        {r.id} · {r.department} · Net {fmtMoney(r.result.net)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <SelectField<number>
+                  label="Xem trước nhân sự"
+                  value={activeBatchIdx}
+                  onChange={setActiveBatchIdx}
+                  options={selectedBulkPayslipRows.map((r, i) => ({
+                    value: i,
+                    label: `${r.id} · ${r.department} · Net ${fmtMoney(r.result.net)}`,
+                  }))}
+                />
               )}
             </div>
           )}
