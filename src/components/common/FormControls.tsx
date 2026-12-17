@@ -157,7 +157,7 @@ export function SelectField<T extends string | number = string>({
       : 'h-10 px-3 text-sm rounded-lg';
 
   return (
-    <div ref={containerRef} className={`flex h-full flex-col ${className}`}>
+    <div ref={containerRef} className={`flex flex-col ${className}`}>
       {label && <FieldLabel htmlFor={controlId} label={label} helpKey={helpKey} />}
       <div className="relative">
         <button
@@ -285,7 +285,7 @@ export const NumberField: React.FC<NumberFieldProps> = ({
   };
 
   return (
-    <div className={`flex h-full flex-col ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       <FieldLabel htmlFor={controlId} label={label} helpKey={helpKey} compact={compact} />
       {stepper ? (
         <div
@@ -378,7 +378,7 @@ export const TextField: React.FC<TextFieldProps> = ({
   const controlId = id || autoId;
 
   return (
-    <div className={`flex h-full flex-col ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       <FieldLabel htmlFor={controlId} label={label} helpKey={helpKey} />
       <input
         id={controlId}
@@ -546,7 +546,7 @@ export const RangeField: React.FC<RangeFieldProps> = ({
   const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
 
   return (
-    <div className={`flex h-full flex-col ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       <div className="flex flex-1 items-end justify-between gap-2 pb-1.5">
         <span className="text-xs leading-snug font-semibold text-slate-700 dark:text-slate-300">
           {label}

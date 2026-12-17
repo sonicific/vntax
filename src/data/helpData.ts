@@ -47,8 +47,8 @@ export const HELP_SOURCES: Record<string, { title: string; url: string }> = {
 export const HELP_DATA: Record<string, HelpEntry> = {
   general: {
     title: 'Hướng dẫn sử dụng TaxLab VN',
-    body: '1. Chọn năm (2025/2026), tháng, vùng và chế độ Gross → Net hoặc Net → Gross.\n2. Nhập thu nhập, phụ cấp, người phụ thuộc và căn cứ bảo hiểm.\n3. Mở "Giải thích cách tính" (Calculation Audit Trail) để kiểm tra chi tiết từng bước và căn cứ pháp lý.\n4. Tạo phiếu lương PDF (Payslip), tính bảng lương hàng loạt (Bulk Payroll), ước tính hoàn thuế năm hoặc kiểm tra điều kiện người phụ thuộc.\n5. Nhấn Ctrl+K để mở Command Palette tìm nhanh mọi công cụ.',
-    example: 'Mọi dữ liệu chỉ lưu trên trình duyệt của bạn (LocalStorage). Dùng nút Xuất JSON để sao lưu định kỳ.',
+    body: '1. Chọn năm (2025 / 2026 / 2027), tháng, vùng và chế độ Gross → Net hoặc Net → Gross.\n2. Nhập thu nhập, phụ cấp, tiền ăn giữa ca (tự tách miễn thuế), người phụ thuộc và căn cứ bảo hiểm.\n3. Mở "Giải thích cách tính" (Calculation Audit Trail) để kiểm tra chi tiết từng bước và căn cứ pháp lý.\n4. Tạo phiếu lương PDF (Payslip), tính bảng lương hàng loạt (Bulk Payroll), ước tính hoàn thuế năm hoặc tính thuế hộ kinh doanh / cho thuê nhà / tài sản số.\n5. Nhấn Ctrl+K để mở Command Palette tìm nhanh mọi công cụ.',
+    example: 'Mọi dữ liệu chỉ lưu trên trình duyệt của bạn (LocalStorage). Liên kết chia sẻ mã hóa trong #hash và không gửi lên máy chủ.',
     sourceKey: 'decree',
   },
   amount: {
@@ -68,6 +68,12 @@ export const HELP_DATA: Record<string, HelpEntry> = {
     body: 'Các khoản phụ cấp cố định gắn với quá trình làm việc (chức vụ, trách nhiệm, thâm niên...) được cộng tự động vào căn cứ đóng BH cùng lương cơ bản và chịu thuế TNCN.',
     example: 'Lương 25 triệu + phụ cấp chức vụ 5 triệu → Căn cứ BH tự động = 30 triệu.',
     sourceKey: 'wage',
+  },
+  mealAllowance: {
+    title: 'Tiền ăn giữa ca / ăn trưa (tự tách miễn thuế)',
+    body: 'Nếu doanh nghiệp chi tiền ăn giữa ca bằng tiền mặt cho người lao động, phần trong mức trần được miễn thuế TNCN, phần vượt trần cộng vào thu nhập chịu thuế. Công cụ tự động tách theo kỳ: 730.000 ₫/tháng (2025 & H1/2026) và 1.200.000 ₫/tháng (từ 01/07/2026 theo NĐ 253/2026 & năm 2027).',
+    example: 'Chi tiền ăn 1.500.000 ₫ vào Tháng 10/2026 → tự động miễn thuế 1.200.000 ₫, tính thuế 300.000 ₫.',
+    sourceKey: 'decree',
   },
   housing: {
     title: 'Tiền nhà, điện nước DN trả thay',

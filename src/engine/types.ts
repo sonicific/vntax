@@ -34,6 +34,7 @@ export interface SalaryInput extends InsuranceRates {
   bonus: number;
   allow: number;
   regAllow: number;
+  mealAllowance: number; // Tiền ăn giữa ca (tự động tách miễn thuế 730k / 1,2tr theo chính sách)
   exempt: number;
   benefit: number;
   housing: number;
@@ -57,6 +58,7 @@ export interface SalaryInput extends InsuranceRates {
   acc: boolean;
   customRef: number;
   customMin: number;
+  customRacc?: boolean;
 }
 
 export interface ProgressiveBandResult {
@@ -83,6 +85,7 @@ export interface InsuranceResult {
   rhi: number;
   rui: number;
   racc: number;
+  effectiveRaccRate: number;
   runion: number;
   erTotal: number;
 }
@@ -101,6 +104,9 @@ export interface SalaryResult {
   insurance: InsuranceResult;
   gross: number;
   regAllow: number;
+  mealAllowance: number;
+  mealExempt: number;
+  mealTaxable: number;
   cash: number;
   houseTax: number;
   taxable: number;

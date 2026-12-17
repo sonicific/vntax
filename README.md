@@ -68,6 +68,15 @@
 | 🧾 **Calculation Inspector**   | Receipt tóm tắt engine, policy version, kỳ tính, các bước và công thức Net; sao chép nhanh để đối chiếu                                                                                                                                    |
 | 📚 **Chính sách**              | Bảng tham số theo năm, cách tính và danh mục nguồn pháp lý có liên kết                                                                                                                                                                     |
 
+## Văn bản pháp lý đã tích hợp (2025–2027)
+
+- **Luật Thuế TNCN 109/2025/QH15 & NĐ 253/2026/NĐ-CP**: Biểu thuế 5 bậc, giảm trừ gia cảnh 15,5 / 6,2 triệu, ngưỡng khấu trừ 10% lên 5 triệu (từ 01/07/2026), miễn thuế tiền ăn giữa ca 1,2 triệu/tháng (từ 01/07/2026), giảm trừ y tế/giáo dục, thuế 4 nhóm tài sản mới (tài sản số, tên miền `.vn`, tín chỉ carbon, biển số trúng đấu giá).
+- **NĐ 141/2026/NĐ-CP**: Ngưỡng miễn thuế GTGT/TNCN 1 tỷ đồng/năm từ 01/01/2026 cho hộ kinh doanh và cho thuê tài sản; tính TNCN phần vượt 1 tỷ hoặc theo lợi nhuận (15% / 17% / 20%).
+- **NQ 43/2026/QH16 & NĐ 398/2026/NĐ-CP**: Giảm 30% thuế TNCN từ kinh doanh năm 2026–2027 cho doanh thu ≤ 10 tỷ đồng.
+- **NĐ 293/2025/NĐ-CP & NĐ 399/2026/NĐ-CP**: Lương tối thiểu vùng 2026 và 2027 (5,70 / 5,08 / 4,45 / 4,04 triệu từ 01/01/2027).
+- **NĐ 424/2026/NĐ-CP**: Giảm mức đóng quỹ TNLĐ-BNN của doanh nghiệp từ 0,5% xuống 0,3% giai đoạn 01/02/2027 – 31/12/2027.
+- **Luật Dân số 2025 & Luật BHXH 41/2024 (sửa đổi bởi Luật 53/2026/QH16)**: Chế độ thai sản sinh con thứ hai từ 01/07/2026 (mẹ 7 tháng, cha 10 ngày làm việc).
+
 ## 🚀 Bắt đầu
 
 ### Cách 1 — Mở trực tiếp

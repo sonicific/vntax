@@ -96,7 +96,7 @@ export const CompareView: React.FC = () => {
             So sánh Offer, Mô phỏng tăng lương &amp; Lịch sử
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Quản lý phương án lương, đối chiếu chính sách 2025 vs 2026 và theo dõi lịch sử lương hàng tháng.
+            Quản lý phương án lương, đối chiếu chính sách 2025 – 2026 – 2027 và theo dõi lịch sử lương hàng tháng.
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export const CompareView: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-teal-600 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <GitCompareArrows className="h-3.5 w-3.5" />
-              <span>Thêm đối chiếu 2025 vs 2026</span>
+              <span>Thêm đối chiếu 2025 / 2026 / 2027</span>
             </button>
             {scenarios.length > 0 && (
               <button
@@ -176,7 +176,7 @@ export const CompareView: React.FC = () => {
                   {solvedScenarios.length === 0 ? (
                     <tr>
                       <td colSpan={9} className="py-8 text-center text-slate-500">
-                        Chưa có kịch bản nào. Bấm "Thêm đối chiếu 2025 vs 2026" hoặc "Lưu bảng lương hiện tại" để bắt đầu so sánh.
+                        Chưa có kịch bản nào. Bấm "Thêm đối chiếu 2025 / 2026 / 2027" hoặc "Lưu bảng lương hiện tại" để bắt đầu so sánh.
                       </td>
                     </tr>
                   ) : (

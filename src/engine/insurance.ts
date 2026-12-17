@@ -24,6 +24,16 @@ export const INSURANCE_RATE_FIELDS: Array<{ key: keyof InsuranceRates; label: st
   { key: 'runion', label: 'Kinh phí CĐ DN', defaultVal: 2 },
 ];
 
+export function resolveEffectiveRaccRate(s: SalaryInput, policy: ResolvedPolicy): number {
+  if (s.customRacc) {
+    return clamp(Number(s.racc) || 0, 0, 100);
+  }
+  if (Number(s.racc) !== DEFAULT_INSURANCE_RATES.racc) {
+    return clamp(Number(s.racc) || 0, 0, 100);
+  }
+  return policy.employerAccidentRate;
+}
+
 export function calcInsurance(
   s: SalaryInput,
   gross: number,
@@ -52,10 +62,11 @@ export function calcInsurance(
   const eui = s.ui ? rnd(cappedUi * rate('eui')) : 0;
   const empTotal = esi + ehi + eui;
 
+  const effectiveRaccRate = resolveEffectiveRaccRate(s, policy);
   const rsi = s.si ? rnd(cappedSiHi * rate('rsi')) : 0;
   const rhi = s.hi ? rnd(cappedSiHi * rate('rhi')) : 0;
   const rui = s.ui ? rnd(cappedUi * rate('rui')) : 0;
-  const racc = s.acc ? rnd(cappedSiHi * rate('racc')) : 0;
+  const racc = s.acc ? rnd(cappedSiHi * (effectiveRaccRate / 100)) : 0;
   const runion = s.union ? rnd(cappedSiHi * rate('runion')) : 0;
   const erTotal = rsi + rhi + rui + racc + runion;
 
@@ -74,6 +85,7 @@ export function calcInsurance(
     rhi,
     rui,
     racc,
+    effectiveRaccRate,
     runion,
     erTotal,
   };

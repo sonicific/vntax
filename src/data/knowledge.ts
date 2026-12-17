@@ -78,6 +78,33 @@ export const TAX_CALENDAR_EVENTS: TaxCalendarEvent[] = [
     description:
       'Nhóm người phụ thuộc khác (anh/chị/em, ông/bà trực tiếp nuôi dưỡng) bắt buộc phải đăng ký chậm nhất ngày 31/12 của năm tính thuế mới được tính giảm trừ.',
   },
+  {
+    id: 'cal-8',
+    month: 'Tháng 1/2027',
+    deadline: '01/01/2027',
+    title: 'Tăng lương tối thiểu vùng 2027 (NĐ 399/2026/NĐ-CP)',
+    audience: 'Cả hai',
+    description:
+      'Lương tối thiểu vùng tăng lên 5,70 / 5,08 / 4,45 / 4,04 triệu đồng/tháng; kéo theo trần đóng BHTN Vùng I lên 114 triệu đồng/tháng và trần hưởng TCTN lên 28,5 triệu đồng/tháng.',
+  },
+  {
+    id: 'cal-9',
+    month: 'Tháng 2/2027',
+    deadline: '01/02/2027 – 31/12/2027',
+    title: 'Giảm mức đóng quỹ TNLĐ-BNN từ 0,5% xuống 0,3% (NĐ 424/2026)',
+    audience: 'Doanh nghiệp',
+    description:
+      'Người sử dụng lao động được giảm tỷ lệ đóng vào Quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp từ 0,5% xuống 0,3% trong giai đoạn 01/02/2027 – 31/12/2027 (tháng 01/2027 vẫn đóng 0,5%).',
+  },
+  {
+    id: 'cal-10',
+    month: 'Tháng 3/2027',
+    deadline: '01/03/2027',
+    title: 'Hiệu lực Luật BHXH sửa đổi 53/2026/QH16 & thêm 2 ngày nghỉ lễ',
+    audience: 'Cả hai',
+    description:
+      'Luật sửa đổi Luật BHXH có hiệu lực cùng quy định bổ sung 2 ngày nghỉ lễ hưởng nguyên lương hằng năm (24/11 và 27/07), nâng tổng số ngày nghỉ lễ lên 13 ngày/năm.',
+  },
 ];
 
 export const TAX_GLOSSARY: GlossaryItem[] = [
@@ -131,7 +158,8 @@ export const TAX_GLOSSARY: GlossaryItem[] = [
     category: 'Bảo hiểm',
     definition:
       'Mức lương thấp nhất làm cơ sở thỏa thuận trả lương cho người lao động làm việc đủ thời giờ bình thường; đồng thời 20 lần LTTV là mức trần đóng Bảo hiểm thất nghiệp (BHTN).',
-    example: 'Năm 2026 (NĐ 293/2025): Vùng I 5,31tr · Vùng II 4,73tr · Vùng III 4,14tr · Vùng IV 3,70tr.',
+    example:
+      'Năm 2026 (NĐ 293/2025): 5,31 / 4,73 / 4,14 / 3,70 triệu. Năm 2027 (NĐ 399/2026): 5,70 / 5,08 / 4,45 / 4,04 triệu.',
   },
   {
     term: 'Kinh phí công đoàn (2%) vs Đoàn phí công đoàn',
@@ -144,5 +172,12 @@ export const TAX_GLOSSARY: GlossaryItem[] = [
     category: 'Thuế TNCN',
     definition:
       'Tạm thu 10% thuế TNCN khi chi trả cho cá nhân cư trú không ký HĐLĐ hoặc ký HĐLĐ dưới 3 tháng có tổng mức chi trả từ ngưỡng trở lên mỗi lần (2 triệu trước 07/2026; 5 triệu từ 07/2026).',
+  },
+  {
+    term: 'Ngưỡng 1 tỷ đồng & Giảm 30% thuế TNCN kinh doanh',
+    category: 'Thuế TNCN',
+    definition:
+      'Từ 01/01/2026 (NĐ 141/2026), hộ/cá nhân kinh doanh và cho thuê tài sản có doanh thu năm ≤ 1 tỷ đồng được miễn GTGT và TNCN; phần TNCN theo tỷ lệ % chỉ tính trên doanh thu vượt 1 tỷ. Ngoài ra, theo NQ 43/2026 & NĐ 398/2026, năm 2026–2027 được giảm 30% thuế TNCN kinh doanh nếu doanh thu ≤ 10 tỷ đồng (không áp dụng với tiền lương).',
+    example: 'Cho thuê nhà 1,2 tỷ/năm (2026): GTGT 5% × 1,2 tỷ = 60tr; TNCN 5% × 200tr = 10tr → giảm 30% còn 7tr → tổng 67tr.',
   },
 ];

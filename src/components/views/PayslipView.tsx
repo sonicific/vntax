@@ -44,7 +44,15 @@ const PayslipDocument: React.FC<SinglePayslipCardProps> = ({
     ...(input.regAllow > 0 ? [{ label: 'Phụ cấp thường xuyên (đóng BH)', amount: input.regAllow }] : []),
     ...(input.bonus > 0 ? [{ label: 'Thưởng / Hoa hồng chịu thuế', amount: input.bonus }] : []),
     ...(input.allow > 0 ? [{ label: 'Phụ cấp chịu thuế khác', amount: input.allow }] : []),
-    ...(input.exempt > 0 ? [{ label: 'Khoản hỗ trợ / phụ cấp miễn thuế', amount: input.exempt }] : []),
+    ...(result.mealAllowance > 0
+      ? [
+          {
+            label: `Tiền ăn giữa ca (miễn thuế ${fmtNumber(result.mealExempt)} ₫)`,
+            amount: result.mealAllowance,
+          },
+        ]
+      : []),
+    ...(input.exempt > 0 ? [{ label: 'Khoản hỗ trợ / phụ cấp miễn thuế khác', amount: input.exempt }] : []),
   ];
 
   const deductions = [

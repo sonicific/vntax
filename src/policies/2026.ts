@@ -2,7 +2,7 @@ import type { YearPolicyRecord } from './types';
 
 export const POLICY_2026: YearPolicyRecord = {
   year: 2026,
-  version: 'VN-PIT-2026.1',
+  version: 'VN-PIT-2026.2',
   effectiveFrom: '2026-01-01',
   effectiveTo: '2026-12-31',
   selfDeduction: 15_500_000,
@@ -18,6 +18,39 @@ export const POLICY_2026: YearPolicyRecord = {
   educationCap: 24_000_000,
   otherIncomeThresholdEarly: 10_000_000,
   otherIncomeThresholdLate: 20_000_000,
+  // NĐ 141/2026/NĐ-CP (từ 01/01/2026) & NQ 43/2026/QH16 + NĐ 398/2026/NĐ-CP
+  businessRevenueThreshold: 1_000_000_000,
+  businessExcessOnlyPit: true,
+  businessPitReductionRate: 0.3,
+  businessPitReductionRevenueCap: 10_000_000_000,
+  householdRevenueMethodCap: 3_000_000_000,
+  householdProfitBrackets: [
+    { maxRevenue: 3_000_000_000, rate: 0.15 },
+    { maxRevenue: 50_000_000_000, rate: 0.17 },
+    { maxRevenue: Infinity, rate: 0.2 },
+  ],
+  // NĐ 253/2026/NĐ-CP (từ 01/07/2026)
+  mealAllowanceExemptEarly: 730_000,
+  mealAllowanceExemptLate: 1_200_000,
+  monthlyOtCapStandard: 40,
+  monthlyOtCapSpecial: 60,
+  fullOtExemptInLimit: true,
+  publicHolidayDays: 12,
+  employerAccidentRateJan: 0.5,
+  employerAccidentRateFebDec: 0.5,
+  stockRate: 0.001,
+  propertyRate: 0.02,
+  capitalRate: 0.05,
+  fundRateEarly: 0.05,
+  fundRateLate: 0.025,
+  capitalGainRate: 0.2,
+  capitalGainUnknownRate: 0.02,
+  prizeRate: 0.1,
+  giftRate: 0.1,
+  royaltyRate: 0.05,
+  franchiseRate: 0.05,
+  digitalAssetRate: 0.001,
+  specialAssetRate: 0.05,
   bands: [
     { limit: 10_000_000, rate: 0.05 },
     { limit: 30_000_000, rate: 0.1 },
@@ -26,17 +59,32 @@ export const POLICY_2026: YearPolicyRecord = {
     { limit: Infinity, rate: 0.35 },
   ],
   legalSummary:
-    'Biểu thuế lũy tiến 5 bậc (Luật 109/2025), giảm trừ bản thân 15,5 triệu, NPT 6,2 triệu. Từ 01/07/2026: mức tham chiếu 2,53 triệu (trần BHXH/BHYT 50,6 triệu), ngưỡng khấu trừ 10% lên 5 triệu.',
+    'Biểu thuế 5 bậc (Luật 109/2025), giảm trừ 15,5/6,2 triệu. Từ 01/01/2026: ngưỡng hộ KD & cho thuê nhà 1 tỷ/năm (NĐ 141/2026), giảm 30% TNCN kinh doanh ≤ 10 tỷ (NQ 43 & NĐ 398/2026). Từ 01/07/2026: tham chiếu 2,53 triệu, ngưỡng 10% lên 5 triệu, tiền ăn 1,2 triệu, thai sản con thứ 2 (7 tháng/10 ngày).',
   references: [
     {
       code: 'Luật 109/2025/QH15',
-      title: 'Luật Thuế thu nhập cá nhân 2025 (Biểu thuế 5 bậc)',
+      title: 'Luật Thuế thu nhập cá nhân 2025 (Biểu thuế 5 bậc, thu nhập khác mới)',
       url: 'https://xaydungchinhsach.chinhphu.vn/gioi-thieu-luat-thue-thu-nhap-ca-nhan-so-109-2025-qh15-119260123145437408.htm',
     },
     {
+      code: 'NĐ 141/2026/NĐ-CP',
+      title: 'Nâng ngưỡng doanh thu chịu thuế hộ kinh doanh & cho thuê nhà lên 1 tỷ/năm từ 01/01/2026',
+      url: 'https://tapchicongthuong.vn/chinh-thuc--nang-nguong-chiu-thue-voi-ho-kinh-doanh-len-1-ty-dong-nam--ap-dung-tu-1-1-2026-514336.htm',
+    },
+    {
+      code: 'NQ 43/2026/QH16 & NĐ 398/2026/NĐ-CP',
+      title: 'Giảm 30% thuế TNCN từ hoạt động sản xuất, kinh doanh năm 2026–2027 (doanh thu ≤ 10 tỷ)',
+      url: 'https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/nghi-dinh-3982026ndcp-quy-dinh-chi-tiet-nghi-quyet-432026qh16-ve-giam-thue-tncn-tndn-co-noi-dung-na-299189.html',
+    },
+    {
       code: 'NĐ 253/2026/NĐ-CP',
-      title: 'Nghị định hướng dẫn thi hành Luật Thuế TNCN',
+      title: 'Hướng dẫn Luật Thuế TNCN (tiền ăn 1,2tr, ngưỡng 5tr/20tr, tài sản số, tên miền .vn, carbon, biển số)',
       url: 'https://chinhphu.vn/?classid=0&docid=218684&pageid=27160',
+    },
+    {
+      code: 'Luật Dân số 2025',
+      title: 'Nghỉ thai sản khi sinh con thứ hai từ 01/07/2026: mẹ 7 tháng, cha 10 ngày làm việc',
+      url: 'https://thuvienphapluat.vn/phap-luat-doanh-nghiep/bai-viet/diem-moi-ve-nghi-thai-san-theo-luat-dan-so-2025-16916.html',
     },
     {
       code: 'TT 87/2026',
@@ -54,19 +102,9 @@ export const POLICY_2026: YearPolicyRecord = {
       url: 'https://baohiemxahoi.gov.vn/tintuc/pages/hoat-dong-bhxh-viet-nam.aspx?CateID=52&ItemID=26780',
     },
     {
-      code: 'NĐ 374/2025/NĐ-CP',
-      title: 'Quy định về mức đóng và hưởng Bảo hiểm thất nghiệp',
-      url: 'https://cms.baochinhphu.vn/quy-dinh-moi-ve-muc-dong-va-huong-bao-hiem-that-nghiep-102260107171705469.htm',
-    },
-    {
       code: 'CV 47199/HAN-QLDN5',
       title: 'Hồ sơ giảm trừ chi phí y tế (23tr) và giáo dục (24tr)',
       url: 'https://xaydungchinhsach.chinhphu.vn/nguoi-nop-thue-can-chuan-bi-gi-de-chi-phi-y-te-giao-duc-duoc-giam-tru-khi-tinh-thue-tncn-119260923170826068.htm',
-    },
-    {
-      code: 'Luật Việc làm 74/2025/QH15',
-      title: 'Điều 38–39: Điều kiện và mức hưởng trợ cấp thất nghiệp',
-      url: 'https://baochinhphu.vn/bon-dieu-kien-huong-tro-cap-that-nghiep-tu-2026-102260116155112955.htm',
     },
   ],
 };

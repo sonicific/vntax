@@ -1,4 +1,4 @@
-import { ENGINE_VERSION, type PolicyYear, type RegionIndex } from '../policies';
+import { ENGINE_VERSION, normalizePolicyYear, type PolicyYear, type RegionIndex } from '../policies';
 import {
   clamp,
   isValidMoney,
@@ -42,7 +42,7 @@ export interface TaxLabBackupPayload {
   prefs: WorkspacePreferences;
 }
 
-function sanitizeSalaryInput(raw: unknown): SalaryInput {
+export function sanitizeSalaryInput(raw: unknown): SalaryInput {
   const out: SalaryInput = { ...DEFAULT_SALARY_INPUT };
   if (!raw || typeof raw !== 'object') return out;
   const obj = raw as Record<string, unknown>;
@@ -52,6 +52,7 @@ function sanitizeSalaryInput(raw: unknown): SalaryInput {
     'bonus',
     'allow',
     'regAllow',
+    'mealAllowance',
     'exempt',
     'benefit',
     'housing',
@@ -82,14 +83,24 @@ function sanitizeSalaryInput(raw: unknown): SalaryInput {
   }
 
   out.mode = obj.mode === 'net' ? 'net' : 'gross';
-  out.year = (Number(obj.year) === 2025 ? 2025 : 2026) as PolicyYear;
-  out.month = clamp(Math.floor(Number(obj.month) || 12), 1, 12);
+  out.year = normalizePolicyYear(obj.year);
+  out.month = clamp(Math.floor(Number(obj.month) || DEFAULT_SALARY_INPUT.month), 1, 12);
   out.regime = obj.regime === 'short' || obj.regime === 'foreign' ? obj.regime : 'long';
   out.region = clamp(Math.floor(Number(obj.region) || 0), 0, 3) as RegionIndex;
   out.baseMode = obj.baseMode === 'custom' || obj.baseMode === 'none' ? obj.baseMode : 'salary';
   out.deps = clamp(Math.floor(Number(obj.deps) || 0), 0, 100);
 
-  const boolKeys: Array<keyof SalaryInput> = ['self', 'commit', 'request10', 'si', 'hi', 'ui', 'union', 'acc'];
+  const boolKeys: Array<keyof SalaryInput> = [
+    'self',
+    'commit',
+    'request10',
+    'si',
+    'hi',
+    'ui',
+    'union',
+    'acc',
+    'customRacc',
+  ];
   for (const k of boolKeys) {
     if (typeof obj[k] === 'boolean') {
       (out as unknown as Record<string, unknown>)[k] = obj[k];
@@ -113,7 +124,7 @@ export function validateAndNormalizeBackup(raw: unknown): TaxLabBackupPayload {
 
   const rawAnnualCfg = (obj.annualConfig as Record<string, unknown> | undefined) ?? {};
   const annualConfig: AnnualConfig = {
-    ayear: (Number(rawAnnualCfg.ayear) === 2025 ? 2025 : 2026) as PolicyYear,
+    ayear: normalizePolicyYear(rawAnnualCfg.ayear),
     aself: clamp(Math.floor(Number(rawAnnualCfg.aself ?? 12)), 0, 12),
     adeps: clamp(Math.floor(Number(rawAnnualCfg.adeps ?? 0)), 0, 1200),
     aother: parseMoney(rawAnnualCfg.aother ?? 0),
@@ -177,7 +188,7 @@ export function validateAndNormalizeBackup(raw: unknown): TaxLabBackupPayload {
           return {
             id: typeof rec.id === 'string' ? rec.id : `hist-${Date.now()}-${idx}`,
             label: String(rec.label ?? `Kỳ ${idx + 1}`).slice(0, 100),
-            year: (Number(rec.year) === 2025 ? 2025 : 2026) as PolicyYear,
+            year: normalizePolicyYear(rec.year),
             month: clamp(Math.floor(Number(rec.month) || 12), 1, 12),
             gross: parseMoney(rec.gross ?? 0),
             net: parseMoney(rec.net ?? 0),
@@ -258,33 +269,91 @@ export function clearWorkspaceStorage(): void {
   }
 }
 
-export function encodeShareQuery(input: SalaryInput): string {
-  const params = new URLSearchParams();
-  params.set('m', input.mode);
-  params.set('a', String(input.amount));
-  params.set('y', String(input.year));
-  params.set('mo', String(input.month));
-  params.set('rg', input.regime);
-  params.set('r', String(input.region));
-  params.set('d', String(input.deps));
-  if (input.bonus) params.set('bn', String(input.bonus));
-  if (input.regAllow) params.set('ra', String(input.regAllow));
-  if (input.allow) params.set('al', String(input.allow));
-  if (input.baseMode !== 'salary') {
-    params.set('bm', input.baseMode);
-    if (input.baseMode === 'custom') params.set('bs', String(input.base));
+/* -------------------------------------------------------------------------- */
+/* Share Link Codec (Hash fragment — full fidelity, never sent to HTTP server)*/
+/* -------------------------------------------------------------------------- */
+
+function toBase64Url(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    binary += String.fromCharCode(bytes[i]);
   }
-  return `${window.location.origin}${window.location.pathname}?${params.toString()}#salary`;
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-export function decodeShareQuery(search: string): Partial<SalaryInput> | null {
+function fromBase64Url(encoded: string): string {
+  const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = base64.length % 4 === 0 ? '' : '='.repeat(4 - (base64.length % 4));
+  const binary = atob(base64 + pad);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * Encodes all non-default fields of SalaryInput (plus core fields) into a
+ * compact base64url payload for client-side hash fragment sharing.
+ */
+export function encodeSharePayload(input: SalaryInput): string {
+  const diff: Record<string, unknown> = {
+    mode: input.mode,
+    amount: input.amount,
+    year: input.year,
+    month: input.month,
+  };
+  const keys = Object.keys(DEFAULT_SALARY_INPUT) as Array<keyof SalaryInput>;
+  for (const key of keys) {
+    if (input[key] !== DEFAULT_SALARY_INPUT[key]) {
+      diff[key] = input[key];
+    }
+  }
+  return toBase64Url(JSON.stringify(diff));
+}
+
+export function decodeSharePayload(encoded: string): SalaryInput | null {
+  try {
+    if (!encoded || encoded.length > 4096) return null;
+    const raw = JSON.parse(fromBase64Url(encoded));
+    if (!raw || typeof raw !== 'object') return null;
+    return sanitizeSalaryInput(raw);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generates a shareable URL using the URL hash fragment (`#salary?s=...`).
+ * Using hash fragment ensures salary data is never sent in HTTP requests or
+ * server access logs, while preserving every calculation parameter.
+ */
+export function encodeShareQuery(input: SalaryInput): string {
+  const payload = encodeSharePayload(input);
+  return `${window.location.origin}${window.location.pathname}#salary?s=${payload}`;
+}
+
+export function decodeShareQuery(search: string, hash = ''): Partial<SalaryInput> | null {
+  // 1. Modern hash-fragment payload (`#salary?s=<base64url>`)
+  const qIdx = hash.indexOf('?');
+  if (qIdx !== -1) {
+    const hashParams = new URLSearchParams(hash.slice(qIdx + 1));
+    const encoded = hashParams.get('s');
+    if (encoded) {
+      const decoded = decodeSharePayload(encoded);
+      if (decoded) return decoded;
+    }
+  }
+
+  // 2. Backward compatibility with legacy query-string links (`?a=...&y=...`)
   const params = new URLSearchParams(search);
   if (!params.has('a') || !params.has('y')) return null;
   const patch: Partial<SalaryInput> = {};
   const mode = params.get('m');
   if (mode === 'gross' || mode === 'net') patch.mode = mode;
   patch.amount = parseMoney(params.get('a'));
-  patch.year = (Number(params.get('y')) === 2025 ? 2025 : 2026) as PolicyYear;
+  patch.year = normalizePolicyYear(params.get('y')) as PolicyYear;
   if (params.has('mo')) patch.month = clamp(Number(params.get('mo')) || 12, 1, 12);
   const rg = params.get('rg');
   if (rg === 'long' || rg === 'short' || rg === 'foreign') patch.regime = rg;

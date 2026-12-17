@@ -76,6 +76,7 @@ export const SalaryView: React.FC = () => {
         ...DEFAULT_INSURANCE_RATES,
         customRef: 0,
         customMin: 0,
+        customRacc: false,
         baseMode: noIns ? 'none' : 'salary',
         si: !noIns,
         hi: !noIns,
@@ -98,7 +99,10 @@ export const SalaryView: React.FC = () => {
       ['Gross cơ bản', d.gross],
       ['Phụ cấp thường xuyên (đóng BH)', d.regAllow],
       ['Thưởng & phụ cấp khác', salaryInput.bonus + salaryInput.allow],
-      ['Tiền mặt miễn thuế', salaryInput.exempt],
+      ['Tiền ăn giữa ca (tổng)', d.mealAllowance],
+      ['  - Tiền ăn miễn thuế', d.mealExempt],
+      ['  - Tiền ăn vượt trần chịu thuế', d.mealTaxable],
+      ['Tiền mặt miễn thuế khác', salaryInput.exempt],
       ['Tổng tiền mặt', d.cash],
       ['Thu nhập chịu thuế', d.taxable],
       ['BHXH NLĐ', d.insurance.esi],
@@ -244,6 +248,7 @@ export const SalaryView: React.FC = () => {
                 value={salaryInput.year}
                 onChange={(v) => patch('year', v)}
                 options={[
+                  { value: 2027, label: '2027 (5 bậc · LTTV mới)' },
                   { value: 2026, label: '2026 (5 bậc · 15,5tr)' },
                   { value: 2025, label: '2025 (7 bậc · 11tr)' },
                 ]}
@@ -255,7 +260,15 @@ export const SalaryView: React.FC = () => {
                 onChange={(v) => patch('month', v)}
                 options={Array.from({ length: 12 }, (_, i) => ({
                   value: i + 1,
-                  label: `Tháng ${i + 1}${salaryInput.year === 2026 && i + 1 === 7 ? ' (mốc mới H2)' : ''}`,
+                  label: `Tháng ${i + 1}${
+                    salaryInput.year === 2026 && i + 1 === 7
+                      ? ' (mốc mới H2)'
+                      : salaryInput.year === 2027 && i + 1 === 2
+                        ? ' (TNLĐ 0,3%)'
+                        : salaryInput.year === 2027 && i + 1 === 3
+                          ? ' (BHXH mới)'
+                          : ''
+                  }`,
                 }))}
               />
 
@@ -310,11 +323,22 @@ export const SalaryView: React.FC = () => {
                 value={salaryInput.allow}
                 onChange={(v) => patch('allow', v)}
               />
+              <MoneyInput
+                label="Tiền ăn giữa ca (tự tách miễn thuế)"
+                value={salaryInput.mealAllowance}
+                onChange={(v) => patch('mealAllowance', v)}
+                helpKey="mealAllowance"
+                hint={
+                  d.mealAllowance > 0
+                    ? `Miễn ${fmtMoney(d.mealExempt)} (trần ${fmtMoney(d.policy.mealAllowanceExempt)}) · Chịu thuế ${fmtMoney(d.mealTaxable)}`
+                    : `Miễn thuế tối đa ${fmtMoney(d.policy.mealAllowanceExempt)}/tháng`
+                }
+              />
 
               {!prefs.basic && (
                 <>
                   <MoneyInput
-                    label="Khoản miễn thuế (tiền mặt)"
+                    label="Khoản miễn thuế khác (tiền mặt)"
                     value={salaryInput.exempt}
                     onChange={(v) => patch('exempt', v)}
                   />
@@ -369,10 +393,10 @@ export const SalaryView: React.FC = () => {
                       disabled={salaryInput.regime !== 'long'}
                     />
                     <MoneyInput
-                      label="BHXH / BHYT tự nguyện (2026)"
+                      label="BHXH / BHYT tự nguyện (từ 2026)"
                       value={salaryInput.voluntary}
                       onChange={(v) => patch('voluntary', v)}
-                      disabled={salaryInput.regime !== 'long' || salaryInput.year === 2025}
+                      disabled={salaryInput.regime !== 'long' || salaryInput.year < 2026}
                     />
                     <MoneyInput
                       label="Đóng góp từ thiện đủ ĐK"
@@ -510,13 +534,23 @@ export const SalaryView: React.FC = () => {
                         <NumberField
                           key={f.key}
                           compact
-                          label={f.label}
+                          label={
+                            f.key === 'racc' && !salaryInput.customRacc
+                              ? `${f.label} (tự động)`
+                              : f.label
+                          }
                           suffix="%"
                           min={0}
                           max={100}
                           step={0.01}
-                          value={salaryInput[f.key]}
-                          onChange={(v) => patch(f.key, v)}
+                          value={f.key === 'racc' && !salaryInput.customRacc ? d.insurance.effectiveRaccRate : salaryInput[f.key]}
+                          onChange={(v) => {
+                            if (f.key === 'racc') {
+                              setSalaryInput((prev) => ({ ...prev, racc: v, customRacc: true }));
+                            } else {
+                              patch(f.key, v);
+                            }
+                          }}
                         />
                       ))}
                       <MoneyInput
@@ -725,7 +759,15 @@ export const SalaryView: React.FC = () => {
                   ['Gross cơ bản', d.gross],
                   ['Phụ cấp thường xuyên (đóng BH)', salaryInput.regAllow],
                   ['Thưởng + phụ cấp chịu thuế', salaryInput.bonus + salaryInput.allow],
-                  ['Tiền mặt miễn thuế', salaryInput.exempt],
+                  ...(d.mealAllowance > 0
+                    ? [
+                        [
+                          `Tiền ăn giữa ca (miễn ${fmtMoney(d.mealExempt)} / chịu thuế ${fmtMoney(d.mealTaxable)})`,
+                          d.mealAllowance,
+                        ],
+                      ]
+                    : []),
+                  ['Tiền mặt miễn thuế khác', salaryInput.exempt],
                   ['Tổng tiền mặt', d.cash, true],
                   ['BHXH NLĐ', -d.insurance.esi],
                   ['BHYT NLĐ', -d.insurance.ehi],
@@ -765,7 +807,7 @@ export const SalaryView: React.FC = () => {
                   ['BHXH DN', d.insurance.rsi],
                   ['BHYT DN', d.insurance.rhi],
                   ['BHTN DN', d.insurance.rui],
-                  ['TNLĐ-BNN DN', d.insurance.racc],
+                  [`TNLĐ-BNN DN (${d.insurance.effectiveRaccRate}%)`, d.insurance.racc],
                   ['Kinh phí công đoàn DN', d.insurance.runion],
                   ['Tổng chi phí DN', d.cost, true],
                   ['Trần BHXH / BHYT áp dụng', d.insurance.ref * 20],

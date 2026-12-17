@@ -15,7 +15,7 @@ import {
   type SalaryResult,
   type ScenarioItem,
 } from '../engine';
-import { ENGINE_VERSION } from '../policies';
+import { ENGINE_VERSION, getDefaultPolicyPeriod } from '../policies';
 import {
   clearWorkspaceStorage,
   decodeShareQuery,
@@ -121,11 +121,14 @@ const TaxLabContext = createContext<TaxLabContextValue | null>(null);
 
 export const TaxLabProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const initialLoaded = useMemo(() => loadWorkspaceFromStorage(), []);
-  const sharedPatch = useMemo(() => decodeShareQuery(window.location.search), []);
+  const sharedPatch = useMemo(
+    () => decodeShareQuery(window.location.search, window.location.hash),
+    []
+  );
 
   const [activeView, setActiveViewState] = useState<AppViewId>(() => {
-    const hash = window.location.hash.replace(/^#\/?/, '') as AppViewId;
-    return VIEW_LIST.some((v) => v.id === hash) ? hash : 'salary';
+    const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0] as AppViewId;
+    return VIEW_LIST.some((v) => v.id === rawHash) ? rawHash : 'salary';
   });
 
   const [salaryInput, setSalaryInputRaw] = useState<SalaryInput>(() => ({
@@ -152,9 +155,10 @@ export const TaxLabProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     () => initialLoaded?.payslipMeta ?? DEFAULT_PAYSLIP_META
   );
   const [bulkInputText, setBulkInputText] = useState<string>(BULK_SAMPLE_CSV);
-  const [bulkOutput, setBulkOutput] = useState<BulkPayrollOutput | null>(() =>
-    runBulkPayroll(BULK_SAMPLE_CSV, 2026, 12, 0)
-  );
+  const [bulkOutput, setBulkOutput] = useState<BulkPayrollOutput | null>(() => {
+    const period = getDefaultPolicyPeriod();
+    return runBulkPayroll(BULK_SAMPLE_CSV, period.year, period.month, 0);
+  });
   const [selectedBulkPayslipRows, setSelectedBulkPayslipRows] = useState<BulkPayrollRowResult[]>([]);
 
   const [prefs, setPrefs] = useState<WorkspacePreferences>(
@@ -177,10 +181,22 @@ export const TaxLabProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     toastTimer.current = window.setTimeout(() => setToastMessage(null), 3400);
   }, []);
 
+  // Strip share parameters from the URL after hydrating once so user edits persist across reloads
+  useEffect(() => {
+    if (!sharedPatch) return;
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}#${activeView}`);
+    } catch {
+      // ignore history errors
+    }
+    showToast('Đã nạp phép tính từ liên kết chia sẻ. Mọi chỉnh sửa tiếp theo sẽ được lưu bình thường.');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const setActiveView = useCallback((view: AppViewId) => {
     setActiveViewState(view);
     try {
-      window.history.replaceState(null, '', `#${view}`);
+      window.history.replaceState(null, '', `${window.location.pathname}#${view}`);
     } catch {
       // ignore
     }
@@ -376,8 +392,14 @@ export const TaxLabProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       createdAt: new Date().toISOString(),
       input: { ...salaryInput, mode: 'gross', amount: baseGross, year: 2026, month: 12 },
     };
-    setScenarios((prev) => [item26, item25, ...prev].slice(0, 100));
-    showToast('Đã thêm cặp kịch bản đối chiếu 2025 vs 2026.');
+    const item27: ScenarioItem = {
+      id: `sc-2027-${Date.now() + 2}`,
+      name: `Chính sách 2027 (Gross ${(baseGross / 1e6).toFixed(1)}tr)`,
+      createdAt: new Date().toISOString(),
+      input: { ...salaryInput, mode: 'gross', amount: baseGross, year: 2027, month: 3 },
+    };
+    setScenarios((prev) => [item27, item26, item25, ...prev].slice(0, 100));
+    showToast('Đã thêm bộ 3 kịch bản đối chiếu 2025 vs 2026 vs 2027.');
   }, [salaryInput, salaryResult.gross, showToast]);
 
   const loadScenarioToSalary = useCallback(
@@ -511,9 +533,9 @@ export const TaxLabProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const link = encodeShareQuery(salaryInput);
     try {
       await navigator.clipboard.writeText(link);
-      showToast('Đã sao chép đường link chia sẻ phép tính.');
+      showToast('Đã sao chép liên kết chia sẻ đầy đủ (mã hóa trong #hash, không gửi lên máy chủ).');
     } catch {
-      showToast('Không thể truy cập clipboard — hãy sao chép từ thanh địa chỉ.');
+      showToast('Không thể truy cập clipboard — hãy thử lại hoặc xuất tệp JSON.');
     }
   }, [salaryInput, showToast]);
 

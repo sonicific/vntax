@@ -62,7 +62,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
   };
 
   return (
-    <div className={`flex h-full flex-col ${className}`}>
+    <div className={`flex flex-col ${className}`}>
       <FieldLabel htmlFor={controlId} label={label} helpKey={helpKey} />
       <div className="relative">
         <input

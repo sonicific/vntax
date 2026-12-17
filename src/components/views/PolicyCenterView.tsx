@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import {
   ENGINE_VERSION,
-  POLICY_DIFF_2025_2026,
+  POLICY_DIFF_2025_2027,
   POLICY_REGISTRY,
   POLICY_UPDATES,
   type PolicyUpdateStatus,
@@ -60,7 +60,7 @@ export const PolicyCenterView: React.FC = () => {
             Trung tâm Chính sách, Kiểm thử &amp; Kiến thức thuế
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Engine v{ENGINE_VERSION} · Theo dõi văn bản pháp luật, đối chiếu 2025/2026, chạy Regression Test, Lịch thuế và Từ điển thuật ngữ.
+            Engine v{ENGINE_VERSION} · Theo dõi văn bản pháp luật, đối chiếu 2025/2026/2027, chạy Regression Test, Lịch thuế và Từ điển thuật ngữ.
           </p>
         </div>
 
@@ -92,17 +92,17 @@ export const PolicyCenterView: React.FC = () => {
       {/* TAB 1: Policy Update Center & 2025/2026 Diff */}
       {tab === 'updates' && (
         <div className="space-y-6">
-          {/* 2025 vs 2026 Policy Diff Table */}
+          {/* 2025 vs 2026 vs 2027 Policy Diff Table */}
           <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-[#131c26]">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-teal-700 dark:text-teal-400" />
                 <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                  Bảng đối chiếu thông số chính sách 2025 vs 2026
+                  Bảng đối chiếu thông số chính sách 2025 – 2026 – 2027
                 </h2>
               </div>
               <span className="text-xs text-slate-500">
-                {POLICY_REGISTRY[2025].version} → {POLICY_REGISTRY[2026].version}
+                {POLICY_REGISTRY[2025].version} → {POLICY_REGISTRY[2026].version} → {POLICY_REGISTRY[2027].version}
               </span>
             </div>
 
@@ -110,18 +110,20 @@ export const PolicyCenterView: React.FC = () => {
               <table className="tnum w-full border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-slate-200 text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    <th className="py-2 text-left font-semibold">Thông số</th>
-                    <th className="py-2 text-left font-semibold">Chính sách 2025</th>
-                    <th className="py-2 text-left font-semibold">Chính sách 2026</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Thông số</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Chính sách 2025</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Chính sách 2026</th>
+                    <th className="py-2 pr-3 text-left font-semibold">Chính sách 2027</th>
                     <th className="py-2 text-left font-semibold">Ghi chú thay đổi</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
-                  {POLICY_DIFF_2025_2026.map((row) => (
+                  {POLICY_DIFF_2025_2027.map((row) => (
                     <tr key={row.parameter}>
-                      <td className="py-2.5 font-semibold text-slate-900 dark:text-slate-100">{row.parameter}</td>
-                      <td className="font-mono-num py-2.5 text-slate-600 dark:text-slate-400">{row.v2025}</td>
-                      <td className="font-mono-num py-2.5 font-semibold text-teal-700 dark:text-teal-400">{row.v2026}</td>
+                      <td className="py-2.5 pr-3 font-semibold text-slate-900 dark:text-slate-100">{row.parameter}</td>
+                      <td className="font-mono-num py-2.5 pr-3 text-slate-600 dark:text-slate-400">{row.v2025}</td>
+                      <td className="font-mono-num py-2.5 pr-3 font-medium text-slate-800 dark:text-slate-200">{row.v2026}</td>
+                      <td className="font-mono-num py-2.5 pr-3 font-semibold text-teal-700 dark:text-teal-400">{row.v2027}</td>
                       <td className="py-2.5 text-slate-500 dark:text-slate-400">{row.note}</td>
                     </tr>
                   ))}
@@ -229,7 +231,7 @@ export const PolicyCenterView: React.FC = () => {
                   Bộ kiểm thử đơn vị &amp; hồi quy (Unit + Regression Test Suite)
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Đạt {passedCount}/{testResults.length} test cases · Chạy lúc {lastRunAt} · Kiểm chứng các mốc chuyển bậc, trần BH H1/H2 2026, giải ngược Net → Gross và hồi quy 2025/2026.
+                  Đạt {passedCount}/{testResults.length} test cases · Chạy lúc {lastRunAt} · Kiểm chứng biểu thuế, trần BH 2025–2027, ngưỡng 1 tỷ, giảm 30% TNCN kinh doanh, trần OT, thai sản, thôi việc và giải ngược Net → Gross.
                 </p>
               </div>
             </div>

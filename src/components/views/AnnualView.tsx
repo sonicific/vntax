@@ -238,6 +238,7 @@ export const AnnualView: React.FC = () => {
             value={annualConfig.ayear}
             onChange={(v) => setAnnualConfig((prev) => ({ ...prev, ayear: v }))}
             options={[
+              { value: 2027, label: '2027 (15,5tr · 5 bậc)' },
               { value: 2026, label: '2026 (15,5tr · 5 bậc)' },
               { value: 2025, label: '2025 (11tr · 7 bậc)' },
             ]}
@@ -271,14 +272,14 @@ export const AnnualView: React.FC = () => {
           <MoneyInput
             label="Chi phí Y tế đủ ĐK (tối đa 23tr)"
             value={annualConfig.amed}
-            disabled={annualConfig.ayear !== 2026}
+            disabled={annualConfig.ayear < 2026}
             helpKey="amed"
             onChange={(v) => setAnnualConfig((prev) => ({ ...prev, amed: v }))}
           />
           <MoneyInput
             label="Chi phí Giáo dục đủ ĐK (tối đa 24tr)"
             value={annualConfig.aedu}
-            disabled={annualConfig.ayear !== 2026}
+            disabled={annualConfig.ayear < 2026}
             onChange={(v) => setAnnualConfig((prev) => ({ ...prev, aedu: v }))}
           />
           <MoneyInput

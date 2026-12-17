@@ -17,7 +17,7 @@ import {
   fmtNumber,
   runBulkPayroll,
 } from '../../engine';
-import type { PolicyYear, RegionIndex } from '../../policies';
+import { getDefaultPolicyPeriod, type PolicyYear, type RegionIndex } from '../../policies';
 import { SelectField } from '../common/FormControls';
 
 export const BulkPayrollView: React.FC = () => {
@@ -30,8 +30,9 @@ export const BulkPayrollView: React.FC = () => {
     showToast,
   } = useTaxLab();
 
-  const [year, setYear] = useState<PolicyYear>(2026);
-  const [month, setMonth] = useState<number>(12);
+  const defaultPeriod = useMemo(() => getDefaultPolicyPeriod(), []);
+  const [year, setYear] = useState<PolicyYear>(defaultPeriod.year);
+  const [month, setMonth] = useState<number>(defaultPeriod.month);
   const [region, setRegion] = useState<RegionIndex>(0);
   const [filterText, setFilterText] = useState('');
   const [deptFilter, setDeptFilter] = useState('ALL');
@@ -147,6 +148,7 @@ export const BulkPayrollView: React.FC = () => {
             value={year}
             onChange={setYear}
             options={[
+              { value: 2027, label: '2027 (5 bậc · LTTV mới)' },
               { value: 2026, label: '2026 (5 bậc)' },
               { value: 2025, label: '2025 (7 bậc)' },
             ]}

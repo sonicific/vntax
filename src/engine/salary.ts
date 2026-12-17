@@ -21,7 +21,26 @@ function buildAuditTrail(
   s: SalaryInput,
   res: Omit<SalaryResult, 'auditTrail' | 'warnings' | 'calculationId'>
 ): AuditStep[] {
-  const { policy, insurance, gross, cash, houseTax, taxable, family, pen, extraIns, otherDeduct, taxableBase, bands, tax, cut, net } = res;
+  const {
+    policy,
+    insurance,
+    gross,
+    mealAllowance,
+    mealExempt,
+    mealTaxable,
+    cash,
+    houseTax,
+    taxable,
+    family,
+    pen,
+    extraIns,
+    otherDeduct,
+    taxableBase,
+    bands,
+    tax,
+    cut,
+    net,
+  } = res;
   const activeBands = bands.filter((b) => b.portion > 0);
   const bandSummary =
     s.regime === 'long'
@@ -38,17 +57,29 @@ function buildAuditTrail(
             ? 'Đã lập cam kết hợp lệ tạm không khấu trừ 10%'
             : `Thu nhập dưới ngưỡng ${fmtMoney(policy.threshold)}/lần chi trả → không khấu trừ 10%`;
 
+  const step1Details: string[] = [];
+  if (mealAllowance > 0) {
+    step1Details.push(
+      `Tiền ăn giữa ca ${fmtMoney(mealAllowance)}: miễn thuế ${fmtMoney(mealExempt)} (trần ${fmtMoney(policy.mealAllowanceExempt)}), chịu thuế phần vượt ${fmtMoney(mealTaxable)}.`
+    );
+  }
+  if (s.housing > 0) {
+    step1Details.push(
+      `Tiền nhà DN trả thay ${fmtMoney(s.housing)} bị giới hạn tính thuế tối đa 15% tổng TNCT chưa gồm tiền nhà = ${fmtMoney(houseTax)}.`
+    );
+  }
+  if (step1Details.length === 0) {
+    step1Details.push('Không bao gồm các khoản miễn thuế hợp lệ.');
+  }
+
   return [
     {
       step: 1,
       title: 'Tổng thu nhập chịu thuế',
-      formula: `Gross (${fmtNumber(gross)}) + PC thường xuyên (${fmtNumber(s.regAllow)}) + Thưởng (${fmtNumber(s.bonus)}) + PC chịu thuế (${fmtNumber(s.allow)}) + Hiện vật (${fmtNumber(s.benefit)}) + Tiền nhà chịu thuế (${fmtNumber(houseTax)})`,
+      formula: `Gross (${fmtNumber(gross)}) + PC thường xuyên (${fmtNumber(s.regAllow)}) + Thưởng (${fmtNumber(s.bonus)}) + PC chịu thuế (${fmtNumber(s.allow)})${mealTaxable > 0 ? ` + Tiền ăn vượt trần (${fmtNumber(mealTaxable)})` : ''} + Hiện vật (${fmtNumber(s.benefit)}) + Tiền nhà chịu thuế (${fmtNumber(houseTax)})`,
       value: fmtMoney(taxable),
-      detail:
-        s.housing > 0
-          ? `Tiền nhà DN trả thay ${fmtMoney(s.housing)} bị giới hạn tính thuế tối đa 15% tổng TNCT chưa gồm tiền nhà = ${fmtMoney(houseTax)}.`
-          : 'Không bao gồm các khoản miễn thuế hợp lệ.',
-      legalRef: policy.year === 2026 ? 'Điều 46 NĐ 253/2026/NĐ-CP' : 'Điều 2 TT 111/2013/TT-BTC',
+      detail: step1Details.join(' '),
+      legalRef: policy.year >= 2026 ? 'Điều 46 NĐ 253/2026/NĐ-CP' : 'Điều 2 TT 111/2013/TT-BTC',
     },
     {
       step: 2,
@@ -56,7 +87,12 @@ function buildAuditTrail(
       formula: `BHXH (${fmtNumber(insurance.esi)}) + BHYT (${fmtNumber(insurance.ehi)}) + BHTN (${fmtNumber(insurance.eui)})`,
       value: fmtMoney(s.regime === 'long' ? insurance.empTotal : 0),
       detail: `Căn cứ đóng BH: ${fmtMoney(insurance.base)} · Trần BHXH/BHYT: ${fmtMoney(insurance.ref * 20)} · Trần BHTN: ${fmtMoney(insurance.minWage * 20)}.`,
-      legalRef: policy.late ? 'Luật BHXH 41/2024 · Trần H2/2026 50,6tr' : 'Luật BHXH 41/2024 · NĐ 293/2025',
+      legalRef:
+        policy.year === 2027
+          ? `Luật BHXH 41/2024 · NĐ 399/2026${policy.month >= 2 ? ' · NĐ 424/2026 (TNLĐ 0,3%)' : ''}`
+          : policy.late
+            ? 'Luật BHXH 41/2024 · Trần H2/2026 50,6tr'
+            : 'Luật BHXH 41/2024 · NĐ 293/2025',
     },
     {
       step: 3,
@@ -67,7 +103,7 @@ function buildAuditTrail(
         s.regime === 'long'
           ? `Bản thân: ${s.self ? fmtMoney(policy.selfDeduction) : '0 ₫'} · ${s.deps} NPT × ${fmtMoney(policy.dependentDeduction)} = ${fmtMoney(s.deps * policy.dependentDeduction)}.`
           : 'Đối tượng không áp dụng giảm trừ gia cảnh theo biểu lũy tiến.',
-      legalRef: policy.year === 2026 ? 'Luật 109/2025/QH15 · TT 87/2026' : 'NQ 954/2020/UBTVQH14',
+      legalRef: policy.year >= 2026 ? 'Luật 109/2025/QH15 · TT 87/2026' : 'NQ 954/2020/UBTVQH14',
     },
     {
       step: 4,
@@ -78,7 +114,7 @@ function buildAuditTrail(
           : `Bằng thu nhập chịu thuế = ${fmtNumber(taxable)}`,
       value: fmtMoney(taxableBase),
       detail: 'Cơ sở áp trực tiếp vào biểu thuế tương ứng.',
-      legalRef: policy.year === 2026 ? 'Điều 46 NĐ 253/2026/NĐ-CP' : 'Điều 7 TT 111/2013/TT-BTC',
+      legalRef: policy.year >= 2026 ? 'Điều 46 NĐ 253/2026/NĐ-CP' : 'Điều 7 TT 111/2013/TT-BTC',
     },
     {
       step: 5,
@@ -91,7 +127,7 @@ function buildAuditTrail(
             : `Khấu trừ tại nguồn 10% (ngưỡng ${fmtMoney(policy.threshold)}/lần)`,
       value: s.regime === 'long' ? `${policy.bands.length} bậc (${policy.year})` : s.regime === 'foreign' ? '20%' : '10%',
       detail: policy.legalSummary,
-      legalRef: policy.year === 2026 ? 'Luật 109/2025/QH15 · Điều 50 NĐ 253/2026' : 'Luật Thuế TNCN · TT 111/2013',
+      legalRef: policy.year >= 2026 ? 'Luật 109/2025/QH15 · Điều 50 NĐ 253/2026' : 'Luật Thuế TNCN · TT 111/2013',
     },
     {
       step: 6,
@@ -99,14 +135,14 @@ function buildAuditTrail(
       formula: bandSummary,
       value: fmtMoney(tax),
       detail: 'Mỗi bậc chỉ đánh thuế trên phần thu nhập nằm trong khoảng của bậc đó, không nhân toàn bộ thu nhập với bậc cao nhất.',
-      legalRef: policy.year === 2026 ? 'Biểu thuế 5 bậc Luật 109/2025' : 'Biểu thuế 7 bậc kỳ 2025',
+      legalRef: policy.year >= 2026 ? 'Biểu thuế 5 bậc Luật 109/2025' : 'Biểu thuế 7 bậc kỳ 2025',
     },
     {
       step: 7,
       title: 'Thực nhận tiền mặt (Net)',
       formula: `Tổng tiền mặt (${fmtNumber(cash)}) − BH NLĐ (${fmtNumber(insurance.empTotal)}) − Thuế TNCN (${fmtNumber(tax)}) − Khấu trừ khác (${fmtNumber(cut)})`,
       value: fmtMoney(net),
-      detail: `Tổng chi phí phía doanh nghiệp: ${fmtMoney(res.cost)} (bao gồm ${fmtMoney(insurance.erTotal)} BH + KPCĐ phía DN).`,
+      detail: `Tổng chi phí phía doanh nghiệp: ${fmtMoney(res.cost)} (bao gồm ${fmtMoney(insurance.erTotal)} BH + KPCĐ phía DN; TNLĐ-BNN ${insurance.effectiveRaccRate}%).`,
       legalRef: `Engine v${ENGINE_VERSION} · ${policy.policyVersion}`,
     },
   ];
@@ -116,11 +152,22 @@ function buildWarnings(
   s: SalaryInput,
   res: Omit<SalaryResult, 'auditTrail' | 'warnings' | 'calculationId'>
 ): string[] {
-  const { policy, insurance, pen, net, solveStatus, solveMessage } = res;
+  const { policy, insurance, pen, net, solveStatus, solveMessage, mealAllowance, mealTaxable, mealExempt } = res;
   const warns: string[] = [];
 
   if (s.mode === 'net' && solveMessage && solveStatus !== 'EXACT') {
     warns.push(solveMessage);
+  }
+  if (policy.refNote) {
+    warns.push(policy.refNote);
+  }
+  if (s.year === 2027 && s.month >= 2 && s.acc && !s.customRacc && insurance.effectiveRaccRate === 0.3) {
+    warns.push('Từ 01/02/2027 đến 31/12/2027: quỹ TNLĐ-BNN phía doanh nghiệp tự động giảm từ 0,5% xuống 0,3% theo NĐ 424/2026/NĐ-CP.');
+  }
+  if (mealAllowance > 0 && mealTaxable > 0) {
+    warns.push(
+      `Tiền ăn giữa ca ${fmtMoney(mealAllowance)} vượt trần miễn thuế (${fmtMoney(policy.mealAllowanceExempt)}/tháng): miễn ${fmtMoney(mealExempt)}, tính thuế ${fmtMoney(mealTaxable)}.`
+    );
   }
   if (s.baseMode !== 'none' && insurance.base < insurance.minWage && (s.si || s.hi || s.ui)) {
     warns.push(
@@ -157,12 +204,13 @@ function buildWarnings(
   if (
     s.customRef > 0 ||
     s.customMin > 0 ||
-    INSURANCE_RATE_FIELDS.some((f) => s[f.key] !== f.defaultVal)
+    Boolean(s.customRacc) ||
+    INSURANCE_RATE_FIELDS.some((f) => f.key !== 'racc' && s[f.key] !== f.defaultVal)
   ) {
     warns.push('Đang sử dụng tỷ lệ hoặc trần đóng BH tùy chỉnh; hãy xác nhận căn cứ thực tế.');
   }
   if (s.year === 2026 && s.month < 7) {
-    warns.push('Tháng 1–6/2026 dùng biểu thuế 5 bậc 2026 và trần BHXH/BHYT 46,8 triệu (từ 07/2026 lên 50,6 triệu).');
+    warns.push('Tháng 1–6/2026 dùng biểu thuế 5 bậc 2026, trần BHXH/BHYT 46,8 triệu và trần tiền ăn 730.000 ₫ (từ 07/2026 lần lượt lên 50,6 triệu và 1,2 triệu).');
   }
   if (warns.length === 0) {
     warns.push('Số liệu ước tính theo thông số đã xác nhận; phân loại đúng khoản miễn thuế và lợi ích hiện vật.');
@@ -187,6 +235,9 @@ export function calcSalary(
   const regAllow = pos(s.regAllow);
   const bonus = pos(s.bonus);
   const allow = pos(s.allow);
+  const mealAllowance = pos(s.mealAllowance);
+  const mealExempt = Math.min(mealAllowance, policy.mealAllowanceExempt);
+  const mealTaxable = Math.max(0, mealAllowance - mealExempt);
   const exempt = pos(s.exempt);
   const benefit = pos(s.benefit);
   const housing = pos(s.housing);
@@ -200,8 +251,8 @@ export function calcSalary(
   const othercut = pos(s.othercut);
   const deps = clamp(Math.floor(Number(s.deps) || 0), 0, 100);
 
-  const cash = gross + regAllow + bonus + allow + exempt;
-  const beforeHouse = gross + regAllow + bonus + allow + benefit;
+  const cash = gross + regAllow + bonus + allow + mealAllowance + exempt;
+  const beforeHouse = gross + regAllow + bonus + allow + mealTaxable + benefit;
   const houseTax = rnd(Math.min(housing, beforeHouse * 0.15));
   const taxable = beforeHouse + houseTax;
 
@@ -211,7 +262,7 @@ export function calcSalary(
       : 0;
   const pen = s.regime === 'long' ? Math.min(policy.pensionCap, pension) : 0;
   const extraIns =
-    s.regime === 'long' ? professional + (s.year === 2026 ? voluntary : 0) : 0;
+    s.regime === 'long' ? professional + (s.year >= 2026 ? voluntary : 0) : 0;
   const otherDeduct = s.regime === 'long' ? charity + deduct + extraIns : 0;
 
   const taxableBase =
@@ -245,6 +296,9 @@ export function calcSalary(
     insurance,
     gross,
     regAllow,
+    mealAllowance,
+    mealExempt,
+    mealTaxable,
     cash,
     houseTax,
     taxable,
@@ -275,6 +329,41 @@ export function calcSalary(
     auditTrail: round ? buildAuditTrail(s, core) : [],
     calculationId,
   };
+}
+
+function searchMonotonicRange(
+  s: SalaryInput,
+  minGross: number,
+  maxGross: number,
+  target: number
+): { gross: number; gap: number; net: number } | null {
+  if (minGross > maxGross) return null;
+
+  let lo = minGross;
+  let hi = maxGross;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (calcSalary(s, mid, { round: false }).net >= target) {
+      hi = mid;
+    } else {
+      lo = mid + 1;
+    }
+  }
+
+  let bestGross = lo;
+  let bestGap = Infinity;
+  let bestNet = 0;
+  for (let g = Math.max(minGross, lo - 4); g <= Math.min(maxGross, lo + 4); g++) {
+    const candidate = calcSalary(s, g, { round: true });
+    const gap = Math.abs(candidate.net - target);
+    if (gap < bestGap || (gap === bestGap && g < bestGross)) {
+      bestGap = gap;
+      bestGross = g;
+      bestNet = candidate.net;
+    }
+  }
+
+  return { gross: bestGross, gap: bestGap, net: bestNet };
 }
 
 export function solveSalary(s: SalaryInput): SalaryResult {
@@ -333,42 +422,71 @@ export function solveSalary(s: SalaryInput): SalaryResult {
     });
   }
 
-  let lo = 0;
-  let hi = MAX_MONEY;
-  while (lo < hi) {
-    const mid = Math.floor((lo + hi) / 2);
-    if (calcSalary(s, mid, { round: false }).net >= target) {
-      hi = mid;
-    } else {
-      lo = mid + 1;
+  // Handle non-monotonic discontinuity for 10% withholding at the threshold cliff
+  const policy = getPolicy(s.year, s.month, s.region);
+  const hasShortCliff = s.regime === 'short' && !s.commit && !(policy.late && s.request10);
+
+  if (hasShortCliff && calcSalary(s, 0, { round: false }).taxable < policy.threshold) {
+    // Find smallest integer gross where unrounded taxable >= threshold (strictly monotonic)
+    let cLo = 1;
+    let cHi = Math.min(MAX_MONEY, policy.threshold + 1);
+    while (cLo < cHi) {
+      const mid = Math.floor((cLo + cHi) / 2);
+      if (calcSalary(s, mid, { round: false }).taxable >= policy.threshold) {
+        cHi = mid;
+      } else {
+        cLo = mid + 1;
+      }
     }
+    const cliffGross = cLo;
+
+    const belowCandidate = searchMonotonicRange(s, 0, cliffGross - 1, target);
+    const aboveCandidate = searchMonotonicRange(s, cliffGross, MAX_MONEY, target);
+
+    const candidates = [belowCandidate, aboveCandidate].filter(
+      (c): c is NonNullable<typeof c> => c !== null
+    );
+    candidates.sort((a, b) => (a.gap !== b.gap ? a.gap - b.gap : a.gross - b.gross));
+    const chosen = candidates[0];
+
+    const exactMatches = candidates.filter((c) => c.gap === 0);
+    let solveStatus: SolveStatus = 'EXACT';
+    let solveMessage = '';
+
+    if (chosen.gap !== 0) {
+      solveStatus = chosen.gap <= 1 ? 'APPROXIMATE' : 'UNREACHABLE';
+      solveMessage =
+        'Không tồn tại mức Gross nguyên cho đúng tuyệt đối Net mục tiêu trong phạm vi làm tròn; đang hiển thị mức Gross gần nhất.';
+    } else if (exactMatches.length > 1) {
+      solveStatus = 'MULTIPLE_SOLUTIONS';
+      solveMessage = `Có ${exactMatches.length} mức Gross cùng cho Net ${fmtMoney(target)} (trước và sau ngưỡng khấu trừ 10% ${fmtMoney(policy.threshold)}); đang chọn mức Gross thấp nhất (${fmtMoney(chosen.gross)}).`;
+    } else if (chosen.gross > 0 && calcSalary(s, chosen.gross - 1, { round: true }).net === target) {
+      solveStatus = 'MULTIPLE_SOLUTIONS';
+      solveMessage = 'Có nhiều mức Gross cho cùng một Net (do làm tròn đồng); đang chọn mức Gross nhỏ nhất.';
+    }
+
+    return calcSalary(s, chosen.gross, {
+      round: true,
+      solveStatus,
+      solveMessage,
+      targetNet: target,
+    });
   }
 
-  let bestGross = lo;
-  let bestGap = Infinity;
-  for (let g = Math.max(0, lo - 4); g <= Math.min(MAX_MONEY, lo + 4); g++) {
-    const candidate = calcSalary(s, g, { round: true });
-    const gap = Math.abs(candidate.net - target);
-    if (gap < bestGap || (gap === bestGap && g < bestGross)) {
-      bestGap = gap;
-      bestGross = g;
-    }
-  }
-
-  const exactRes = calcSalary(s, bestGross, { round: true });
+  const best = searchMonotonicRange(s, 0, MAX_MONEY, target)!;
   let solveStatus: SolveStatus = 'EXACT';
   let solveMessage = '';
 
-  if (exactRes.net !== target) {
-    solveStatus = bestGap <= 1 ? 'APPROXIMATE' : 'UNREACHABLE';
+  if (best.gap !== 0) {
+    solveStatus = best.gap <= 1 ? 'APPROXIMATE' : 'UNREACHABLE';
     solveMessage =
       'Không tồn tại mức Gross nguyên cho đúng tuyệt đối Net mục tiêu trong phạm vi làm tròn; đang hiển thị mức Gross gần nhất.';
-  } else if (bestGross > 0 && calcSalary(s, bestGross - 1, { round: true }).net === target) {
+  } else if (best.gross > 0 && calcSalary(s, best.gross - 1, { round: true }).net === target) {
     solveStatus = 'MULTIPLE_SOLUTIONS';
     solveMessage = 'Có nhiều mức Gross cho cùng một Net (do làm tròn đồng); đang chọn mức Gross nhỏ nhất.';
   }
 
-  return calcSalary(s, bestGross, {
+  return calcSalary(s, best.gross, {
     round: true,
     solveStatus,
     solveMessage,

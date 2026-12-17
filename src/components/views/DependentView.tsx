@@ -73,6 +73,7 @@ export const DependentView: React.FC = () => {
               value={input.year}
               onChange={(v) => setInput((p) => ({ ...p, year: v }))}
               options={[
+                { value: 2027, label: '2027 (giảm 6,2tr · TN ≤ 3tr)' },
                 { value: 2026, label: '2026 (giảm 6,2tr · TN ≤ 3tr)' },
                 { value: 2025, label: '2025 (giảm 4,4tr · TN ≤ 1tr)' },
               ]}

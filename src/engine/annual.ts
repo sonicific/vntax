@@ -77,13 +77,13 @@ export function calcAnnual(
   if (config.acredit > taxBeforeCredit) {
     warnings.push('Thuế nước ngoài nhập vào vượt tổng thuế phải nộp trước khấu trừ; đã chặn tại mức thuế Việt Nam.');
   }
-  if (config.ayear === 2026 && (config.amed > 0 || config.aedu > 0)) {
+  if (config.ayear >= 2026 && (config.amed > 0 || config.aedu > 0)) {
     warnings.push('Có giảm trừ chi phí y tế / giáo dục: cá nhân phải tự quyết toán trực tiếp, không ủy quyền.');
   }
   if (config.ayear === 2025 && (config.amed > 0 || config.aedu > 0)) {
     warnings.push('Kỳ quyết toán 2025 không áp dụng giảm trừ chi phí y tế và giáo dục.');
   }
-  if (config.ayear === 2026 && (config.amed > policy.medicalCap || config.aedu > policy.educationCap)) {
+  if (config.ayear >= 2026 && (config.amed > policy.medicalCap || config.aedu > policy.educationCap)) {
     warnings.push('Chi phí y tế / giáo dục vượt mức trần năm (23 triệu / 24 triệu); đã tự động giới hạn tại trần.');
   }
   if (aself !== 12) {
@@ -116,10 +116,10 @@ export function calcAnnual(
       reason: adeps > 0 ? `Bạn đang khai ${adeps} tháng-người phụ thuộc.` : 'Chỉ cần nếu có đăng ký người phụ thuộc.',
     },
     {
-      item: 'Hóa đơn, bảng kê chi phí khám chữa bệnh BHYT / học phí tại cơ sở trong nước (2026)',
-      required: config.ayear === 2026 && (med > 0 || edu > 0),
+      item: `Hóa đơn, bảng kê chi phí khám chữa bệnh BHYT / học phí tại cơ sở trong nước (${config.ayear})`,
+      required: config.ayear >= 2026 && (med > 0 || edu > 0),
       reason:
-        config.ayear === 2026 && (med > 0 || edu > 0)
+        config.ayear >= 2026 && (med > 0 || edu > 0)
           ? 'Bắt buộc theo CV 47199/HAN-QLDN5 để được chấp nhận giảm trừ y tế/giáo dục.'
           : 'Không phát sinh trong kỳ này.',
     },

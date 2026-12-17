@@ -152,6 +152,7 @@ export function runBulkPayroll(
       bonus: bonusNum,
       allow: 0,
       regAllow: regAllowNum,
+      mealAllowance: 0,
       exempt: 0,
       benefit: 0,
       housing: 0,

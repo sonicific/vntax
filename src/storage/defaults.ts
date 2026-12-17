@@ -1,18 +1,24 @@
 import { DEFAULT_INSURANCE_RATES } from '../engine/insurance';
+import { getDefaultPolicyPeriod } from '../policies';
 import type { AnnualConfig, AnnualMonthRow, PayslipMetadata, SalaryInput } from '../engine/types';
+
+const DEFAULT_PERIOD = getDefaultPolicyPeriod();
+const nextPayMonth = DEFAULT_PERIOD.month === 12 ? 1 : DEFAULT_PERIOD.month + 1;
+const nextPayYear = DEFAULT_PERIOD.month === 12 ? DEFAULT_PERIOD.year + 1 : DEFAULT_PERIOD.year;
 
 export const DEFAULT_SALARY_INPUT: SalaryInput = {
   ...DEFAULT_INSURANCE_RATES,
   mode: 'gross',
   amount: 30_000_000,
-  year: 2026,
-  month: 12,
+  year: DEFAULT_PERIOD.year,
+  month: DEFAULT_PERIOD.month,
   regime: 'long',
   region: 0,
   deps: 0,
   bonus: 0,
   allow: 0,
   regAllow: 0,
+  mealAllowance: 0,
   exempt: 0,
   benefit: 0,
   housing: 0,
@@ -34,12 +40,13 @@ export const DEFAULT_SALARY_INPUT: SalaryInput = {
   ui: true,
   union: true,
   acc: true,
+  customRacc: false,
   customRef: 0,
   customMin: 0,
 };
 
 export const DEFAULT_ANNUAL_CONFIG: AnnualConfig = {
-  ayear: 2026,
+  ayear: DEFAULT_PERIOD.year,
   aself: 12,
   adeps: 0,
   aother: 0,
@@ -59,11 +66,11 @@ export const DEFAULT_PAYSLIP_META: PayslipMetadata = {
   companyTaxId: '0109876543',
   companyAddress: 'Tầng 12, Tòa nhà VietTower, Quận Cầu Giấy, Hà Nội',
   employeeName: 'Nguyễn Minh Quân',
-  employeeCode: 'NV-2026-018',
+  employeeCode: `NV-${DEFAULT_PERIOD.year}-018`,
   department: 'Kỹ thuật phần mềm',
   position: 'Kỹ sư Phần mềm Cấp cao',
   bankAccount: 'Vietcombank · **** 4821',
-  payPeriod: 'Tháng 12/2026',
-  payDate: '05/01/2027',
+  payPeriod: `Tháng ${String(DEFAULT_PERIOD.month).padStart(2, '0')}/${DEFAULT_PERIOD.year}`,
+  payDate: `05/${String(nextPayMonth).padStart(2, '0')}/${nextPayYear}`,
   note: 'Phiếu lương bảo mật. Mọi thắc mắc về ngày công hoặc khấu trừ vui lòng liên hệ Bộ phận Nhân sự trong vòng 05 ngày làm việc.',
 };
