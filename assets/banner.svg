@@ -39,7 +39,7 @@
   <!-- Label -->
   <rect x="64" y="52" width="304" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#7cf2d0" stroke-opacity="0.45"/>
   <circle cx="84" cy="69" r="5" fill="#7cf2d0"/>
-  <text x="98" y="74" fill="#c8f7e9" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">OFFLINE · PRIVACY-FIRST · V3.0</text>
+  <text x="98" y="74" fill="#c8f7e9" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">OFFLINE · PRIVACY-FIRST · V4.0</text>
 
   <!-- Title -->
   <text x="62" y="158" font-family="'Segoe UI', 'Be Vietnam Pro', system-ui, sans-serif" font-size="74" font-weight="800" letter-spacing="-2">

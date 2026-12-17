@@ -4,16 +4,83 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>
+      TaxLab VN — Công cụ tính lương, thuế TNCN &amp; bảo hiểm 2025–2026
+    </title>
     <meta
       name="description"
-      content="Công cụ tính lương, thuế TNCN và bảo hiểm Việt Nam 2025–2026: Gross ↔ Net, quyết toán năm, bảng lương hàng loạt — chạy offline trong trình duyệt."
+      content="Tính lương Gross ↔ Net, thuế thu nhập cá nhân, bảo hiểm xã hội, quyết toán năm và bảng lương hàng loạt theo chính sách 2025–2026. Miễn phí, không cần cài đặt, dữ liệu chỉ lưu trên máy bạn."
     />
-    <meta name="theme-color" content="#176b5b" />
+    <meta
+      name="keywords"
+      content="tính lương gross net, tính thuế TNCN, thuế thu nhập cá nhân 2026, bảo hiểm xã hội, quyết toán thuế, bảng lương hàng loạt, công cụ tính lương miễn phí, TaxLab VN"
+    />
+    <meta name="author" content="TaxLab VN" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f6b5c" />
+    <meta name="application-name" content="TaxLab VN" />
+    <meta name="color-scheme" content="light dark" />
     <link
       rel="icon"
-      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzE3NmI1YiIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuKCqzwvdGV4dD48L3N2Zz4="
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231bb090%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230a5346%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%227%22%20r%3D%2213%22%20fill%3D%22%23fff%22%20opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%2220%22%20y%3D%2227%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2CArial%2Csans-serif%22%20font-size%3D%2221%22%20font-weight%3D%22800%22%20fill%3D%22%23fff%22%3E%E2%82%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
     />
-    <title>TaxLab VN 3.0 — Lương, Thuế &amp; Bảo hiểm</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="TaxLab VN" />
+    <meta
+      property="og:title"
+      content="TaxLab VN — Tính lương, thuế TNCN &amp; bảo hiểm 2025–2026"
+    />
+    <meta
+      property="og:description"
+      content="Bộ công cụ tính lương Gross ↔ Net, thuế TNCN, bảo hiểm, quyết toán năm và bảng lương hàng loạt — miễn phí, offline, dữ liệu chỉ nằm trên máy bạn."
+    />
+    <meta property="og:image" content="assets/screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="TaxLab VN — Tính lương, thuế TNCN &amp; bảo hiểm 2025–2026"
+    />
+    <meta
+      name="twitter:description"
+      content="Tính lương Gross ↔ Net, thuế TNCN, bảo hiểm và quyết toán năm theo chính sách 2025–2026. Miễn phí, offline, riêng tư."
+    />
+    <meta name="twitter:image" content="assets/screenshot.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TaxLab VN",
+        "alternateName": "TaxLab VN — Công cụ tính lương, thuế TNCN và bảo hiểm",
+        "description": "Công cụ tính lương Gross ↔ Net, thuế thu nhập cá nhân, bảo hiểm xã hội, quyết toán năm và bảng lương hàng loạt theo chính sách Việt Nam 2025–2026. Chạy offline trong trình duyệt, dữ liệu chỉ lưu trên thiết bị người dùng.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Mọi trình duyệt hiện đại (Chrome, Edge, Firefox, Safari)",
+        "browserRequirements": "Cần JavaScript. Không cần cài đặt hay kết nối mạng.",
+        "inLanguage": "vi-VN",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "VND"
+        },
+        "featureList": [
+          "Chuyển đổi lương Gross ↔ Net",
+          "Tính thuế thu nhập cá nhân lũy tiến 5 bậc (2026) và 7 bậc (2025)",
+          "Tính bảo hiểm xã hội, y tế, thất nghiệp và chi phí doanh nghiệp",
+          "Quyết toán thuế năm với nhiều nguồn thu nhập",
+          "So sánh kịch bản lương và chính sách 2025/2026",
+          "Tính thuế thu nhập khác: chứng khoán, bất động sản, trúng thưởng, bản quyền",
+          "Tiện ích ngày công, tăng ca và trợ cấp thất nghiệp",
+          "Bảng lương hàng loạt từ CSV/TSV",
+          "Xuất JSON/CSV, in PDF, lưu cục bộ và hoạt động offline"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "TaxLab VN"
+        }
+      }
+    </script>
     <style>
       :root {
         color-scheme: light;
@@ -1397,13 +1464,1222 @@
           letter-spacing: -0.3px;
         }
       }
+
+      /* ==========================================================
+         V4 — solver status, inspector, command palette, a11y
+         ========================================================== */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .field-error {
+        color: var(--red);
+        font-size: 11.5px;
+        line-height: 1.45;
+        font-weight: 600;
+      }
+      .field-error[hidden] {
+        display: none !important;
+      }
+      .field [aria-invalid="true"] {
+        border-color: var(--red) !important;
+        background: color-mix(in srgb, var(--red) 6%, var(--bg));
+      }
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 99px;
+        padding: 4px 10px;
+        font-size: 11.5px;
+        font-weight: 750;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .status-badge.ok {
+        background: #dff4ed;
+        color: #0b7a63;
+      }
+      .status-badge.warn {
+        background: #fff1dc;
+        color: #9a5c08;
+      }
+      .status-badge.bad {
+        background: #fbe7e7;
+        color: #a13232;
+      }
+      body.dark .status-badge.ok {
+        background: #173f38;
+        color: #7fe0c5;
+      }
+      body.dark .status-badge.warn {
+        background: #46351a;
+        color: #ffcf8a;
+      }
+      body.dark .status-badge.bad {
+        background: #482323;
+        color: #ffb0b0;
+      }
+      .solver-note {
+        font-size: 12.5px;
+        line-height: 1.6;
+        margin-top: 8px;
+        padding: 9px 11px;
+        border-radius: 8px;
+        background: var(--bg);
+        border-left: 3px solid var(--orange);
+      }
+      .solver-note.ok {
+        border-left-color: var(--accent);
+      }
+      .solver-note.bad {
+        border-left-color: var(--red);
+      }
+      .receipt {
+        display: grid;
+        gap: 2px;
+        font-size: 12.5px;
+      }
+      .receipt .line {
+        padding: 6px 0;
+      }
+      .receipt-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .receipt-head code {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 6px;
+        font-size: 11px;
+        color: var(--ink);
+      }
+      .receipt-formula {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .cmdk {
+        width: min(640px, calc(100% - 24px));
+        padding: 0;
+        border-radius: 16px;
+      }
+      .cmdk-box {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        max-height: min(560px, calc(100vh - 40px));
+      }
+      .cmdk-search {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        padding: 13px 15px;
+        border-bottom: 1px solid var(--line);
+      }
+      .cmdk-search input {
+        border: 0;
+        background: transparent;
+        font-size: 16px;
+        padding: 4px;
+      }
+      .cmdk-search input:focus-visible {
+        outline: 0;
+      }
+      .cmdk-list {
+        overflow: auto;
+        padding: 7px;
+        margin: 0;
+        list-style: none;
+      }
+      .cmdk-list li {
+        margin: 0;
+      }
+      .cmdk-item {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        border-radius: 9px;
+        padding: 9px 11px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 550;
+      }
+      .cmdk-item .ico {
+        color: var(--muted);
+      }
+      .cmdk-item small {
+        margin-left: auto;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .cmdk-item[aria-selected="true"],
+      .cmdk-item:hover {
+        background: var(--accent2);
+        color: var(--accent);
+      }
+      .cmdk-group {
+        padding: 9px 11px 4px;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .cmdk-empty {
+        padding: 24px 16px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .basic-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        border-radius: 11px;
+        background: var(--accent2);
+        color: var(--accent);
+        font-size: 12.5px;
+        margin-bottom: 14px;
+      }
+      body.basic .expert-only {
+        display: none !important;
+      }
+      body.basic .advanced-hint {
+        display: none !important;
+      }
+      .density-compact .panel {
+        padding: 14px;
+      }
+      .density-compact .line {
+        padding: 5px 0;
+      }
+      .density-compact table th,
+      .density-compact table td {
+        padding-top: 5px;
+        padding-bottom: 5px;
+      }
+      .density-compact .view {
+        gap: 14px;
+      }
+      .dropzone.drag {
+        outline: 2px dashed var(--accent);
+        outline-offset: -6px;
+        background: var(--accent2);
+      }
+      th.sortable {
+        cursor: pointer;
+        user-select: none;
+      }
+      th.sortable:hover {
+        color: var(--accent);
+      }
+      .grid-error {
+        color: var(--red);
+        font-size: 11px;
+      }
+      .toolbar .sep {
+        width: 1px;
+        height: 22px;
+        background: var(--line);
+        margin: 0 2px;
+      }
+      kbd {
+        font-family: inherit;
+        font-size: 11px;
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        padding: 0 5px;
+        background: var(--bg);
+        color: var(--muted);
+      }
+      .onboarding-step {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      .onboarding-step b {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent2);
+        color: var(--accent);
+        font-size: 13px;
+      }
+      .inline-link {
+        border: 0;
+        background: transparent;
+        color: var(--accent);
+        padding: 0;
+        font-weight: 650;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .source-note {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .sources-table input,
+      .sources-table select {
+        min-width: 92px !important;
+      }
+      .sources-table td:first-child {
+        min-width: 130px;
+      }
+      .basic-only {
+        display: none;
+      }
+      body.basic .basic-only {
+        display: flex;
+      }
+      body.basic .expert-only {
+        display: none !important;
+      }
+      @media (max-width: 760px) {
+        .cmdk {
+          width: calc(100% - 16px);
+        }
+        .receipt-head {
+          font-size: 11px;
+        }
+      }
+
+      /* ==========================================================
+         V4.1 — responsive app bar, compact action menu, bottom sheet
+         ========================================================== */
+      header {
+        box-shadow: 0 12px 34px -30px #14233c66;
+      }
+      .top {
+        row-gap: 9px;
+      }
+      .top .nav {
+        gap: 3px;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg);
+        width: max-content;
+        max-width: 100%;
+        min-width: 0;
+        justify-self: start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .top .nav::-webkit-scrollbar {
+        display: none;
+      }
+      .top .nav button {
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        box-shadow: none;
+        padding: 8px 11px;
+        scroll-snap-align: start;
+      }
+      .top .nav button:hover {
+        background: var(--paper);
+        color: var(--accent);
+      }
+      .top .nav button.active {
+        background: var(--paper);
+        color: var(--accent);
+        box-shadow: 0 1px 3px #14233c14;
+      }
+      .top .nav button .ico {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+      }
+      .top .actions {
+        width: auto;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .actions button {
+        border-radius: 11px;
+      }
+      .actions #moreActions {
+        display: none;
+      }
+      @media (max-width: 1100px) {
+        .top .nav {
+          width: fit-content;
+          max-width: 100%;
+          -webkit-mask-image: linear-gradient(
+            90deg,
+            #000 0,
+            #000 calc(100% - 28px),
+            transparent 100%
+          );
+          mask-image: linear-gradient(
+            90deg,
+            #000 0,
+            #000 calc(100% - 28px),
+            transparent 100%
+          );
+        }
+        .actions > button:not(#paletteBtn):not(#theme):not(#moreActions) {
+          display: none !important;
+        }
+        .actions #moreActions {
+          display: inline-flex;
+        }
+        .actions button {
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          border-radius: 12px;
+          justify-content: center;
+        }
+        .actions .action-text {
+          display: none;
+        }
+      }
+      @media (max-width: 760px) {
+        .top {
+          padding: 8px 12px;
+          row-gap: 8px;
+        }
+        .brand {
+          font-size: 17px;
+          gap: 8px;
+        }
+        .brand small {
+          font-size: 8.5px;
+          letter-spacing: 0.9px;
+        }
+        .logo {
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          font-size: 18px;
+        }
+        .top .nav button {
+          padding: 8px 10px;
+          font-size: 12.5px;
+        }
+      }
+      @media (max-width: 380px) {
+        .brand small {
+          display: none;
+        }
+      }
+
+      .action-sheet {
+        width: min(540px, calc(100vw - 20px));
+        max-height: calc(100dvh - 24px);
+        margin: auto auto 10px;
+        padding: 12px 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 30px 90px #0b1b2b4d;
+        overflow: auto;
+      }
+      .action-sheet::backdrop {
+        background: #0b1b2b66;
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+      }
+      .action-sheet[open] {
+        animation: sheet-in 0.22s ease-out;
+      }
+      @keyframes sheet-in {
+        from {
+          opacity: 0;
+          transform: translateY(22px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .sheet-grip {
+        width: 38px;
+        height: 4px;
+        margin: 0 auto 12px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .sheet-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .sheet-head h2 {
+        margin: 2px 0 0;
+        font-size: 20px;
+      }
+      .sheet-close {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--bg);
+        font-size: 20px;
+        line-height: 1;
+      }
+      .sheet-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .sheet-grid button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 78px;
+        padding: 12px 6px;
+        border: 1px solid transparent;
+        border-radius: 15px;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 11.5px;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .sheet-grid button:hover,
+      .sheet-grid button:focus-visible {
+        border-color: transparent;
+        background: var(--accent2);
+        color: var(--accent);
+      }
+      .sheet-grid .ico {
+        width: 21px;
+        height: 21px;
+        color: var(--accent);
+      }
+      .sheet-grid button.danger,
+      .sheet-grid button.danger .ico {
+        color: var(--red);
+      }
+      .sheet-grid button:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+      .sheet-note {
+        margin: 12px 2px 0;
+        text-align: center;
+      }
+      @media (max-width: 380px) {
+        .sheet-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* ==========================================================
+         V5 — Visual refresh
+         Nhịp dọc gọn hơn, bề mặt phẳng nhẹ, viền mảnh và bóng mềm.
+         Mục tiêu: nhiều thông tin hơn trên một màn hình mà vẫn thoáng.
+         ========================================================== */
+      :root {
+        --bg: #f2f5f8;
+        --paper: #fff;
+        --ink: #102234;
+        --muted: #57697b;
+        --line: #e3e9ef;
+        --line-strong: #d6dfe8;
+        --accent: #0f6b5c;
+        --accent2: #e7f4f0;
+        --blue: #2f66c4;
+        --orange: #b97816;
+        --red: #b23b3b;
+        --r-lg: 15px;
+        --r-md: 10px;
+        --pad: 16px;
+        --shadow: 0 1px 2px #1022340a, 0 14px 30px -24px #10223473;
+        --ring: 0 0 0 3px #0f6b5c29;
+      }
+      body.dark {
+        --bg: #0e1620;
+        --paper: #16212c;
+        --ink: #e9eff6;
+        --muted: #97a7b8;
+        --line: #283644;
+        --line-strong: #354556;
+        --accent: #6fd9bd;
+        --accent2: #1d3a35;
+        --blue: #8db4ff;
+        --orange: #ffc27a;
+        --red: #f39898;
+        --shadow: 0 1px 0 #ffffff05, 0 18px 36px -28px #000;
+        --ring: 0 0 0 3px #6fd9bd2e;
+      }
+      html {
+        scroll-padding-top: 96px;
+      }
+      body {
+        font-size: 14.5px;
+        line-height: 1.55;
+        background:
+          radial-gradient(1100px 380px at 50% -220px, #0f6b5c14, transparent 72%),
+          var(--bg);
+      }
+      body.dark {
+        background:
+          radial-gradient(1000px 360px at 50% -220px, #6fd9bd12, transparent 72%),
+          var(--bg);
+      }
+
+      /* App bar */
+      header {
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(150%);
+        backdrop-filter: blur(14px) saturate(150%);
+        border-bottom: 1px solid var(--line);
+        box-shadow: none;
+      }
+      .top {
+        padding: 10px 20px;
+        gap: 14px;
+        row-gap: 8px;
+      }
+      .brand {
+        font-size: 18px;
+        letter-spacing: -0.4px;
+        gap: 9px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 12px;
+        background: transparent;
+        box-shadow: 0 10px 20px -10px #0b574b9c;
+        overflow: visible;
+      }
+      .logo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        filter: drop-shadow(0 2px 4px #0b574b40);
+      }
+      .brand small {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+      .top .nav {
+        gap: 2px;
+        padding: 3px;
+        border-radius: 12px;
+        border-color: var(--line);
+        background: var(--bg);
+      }
+      .top .nav button {
+        border-radius: 9px;
+        padding: 7px 11px;
+        font-size: 12.5px;
+        font-weight: 600;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          box-shadow 0.15s;
+      }
+      .top .nav button.active {
+        background: var(--paper);
+        color: var(--accent);
+        box-shadow: 0 1px 2px #10223414, 0 1px 1px #1022340a;
+      }
+      body.dark .top .nav button.active {
+        background: #223040;
+        box-shadow: none;
+      }
+      button {
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-weight: 600;
+        transition:
+          border-color 0.15s,
+          color 0.15s,
+          background 0.15s,
+          box-shadow 0.15s;
+      }
+      button.primary {
+        background: linear-gradient(180deg, #12816d, #0f6b5c);
+        border-color: #0f6b5c;
+        box-shadow: 0 8px 18px -12px #0f6b5c;
+      }
+      button.primary:hover {
+        background: linear-gradient(180deg, #159179, #0d5f52);
+        color: #fff;
+      }
+
+      /* Page rhythm */
+      .wrap {
+        max-width: 1460px;
+        padding: 16px 20px 32px;
+      }
+      .workstatus {
+        margin: 0 0 12px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--paper) 72%, transparent);
+        font-size: 11.5px;
+        gap: 6px 16px;
+      }
+      .workstatus .ws-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+      }
+      .workstatus .ws-item .ico {
+        opacity: 0.72;
+      }
+      .statusdot {
+        width: 6px;
+        height: 6px;
+        margin-right: 5px;
+        box-shadow: 0 0 0 3px #27977b26;
+      }
+      .view {
+        display: grid;
+        gap: 12px;
+      }
+      .view > .intro {
+        margin-bottom: 0;
+      }
+      .intro {
+        align-items: center;
+        gap: 10px 16px;
+      }
+      .eyebrow {
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        margin-bottom: 5px;
+      }
+      h1 {
+        font-size: clamp(22px, 2.6vw, 30px);
+        letter-spacing: -0.5px;
+      }
+      .intro p.muted {
+        font-size: 13.5px;
+      }
+      .layout {
+        gap: 14px;
+        grid-template-columns: minmax(320px, 0.84fr) minmax(0, 1.4fr);
+      }
+      .stack {
+        gap: 12px;
+      }
+      .twocol {
+        gap: 12px;
+      }
+      .panel {
+        padding: var(--pad);
+        border-radius: var(--r-lg);
+        border-color: var(--line);
+        box-shadow: var(--shadow);
+      }
+      .panelhead {
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+      .panel > h2:first-child {
+        margin-bottom: 8px;
+      }
+      .panel > .notice {
+        margin-top: 10px;
+      }
+      .panel > .notice + button {
+        margin-top: 10px;
+      }
+      h2 {
+        font-size: 15px;
+        letter-spacing: -0.15px;
+      }
+      h3 {
+        font-size: 13.5px;
+      }
+
+      /* Forms */
+      .fields {
+        gap: 10px 12px;
+      }
+      .field {
+        gap: 4px;
+      }
+      .field-title,
+      .field > span {
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        border-radius: 9px;
+        border-color: var(--line-strong);
+        padding: 9px 11px;
+        font-size: 14px;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s,
+          background 0.15s;
+      }
+      .field input,
+      .field select {
+        min-height: 40px;
+      }
+      input:not([type="checkbox"]):focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: var(--ring);
+      }
+      .seg {
+        border-radius: 9px;
+        padding: 3px;
+        gap: 3px;
+      }
+      .seg button {
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+      .seg button.active {
+        box-shadow: 0 1px 2px #1022341a;
+      }
+      .check {
+        font-size: 12.5px;
+      }
+      .basic-banner {
+        padding: 9px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .pill {
+        padding: 4px 9px;
+        font-size: 11.5px;
+        font-weight: 650;
+        border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+      }
+
+      /* Results */
+      .hero {
+        padding: 19px 21px;
+        border-radius: var(--r-lg);
+        gap: 12px;
+        background:
+          radial-gradient(120% 150% at 100% 0%, #ffffff26, transparent 55%),
+          linear-gradient(135deg, #0d4b42 0%, #146b5b 58%, #1a7f6a 100%);
+        box-shadow: 0 20px 44px -30px #0b4a3f;
+      }
+      body.dark .hero {
+        background:
+          radial-gradient(120% 150% at 100% 0%, #ffffff14, transparent 55%),
+          linear-gradient(135deg, #0b3b34 0%, #10574a 58%, #146b5b 100%);
+      }
+      .hero strong {
+        font-size: clamp(28px, 3.6vw, 40px);
+        letter-spacing: -0.8px;
+        line-height: 1.25;
+      }
+      .hero > div > .muted:first-child,
+      .hero > .eyebrow {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        font-weight: 650;
+        color: #b9e3d8;
+      }
+      .hero .line {
+        border-color: #ffffff1f;
+        color: #e3f5ef;
+      }
+      .hero .line.total {
+        color: #fff;
+      }
+      .hero .pill {
+        background: #ffffff1f;
+        border-color: #ffffff2e;
+        color: #fff;
+      }
+      .kpis {
+        gap: 10px;
+      }
+      .kpi {
+        padding: 12px 14px;
+      }
+      .kpi small,
+      .quickfacts small {
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        font-weight: 650;
+      }
+      .kpi strong {
+        font-size: clamp(18px, 1.9vw, 22px);
+        letter-spacing: -0.4px;
+        margin-top: 2px;
+      }
+      .quickfacts {
+        padding: 13px 14px;
+        gap: 10px;
+      }
+      .quickfacts strong {
+        font-size: 15px;
+      }
+      .bar {
+        height: 12px;
+        border-radius: 99px;
+        margin: 11px 0;
+        background: color-mix(in srgb, var(--line) 70%, transparent);
+      }
+      .legend {
+        gap: 8px;
+        font-size: 11.5px;
+      }
+      .line {
+        padding: 6px 0;
+        font-size: 13px;
+      }
+      .line.total {
+        color: var(--accent);
+      }
+
+      /* Tables */
+      table {
+        font-size: 13px;
+      }
+      th {
+        font-size: 10.5px;
+        letter-spacing: 0.02em;
+        background: transparent;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line-strong);
+      }
+      td {
+        padding: 8px 10px;
+      }
+      tbody tr:hover td {
+        background: color-mix(in srgb, var(--accent) 4%, transparent);
+      }
+      tr.active td,
+      tr.active:hover td {
+        background: var(--accent2);
+      }
+      tfoot td,
+      tfoot th {
+        font-weight: 700;
+        background: var(--bg);
+      }
+      .tablewrap {
+        border-radius: 10px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+      }
+      .tablewrap::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .tablewrap::-webkit-scrollbar-thumb {
+        background: var(--line-strong);
+        border-radius: 99px;
+      }
+      .tablewrap::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      /* Supporting blocks */
+      .notice {
+        padding: 9px 11px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        line-height: 1.65;
+        background: color-mix(in srgb, var(--bg) 70%, var(--paper));
+      }
+      .rule {
+        margin: 12px 0;
+      }
+      details {
+        margin-top: 12px;
+        padding-top: 10px;
+      }
+      summary {
+        margin-bottom: 10px;
+        font-size: 12.5px;
+      }
+      .mini {
+        padding: 5px 9px;
+        font-size: 11.5px;
+        border-radius: 8px;
+      }
+      .tablewrap .mini,
+      #tTransfer,
+      .dialog-foot button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .tablewrap .mini .ico {
+        width: 13px;
+        height: 13px;
+      }
+      .dialog-foot button {
+        gap: 6px;
+      }
+      .footer {
+        margin-top: 18px;
+        font-size: 11.5px;
+      }
+
+      /* Dialogs & overlays */
+      dialog {
+        border-radius: 16px;
+        border-color: var(--line);
+        box-shadow: 0 30px 90px -30px #06131f8c;
+      }
+      .dialog-head,
+      .dialog-foot {
+        padding: 13px 18px;
+      }
+      .dialog-content {
+        padding: 16px 18px;
+        gap: 12px;
+      }
+      .dialog-head h2 {
+        font-size: 17px;
+      }
+      .help-example {
+        padding: 10px 12px;
+        border-radius: 9px;
+      }
+      .toast {
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        box-shadow: 0 18px 40px -20px #000000a6;
+      }
+      .mobile-summary {
+        padding: 8px 10px;
+        border-radius: 10px;
+        margin: 0;
+        box-shadow: var(--shadow);
+      }
+
+      /* Density preference */
+      .density-compact .panel {
+        padding: 12px;
+      }
+      .density-compact .stack,
+      .density-compact .layout,
+      .density-compact .twocol {
+        gap: 10px;
+      }
+      .density-compact .view {
+        gap: 10px;
+      }
+      .density-compact .fields {
+        gap: 8px 10px;
+      }
+      .density-compact .panelhead {
+        margin-bottom: 9px;
+      }
+      .density-compact .field input,
+      .density-compact .field select {
+        min-height: 36px;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .statusdot {
+          animation: dot-pulse 2.6s ease-in-out infinite;
+        }
+        @keyframes dot-pulse {
+          50% {
+            box-shadow: 0 0 0 4px #27977b0f;
+          }
+        }
+      }
+
+      @media (min-width: 1101px) {
+        /* Màn hình lớn: căn giữa thanh tab để header cân đối */
+        .top .nav {
+          justify-self: center;
+        }
+      }
+      @media (max-width: 1050px) {
+        .twocol {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 700px) {
+        /* Giữ thương hiệu và cụm thao tác trên cùng một hàng */
+        .top {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .top .brand {
+          grid-row: 1;
+          grid-column: 1;
+        }
+        .top .actions {
+          grid-row: 1;
+          grid-column: 2;
+          justify-content: flex-end;
+        }
+        .top .nav {
+          grid-row: 2;
+          grid-column: 1 / -1;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 14px 12px 28px;
+        }
+        .top {
+          padding: 9px 12px;
+          row-gap: 7px;
+        }
+        .logo {
+          width: 36px;
+          height: 36px;
+        }
+        .layout,
+        .twocol {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .stack,
+        .view {
+          gap: 10px;
+        }
+        .intro {
+          align-items: flex-start;
+        }
+        .panel {
+          padding: 14px;
+          border-radius: 14px;
+        }
+        .kpis {
+          gap: 8px;
+        }
+        .kpi {
+          padding: 11px 12px;
+        }
+        .hero {
+          padding: 16px;
+        }
+        .quickfacts {
+          padding: 12px;
+          gap: 10px;
+        }
+        .legend {
+          grid-template-columns: 1fr;
+        }
+        .workstatus {
+          font-size: 11px;
+          padding: 6px 10px;
+        }
+        .fields {
+          gap: 9px 10px;
+        }
+        .panelhead {
+          margin-bottom: 10px;
+        }
+        h1 {
+          letter-spacing: -0.4px;
+        }
+        .dialog-head,
+        .dialog-content,
+        .dialog-foot {
+          padding: 13px 14px;
+        }
+      }
+      @media (max-width: 420px) {
+        .wrap {
+          padding: 12px 10px 24px;
+        }
+        .panel {
+          padding: 12px;
+        }
+      }
+      @media print {
+        body {
+          background: #fff !important;
+        }
+        header {
+          background: #fff;
+        }
+        .panel {
+          box-shadow: none !important;
+        }
+      }
     </style>
   </head>
   <body>
     <header>
       <div class="top">
         <div class="brand">
-          <div class="logo">₫</div>
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false" aria-hidden="true">
+              <defs>
+                <linearGradient id="tlLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1bb090" />
+                  <stop offset=".55" stop-color="#0f7a66" />
+                  <stop offset="1" stop-color="#0a5346" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="12" fill="url(#tlLogoGrad)" />
+              <circle cx="31" cy="7" r="13" fill="#fff" opacity=".12" />
+              <path
+                d="M7 31.5c7 3.2 19 3 26-1.2"
+                fill="none"
+                stroke="#9bead6"
+                stroke-opacity=".45"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <text
+                x="20"
+                y="26.6"
+                text-anchor="middle"
+                font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif"
+                font-size="21"
+                font-weight="800"
+                fill="#fff"
+              >
+                ₫
+              </text>
+            </svg>
+          </div>
           <div>
             TaxLab<span style="color: var(--accent)"> VN</span
             ><small>PAYROLL &amp; TAX STUDIO</small>
@@ -1419,7 +2695,30 @@
           ><button data-view="rules">Chính sách</button>
         </nav>
         <div class="actions">
-          <button id="helpCenter" title="Hướng dẫn sử dụng">Hướng dẫn</button
+          <button id="paletteBtn" title="Tìm chức năng (Ctrl + K)">Tìm</button
+          ><button
+            aria-label="Hoàn tác"
+            id="undo"
+            title="Hoàn tác (Ctrl + Z)"
+            disabled
+          >
+            ↶</button
+          ><button
+            aria-label="Làm lại"
+            id="redo"
+            title="Làm lại (Ctrl + Y)"
+            disabled
+          >
+            ↷</button
+          ><button id="modeToggle" title="Chuyển chế độ Cơ bản / Chuyên gia">
+            Cơ bản</button
+          ><button
+            aria-pressed="false"
+            id="densityToggle"
+            title="Chuyển mật độ hiển thị gọn / thoáng"
+          >
+            Gọn</button
+          ><button id="helpCenter" title="Hướng dẫn sử dụng">Hướng dẫn</button
           ><button aria-label="Đổi giao diện" id="theme" title="Đổi giao diện">
             ◐</button
           ><button id="print">In / PDF</button
@@ -1427,6 +2726,13 @@
           ><button id="restore">Nhập</button
           ><button id="privacyClear" title="Xóa toàn bộ dữ liệu cục bộ">
             Xóa dữ liệu</button
+          ><button
+            aria-controls="actionSheet"
+            aria-haspopup="dialog"
+            id="moreActions"
+            title="Thêm thao tác"
+          >
+            Thao tác</button
           ><input
             accept=".json,application/json"
             hidden=""
@@ -1438,9 +2744,42 @@
     </header>
     <main class="wrap">
       <div class="workstatus">
-        <span><i class="statusdot"></i> TaxLab 3.0 · Dữ liệu cục bộ</span
-        ><span id="storageStatus" role="status">Kiểm tra lưu trữ…</span
-        ><span>Chính sách 2025–2026</span>
+        <span class="ws-item"
+          ><i class="statusdot"></i> TaxLab 4.0 · Dữ liệu cục bộ</span
+        ><span class="ws-item"
+          ><svg
+            class="ico"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style="width: 13px; height: 13px"
+          >
+            <ellipse cx="12" cy="5" rx="7" ry="3" />
+            <path
+              d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"
+            /></svg
+          ><span id="storageStatus" role="status">Kiểm tra lưu trữ…</span></span
+        ><span class="ws-item"
+          ><svg
+            class="ico"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style="width: 13px; height: 13px"
+          >
+            <path d="M20 13 13 20l-9-9V4h7z" />
+            <circle cx="7.5" cy="7.5" r="1.2" /></svg
+          ><span id="policyVersion">Policy VN-PIT-2026.1</span></span
+        ><span class="ws-item"
+          ><svg
+            class="ico"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style="width: 13px; height: 13px"
+          >
+            <path
+              d="M12 6v15M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"
+            /></svg
+          ><span>Chính sách 2025–2026</span></span
+        >
       </div>
       <section class="view" id="salary">
         <div class="mobile-summary">
@@ -1464,6 +2803,14 @@
               <div class="panelhead">
                 <h2>Thông tin thu nhập</h2>
                 <button class="mini" id="reset">Đặt lại</button>
+              </div>
+              <div class="basic-banner basic-only">
+                <span
+                  >Chế độ <b>Cơ bản</b>: đã ẩn bớt các khoản nâng cao để tránh
+                  nhập nhầm.</span
+                ><button class="inline-link" data-action="expert" type="button">
+                  Mở chế độ Chuyên gia
+                </button>
               </div>
               <div class="fields">
                 <div class="field full">
@@ -1536,7 +2883,7 @@
                 </div>
                 <div class="field">
                   <label class="field-title" for="allow"
-                    >Phụ cấp chịu thuế (tiền mặt)</label
+                    >Phụ cấp chịu thuế (không đóng BH)</label
                   ><input
                     data-money=""
                     id="allow"
@@ -1545,6 +2892,16 @@
                   />
                 </div>
                 <div class="field">
+                  <label class="field-title" for="regAllow"
+                    >Phụ cấp thường xuyên (đóng BH)</label
+                  ><input
+                    data-money=""
+                    id="regAllow"
+                    inputmode="numeric"
+                    value="0"
+                  />
+                </div>
+                <div class="field expert-only">
                   <label class="field-title" for="exempt"
                     >Khoản miễn thuế (tiền mặt)</label
                   ><input
@@ -1554,7 +2911,7 @@
                     value="0"
                   />
                 </div>
-                <div class="field">
+                <div class="field expert-only">
                   <label class="field-title" for="benefit"
                     >Lợi ích hiện vật chịu thuế</label
                   ><input
@@ -1564,7 +2921,7 @@
                     value="0"
                   />
                 </div>
-                <div class="field">
+                <div class="field expert-only">
                   <label class="field-title" for="housing"
                     >Tiền nhà, điện nước DN trả thay</label
                   ><input
@@ -1575,7 +2932,7 @@
                     value="0"
                   />
                 </div>
-                <div class="field">
+                <div class="field expert-only">
                   <label class="field-title" for="benefitExtra"
                     >Chi phí phúc lợi khác của DN (không chịu thuế)</label
                   ><input
@@ -1587,7 +2944,7 @@
                   />
                 </div>
               </div>
-              <details>
+              <details class="expert-only">
                 <summary>Giảm trừ &amp; khấu trừ bổ sung</summary>
                 <div class="fields">
                   <div class="field">
@@ -1639,7 +2996,7 @@
                   </div>
                   <label class="check field full" style="flex-direction: row"
                     ><input checked="" id="self" type="checkbox" /> Áp dụng giảm
-                    trừ bản thân tại nơi này</label
+                    trừ bản thân tại nơi trả lương tháng này</label
                   ><label class="check field full" style="flex-direction: row"
                     ><input id="commit" type="checkbox" /> Cam kết hợp lệ tạm
                     không khấu trừ 10%</label
@@ -1649,10 +3006,10 @@
                   >
                 </div>
                 <p class="muted" style="font-size: 12px; margin-top: 8px">
-                  Chỉ nhập khoản đủ điều kiện. Y tế, giáo dục nhập tại quyết
-                  toán năm. Bảo hiểm tự nguyện và từ thiện là giảm trừ thuế,
-                  không tự trừ tiền mặt; nếu trừ qua bảng lương hãy nhập vào
-                  khấu trừ khác.
+                  Lựa chọn giảm trừ bản thân ở đây chỉ ảnh hưởng khấu trừ hằng
+                  tháng. Khi quyết toán năm, người cư trú đủ điều kiện được tính
+                  đủ 12 tháng độc lập với lựa chọn này. Chỉ nhập khoản đủ điều
+                  kiện; y tế, giáo dục nhập tại quyết toán năm.
                 </p>
               </details>
             </div>
@@ -1688,10 +3045,16 @@
                   <label class="field-title" for="baseMode"
                     >Căn cứ đóng bảo hiểm</label
                   ><select id="baseMode">
-                    <option value="salary">Lương Gross cơ bản</option>
+                    <option value="salary">
+                      Tự động: lương cơ bản + phụ cấp thường xuyên
+                    </option>
                     <option value="custom">Mức lương đóng riêng</option>
                     <option value="none">Không đóng tại đây</option>
                   </select>
+                  <small class="source-note"
+                    >Chế độ tự động cộng “Phụ cấp thường xuyên (đóng BH)” vào
+                    lương cơ bản để tránh hạ thấp căn cứ đóng.</small
+                  >
                 </div>
                 <div class="field full">
                   <label class="field-title" for="base"
@@ -1718,7 +3081,7 @@
                   động / bệnh nghề nghiệp (DN)</label
                 >
               </div>
-              <details>
+              <details class="expert-only">
                 <summary>Tùy chỉnh tỷ lệ đóng &amp; trần</summary>
                 <div class="fields" id="ratefields"></div>
                 <p class="muted" style="font-size: 12px; margin-top: 8px">
@@ -1742,8 +3105,19 @@
                 <strong id="netOut">—</strong>
                 <div class="muted" id="heroSub"></div>
               </div>
-              <span class="pill" id="netPct"></span>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-end;
+                  gap: 8px;
+                "
+              >
+                <span class="pill" id="netPct"></span
+                ><span class="status-badge ok" id="solveStatus">Sẵn sàng</span>
+              </div>
             </div>
+            <div class="solver-note ok" hidden id="solverNote"></div>
             <div class="kpis">
               <div class="panel kpi">
                 <small>THUẾ TNCN</small><strong id="taxOut"></strong>
@@ -1797,6 +3171,18 @@
                 </table>
               </div>
               <div id="deductionLines"></div>
+            </div>
+            <div class="panel">
+              <div class="panelhead">
+                <h2>Calculation Inspector</h2>
+                <button class="mini" id="copyReceipt">Sao chép receipt</button>
+              </div>
+              <div class="receipt" id="receipt"></div>
+              <p class="source-note" style="margin-top: 9px">
+                Receipt ghi lại engine, policy và các bước tính để có thể tái
+                tạo, đối chiếu khi chính sách thay đổi. Đây là dấu vết kỹ thuật,
+                không phải chứng từ thuế.
+              </p>
             </div>
             <div
               class="notice error"
@@ -1856,6 +3242,10 @@
               <label class="field-title" for="aself"
                 >Số tháng giảm trừ bản thân</label
               ><input id="aself" max="12" min="0" type="number" value="12" />
+              <small class="source-note" id="aselfNote"
+                >Quyết toán năm: người cư trú đủ điều kiện thường được tính đủ
+                12 tháng, độc lập với lựa chọn khấu trừ hằng tháng.</small
+              >
             </div>
             <div class="field">
               <label class="field-title" for="adeps"
@@ -1889,17 +3279,55 @@
               ><input data-money="" id="apaid" value="0" />
             </div>
           </div>
+          <label class="check" style="margin-top: 10px; flex-direction: row"
+            ><input id="aDelegated" type="checkbox" /> Ủy quyền quyết toán cho
+            nơi trả lương chính (chỉ chọn khi đủ điều kiện)</label
+          >
           <p class="muted" style="margin-top: 10px; font-size: 12px">
             Ví dụ: 2 người phụ thuộc đủ 12 tháng = 24 tháng-người. Nhập các
-            khoản đủ điều kiện và đã xác định theo hồ sơ; không cộng trùng.
+            khoản đủ điều kiện và đã xác định theo hồ sơ; không cộng trùng. “Đã
+            khấu trừ” là số tạm nộp, khác với nghĩa vụ thuế cuối cùng.
           </p>
         </div>
-        <div class="kpis" style="margin: 16px 0">
+        <div class="panel">
+          <div class="panelhead">
+            <h2>Nguồn thu nhập ngoài bảng 12 tháng</h2>
+            <div class="toolbar">
+              <button id="addSource" class="mini">Thêm nguồn</button>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table class="sources-table">
+              <thead>
+                <tr>
+                  <th>Nguồn / đơn vị chi trả</th>
+                  <th>Số tháng</th>
+                  <th>Thu nhập chịu thuế / tháng</th>
+                  <th>BH bắt buộc / tháng</th>
+                  <th>Thuế đã khấu trừ / tháng</th>
+                  <th>Xử lý khi quyết toán</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sourceRows"></tbody>
+              <tfoot id="sourceFoot"></tfoot>
+            </table>
+          </div>
+          <p class="source-note" style="margin-top: 9px">
+            Chỉ nhập nguồn <b>chưa</b> nằm trong bảng 12 tháng để tránh cộng
+            trùng. Khoản tại nơi khác có thu nhập bình quân không quá 15
+            triệu/tháng, đã khấu trừ 10% và đáp ứng điều kiện có thể tách khỏi
+            quyết toán (Điều 51 NĐ 253/2026). Công cụ không xác nhận điều kiện
+            thay bạn.
+          </p>
+        </div>
+        <div class="kpis">
           <div class="panel kpi">
-            <small>THUẾ PHẢI NỘP SAU KHẤU TRỪ</small><strong id="aTax"></strong>
+            <small>NGHĨA VỤ THUẾ CẢ NĂM (SAU KHẤU TRỪ)</small
+            ><strong id="aTax"></strong>
           </div>
           <div class="panel kpi">
-            <small>ĐÃ KHẤU TRỪ / NỘP</small><strong id="aPaid"></strong>
+            <small>ĐÃ TẠM KHẤU TRỪ / NỘP</small><strong id="aPaid"></strong>
           </div>
           <div class="panel kpi">
             <small id="aStatus">CHÊNH LỆCH</small><strong id="aDiff"></strong>
@@ -1926,7 +3354,7 @@
             </table>
           </div>
         </div>
-        <div class="twocol" style="margin-top: 16px">
+        <div class="twocol">
           <div class="panel">
             <h2>Chi tiết quyết toán</h2>
             <div id="annualLines"></div>
@@ -1978,6 +3406,7 @@
                   <th>BH NLĐ</th>
                   <th>Thuế</th>
                   <th>Chi phí DN</th>
+                  <th>Trạng thái nghiệm</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
@@ -1985,7 +3414,7 @@
             </table>
           </div>
         </div>
-        <div class="panel" style="margin-top: 16px">
+        <div class="panel">
           <h2>So sánh thực nhận</h2>
           <div id="compareBars"></div>
         </div>
@@ -2070,12 +3499,7 @@
               </div>
             </div>
             <div class="panel" id="oLines"></div>
-            <p
-              class="notice"
-              id="otherNote"
-              role="status"
-              style="margin-top: 12px"
-            ></p>
+            <p class="notice" id="otherNote" role="status"></p>
           </div>
         </div>
       </section>
@@ -2345,10 +3769,11 @@
             </p>
           </div>
         </div>
-        <div class="panel" style="margin-top: 16px">
+        <div class="panel">
           <h2>Giới hạn sử dụng &amp; kiểm soát</h2>
           <p>
-            Phiên bản 3.0 · đối chiếu ngày 08/12/2026. Tính theo dữ liệu người
+            Phiên bản 4.0 · engine 4.0.0 · policy VN-PIT-2026.1 · đối chiếu ngày
+            08/12/2026. Tính theo dữ liệu người
             dùng xác nhận; không tự xác định cư trú, miễn thuế, diện đóng BH
             hoặc hồ sơ người phụ thuộc. Không hỗ trợ thuế bình quân nhiều quốc
             gia, hiệp định thuế, thuế hộ kinh doanh, tiền lương NET có điều
@@ -2363,10 +3788,6 @@
           </p>
         </div>
       </section>
-      <div class="footer">
-        TaxLab VN · Công cụ ước tính độc lập, không thay thế bảng lương chính
-        thức hoặc tư vấn thuế. · VNĐ
-      </div>
       <section class="view" id="tools" hidden>
         <div class="intro">
           <div>
@@ -2534,10 +3955,14 @@
               <h2>Chi tiết ngày công &amp; OT</h2>
               <div id="tLines"></div>
               <div class="notice" id="tWarn"></div>
-              <button id="tTransfer">Chuyển sang bảng lương</button>
+              <button id="tTransfer">Chuyển / cập nhật sang bảng lương</button>
+              <p class="source-note" style="margin-top: 7px">
+                Chuyển lại sẽ thay thế phần đã chuyển trước đó, không cộng trùng.
+                Căn cứ BH không tự đổi theo ngày công.
+              </p>
             </div>
             <div class="panel">
-              <h2>Trợ cấp thất nghiệp 2026</h2>
+              <h2>Trợ cấp thất nghiệp</h2>
               <div class="fields">
                 <label class="field full"
                   >Bình quân lương đóng BHTN 6 tháng gần nhất<input
@@ -2558,6 +3983,11 @@
                     <option value="2">III</option>
                     <option value="3">IV</option>
                   </select></label
+                ><label class="field"
+                  >Năm chính sách<select id="uYear">
+                    <option>2026</option>
+                    <option>2025</option>
+                  </select></label
                 >
               </div>
               <label class="check"
@@ -2567,6 +3997,7 @@
                 thuộc diện loại trừ sau 10 ngày làm việc).</label
               >
               <div id="uLines"></div>
+              <div class="notice" id="uNote" role="status"></div>
               <p class="muted">
                 Mức dự kiến, không xác nhận quyền hưởng; chưa tính trường hợp
                 dừng, bảo lưu hoặc đã hưởng một phần.
@@ -2611,17 +4042,20 @@
             >
           </div>
           <label class="field"
-            >Mã, Gross, người phụ thuộc, căn cứ BH, thưởng (tùy chọn)<textarea
+            >Mã, Gross, người phụ thuộc, căn cứ BH, thưởng, phụ cấp thường
+            xuyên (tùy chọn)<textarea
               id="bInput"
               rows="7"
               spellcheck="false"
-              placeholder="NV001,30000000,0,30000000,0"
+              class="dropzone"
+              placeholder="NV001,30000000,0,30000000,0,5000000"
             ></textarea>
           </label>
           <p class="muted">
-            Không dùng tên thật nếu không cần. Căn cứ BH bỏ trống = Gross. Không
-            hỗ trợ nhiều chế độ BH/thuế trên một lô. Dữ liệu lô không tự lưu và
-            không có trong JSON sao lưu; xuất CSV để lưu kết quả.
+            Không dùng tên thật nếu không cần. Cột 4 (căn cứ BH) bỏ trống =
+            Gross + phụ cấp thường xuyên. Cột 6 là phụ cấp thường xuyên đóng BH
+            (tùy chọn). Kéo thả tệp CSV/TSV vào ô dữ liệu để nhập. Không hỗ trợ
+            nhiều chế độ BH/thuế trên một lô.
           </p>
           <div class="panelhead">
             <button id="bSample">Dữ liệu mẫu</button
@@ -2631,7 +4065,17 @@
           <div class="notice" id="bStatus" role="status">Chưa tính.</div>
         </div>
         <div class="panel">
-          <h2>Kết quả bảng lương</h2>
+          <div class="panelhead">
+            <h2>Kết quả bảng lương</h2>
+            <div class="toolbar">
+              <input
+                id="bFilter"
+                placeholder="Lọc theo mã…"
+                aria-label="Lọc bảng lương theo mã"
+                style="max-width: 220px"
+              />
+            </div>
+          </div>
           <div class="tablewrap">
             <table>
               <thead>
@@ -2642,6 +4086,7 @@
                   <th>Thuế</th>
                   <th>Net</th>
                   <th>Chi phí DN</th>
+                  <th>Cảnh báo</th>
                 </tr>
               </thead>
               <tbody id="bRows"></tbody>
@@ -2650,6 +4095,10 @@
           </div>
         </div>
       </section>
+      <div class="footer">
+        TaxLab VN · Công cụ ước tính độc lập, không thay thế bảng lương chính
+        thức hoặc tư vấn thuế. · VNĐ
+      </div>
     </main>
     <div class="toast" hidden="" id="toast" role="status"></div>
     <dialog aria-labelledby="helpTitle" id="helpDialog">
@@ -2669,6 +4118,155 @@
         <button id="helpRules">Xem toàn bộ chính sách</button
         ><button class="primary" id="helpOk">Đã hiểu</button>
       </div>
+    </dialog>
+    <dialog aria-labelledby="cmdkTitle" class="cmdk" id="cmdDialog">
+      <div class="cmdk-box">
+        <div class="cmdk-search">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="cmdInput"
+            placeholder="Tìm chức năng, trường dữ liệu, chính sách…"
+            aria-label="Tìm chức năng"
+            autocomplete="off"
+          />
+          <kbd>Esc</kbd>
+        </div>
+        <ul aria-label="Kết quả tìm kiếm" class="cmdk-list" id="cmdList"></ul>
+      </div>
+    </dialog>
+    <dialog aria-labelledby="welcomeTitle" id="welcomeDialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">BẮT ĐẦU NHANH</div>
+          <h2 id="welcomeTitle">Chào mừng đến TaxLab VN 4.0</h2>
+        </div>
+        <button aria-label="Đóng" id="welcomeClose">×</button>
+      </div>
+      <div class="dialog-content">
+        <div class="onboarding-step">
+          <b>1</b>
+          <div>
+            <strong>Chọn đúng tình huống</strong>
+            <p>
+              Chọn năm, tháng, vùng và cách khấu trừ. Nếu chưa chắc, dùng chế độ
+              Cơ bản và bấm dấu hỏi ở từng trường.
+            </p>
+          </div>
+        </div>
+        <div class="onboarding-step">
+          <b>2</b>
+          <div>
+            <strong>Nhập thu nhập và bảo hiểm</strong>
+            <p>
+              Phụ cấp thường xuyên được cộng vào căn cứ đóng BH tự động. Thưởng
+              biến động chỉ tính thuế, không mặc định đóng BH.
+            </p>
+          </div>
+        </div>
+        <div class="onboarding-step">
+          <b>3</b>
+          <div>
+            <strong>Kiểm tra trước khi dùng</strong>
+            <p>
+              Xem Calculation Inspector và trạng thái nghiệm Net → Gross. Mọi
+              kết quả là ước tính, cần đối chiếu hồ sơ thực tế.
+            </p>
+          </div>
+        </div>
+        <p class="source-note">
+          Mẹo: nhấn <kbd>Ctrl</kbd> + <kbd>K</kbd> để mở Command Palette.
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button id="welcomeSkip">Bỏ qua</button
+        ><button class="primary" id="welcomeOk">Bắt đầu</button>
+      </div>
+    </dialog>
+    <dialog aria-labelledby="scenarioTitle" id="scenarioDialog">
+      <div class="dialog-head">
+        <div>
+          <div class="eyebrow">KỊCH BẢN</div>
+          <h2 id="scenarioTitle">Lưu phương án hiện tại</h2>
+        </div>
+        <button aria-label="Đóng" id="scenarioClose">×</button>
+      </div>
+      <div class="dialog-content">
+        <label class="field"
+          ><span>Tên kịch bản</span
+          ><input
+            autocomplete="off"
+            id="scenarioName"
+            maxlength="100"
+            placeholder="VD: Offer công ty A"
+        /></label>
+        <p class="source-note">
+          Tên gợi nhớ giúp phân biệt các phương án trong tab So sánh. Bạn có thể
+          đổi lại bằng cách lưu kịch bản mới.
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button id="scenarioCancel">Hủy</button
+        ><button class="primary" id="scenarioSave">Lưu kịch bản</button>
+      </div>
+    </dialog>
+    <dialog aria-labelledby="sheetTitle" class="action-sheet" id="actionSheet">
+      <div aria-hidden="true" class="sheet-grip"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow">THAO TÁC NHANH</div>
+          <h2 id="sheetTitle">Bảng điều khiển</h2>
+        </div>
+        <button aria-label="Đóng" class="sheet-close" id="sheetClose">×</button>
+      </div>
+      <div class="sheet-grid">
+        <button data-sheet-icon="search" data-sheet-target="paletteBtn">
+          <span class="sheet-label">Tìm chức năng</span>
+        </button>
+        <button data-sheet-icon="sliders" data-sheet-target="modeToggle">
+          <span class="sheet-label" id="sheetModeLabel">Chế độ Cơ bản</span>
+        </button>
+        <button data-sheet-icon="layout" data-sheet-target="densityToggle">
+          <span class="sheet-label" id="sheetDensityLabel">Mật độ gọn</span>
+        </button>
+        <button data-sheet-icon="save" data-sheet-target="saveScenario">
+          <span class="sheet-label">Lưu kịch bản</span>
+        </button>
+        <button data-sheet-icon="printer" data-sheet-target="print">
+          <span class="sheet-label">In / PDF</span>
+        </button>
+        <button data-sheet-icon="download" data-sheet-target="backup">
+          <span class="sheet-label">Xuất JSON</span>
+        </button>
+        <button data-sheet-icon="upload" data-sheet-target="restore">
+          <span class="sheet-label">Nhập JSON</span>
+        </button>
+        <button data-sheet-icon="undo" data-sheet-target="undo" id="sheetUndo">
+          <span class="sheet-label">Hoàn tác</span>
+        </button>
+        <button data-sheet-icon="redo" data-sheet-target="redo" id="sheetRedo">
+          <span class="sheet-label">Làm lại</span>
+        </button>
+        <button data-sheet-icon="help" data-sheet-target="helpCenter">
+          <span class="sheet-label">Hướng dẫn</span>
+        </button>
+        <button data-sheet-icon="moon" data-sheet-target="theme">
+          <span class="sheet-label">Sáng / Tối</span>
+        </button>
+        <button
+          class="danger"
+          data-sheet-icon="clear"
+          data-sheet-target="privacyClear"
+        >
+          <span class="sheet-label">Xóa dữ liệu</span>
+        </button>
+      </div>
+      <p class="source-note sheet-note">
+        Các thao tác ít dùng được gom vào đây để thanh trên gọn hơn trên màn hình
+        nhỏ.
+      </p>
     </dialog>
     <script>
       "use strict";
@@ -2711,6 +4309,7 @@
         "amount",
         "bonus",
         "allow",
+        "regAllow",
         "exempt",
         "benefit",
         "pension",
@@ -2738,36 +4337,74 @@
         "request10",
       ];
       const defaultRates = Object.fromEntries(rates.map(([k, l, v]) => [k, v]));
+      /* ==========================================================
+         Legal Rule Engine — versioned policy registry.
+         Mỗi bản ghi giữ kỳ hiệu lực, tham số và nhãn phiên bản để
+         Calculation Receipt có thể tái tạo kết quả.
+         ========================================================== */
+      const ENGINE_VERSION = "4.0.0";
+      const POLICY_REGISTRY = {
+        2025: {
+          version: "VN-PIT-2025.1",
+          effectiveFrom: "2025-01-01",
+          effectiveTo: "2025-12-31",
+          self: 11000000,
+          dep: 4400000,
+          refEarly: 2340000,
+          refLate: 2340000,
+          thresholdEarly: 2000000,
+          thresholdLate: 2000000,
+          pension: 1000000,
+          minimumWage: [4960000, 4410000, 3860000, 3450000],
+          medicalCap: 0,
+          educationCap: 0,
+          bands: [
+            [5000000, 0.05],
+            [10000000, 0.1],
+            [18000000, 0.15],
+            [32000000, 0.2],
+            [52000000, 0.25],
+            [80000000, 0.3],
+            [Infinity, 0.35],
+          ],
+        },
+        2026: {
+          version: "VN-PIT-2026.1",
+          effectiveFrom: "2026-01-01",
+          effectiveTo: "2026-12-31",
+          self: 15500000,
+          dep: 6200000,
+          refEarly: 2340000,
+          refLate: 2530000,
+          thresholdEarly: 2000000,
+          thresholdLate: 5000000,
+          pension: 3000000,
+          minimumWage: [5310000, 4730000, 4140000, 3700000],
+          medicalCap: 23000000,
+          educationCap: 24000000,
+          bands: [
+            [10000000, 0.05],
+            [30000000, 0.1],
+            [60000000, 0.2],
+            [100000000, 0.3],
+            [Infinity, 0.35],
+          ],
+        },
+      };
       function policy(y, m, region) {
-        const newer = +y === 2026,
-          late = newer && +m >= 7;
+        const year = +y === 2026 ? 2026 : 2025,
+          rec = POLICY_REGISTRY[year],
+          late = year === 2026 && +m >= 7,
+          period = `${year}-${late ? "H2" : "H1"}`;
         return {
-          self: newer ? 15500000 : 11000000,
-          dep: newer ? 6200000 : 4400000,
-          ref: late ? 2530000 : 2340000,
-          min:
-            (newer
-              ? [5310000, 4730000, 4140000, 3700000]
-              : [4960000, 4410000, 3860000, 3450000])[+region] || 5310000,
-          threshold: late ? 5000000 : 2000000,
-          pension: newer ? 3000000 : 1000000,
-          bands: newer
-            ? [
-                [10000000, 0.05],
-                [30000000, 0.1],
-                [60000000, 0.2],
-                [100000000, 0.3],
-                [Infinity, 0.35],
-              ]
-            : [
-                [5000000, 0.05],
-                [10000000, 0.1],
-                [18000000, 0.15],
-                [32000000, 0.2],
-                [52000000, 0.25],
-                [80000000, 0.3],
-                [Infinity, 0.35],
-              ],
+          ...rec,
+          year,
+          late,
+          period,
+          ref: late ? rec.refLate : rec.refEarly,
+          threshold: late ? rec.thresholdLate : rec.thresholdEarly,
+          min: rec.minimumWage[clamp(+region || 0, 0, 3)],
+          policyVersion: `${rec.version}/${period}`,
         };
       }
       function progressive(x, p, mult = 1) {
@@ -2787,17 +4424,52 @@
           return out;
         });
       }
+      /* Làm tròn từng bậc nhưng phân bổ phần chênh để tổng các bậc
+         luôn bằng đúng tổng thuế hiển thị (BUG-011). */
+      function settleBands(bands) {
+        const out = bands.map((b) => ({ ...b, tax: r(b.tax) })),
+          exact = r(bands.reduce((a, b) => a + b.tax, 0)),
+          assigned = out.reduce((a, b) => a + b.tax, 0);
+        let diff = exact - assigned;
+        if (diff) {
+          for (let i = out.length - 1; i >= 0 && diff; i--) {
+            if (out[i].portion > 0) {
+              out[i].tax += diff;
+              diff = 0;
+            }
+          }
+        }
+        return out;
+      }
       function calc(s, gross, round = true) {
-        const rnd = round ? r : (v) => v;
-        const p = policy(s.year, s.month, s.region),
-          ref = s.customRef || p.ref,
-          min = s.customMin || p.min,
+        gross = Math.max(0, +gross || 0);
+        const rnd = round ? r : (v) => v,
+          p = policy(s.year, s.month, s.region),
+          n = (v) => Math.max(0, +v || 0),
+          regAllow = n(s.regAllow),
+          bonus = n(s.bonus),
+          allow = n(s.allow),
+          exempt = n(s.exempt),
+          benefit = n(s.benefit),
+          housing = n(s.housing),
+          benefitExtra = n(s.benefitExtra),
+          pension = n(s.pension),
+          charity = n(s.charity),
+          deduct = n(s.deduct),
+          professional = n(s.professional),
+          voluntary = n(s.voluntary),
+          unionfee = n(s.unionfee),
+          othercut = n(s.othercut),
+          deps = clamp(Math.floor(+s.deps || 0), 0, 100),
+          ref = n(s.customRef) || p.ref,
+          min = n(s.customMin) || p.min,
+          autoBase = gross + regAllow,
           base =
             s.baseMode === "none"
               ? 0
               : s.baseMode === "custom"
-                ? s.base
-                : gross,
+                ? n(s.base)
+                : autoBase,
           b = Math.min(base, ref * 20),
           u = Math.min(base, min * 20),
           rate = (k) => clamp(+s[k] || 0, 0, 100) / 100;
@@ -2811,24 +4483,24 @@
           racc = s.acc ? rnd(b * rate("racc")) : 0,
           runion = s.union ? rnd(b * rate("runion")) : 0,
           er = rsi + rhi + rui + racc + runion;
-        const cash = gross + s.bonus + s.allow + s.exempt,
-          beforeHouse = gross + s.bonus + s.allow + s.benefit,
-          houseTax = rnd(Math.min(s.housing || 0, beforeHouse * 0.15)),
+        const cash = gross + regAllow + bonus + allow + exempt,
+          beforeHouse = gross + regAllow + bonus + allow + benefit,
+          houseTax = rnd(Math.min(housing, beforeHouse * 0.15)),
           taxable = beforeHouse + houseTax,
           family =
-            s.regime === "long" ? (s.self ? p.self : 0) + p.dep * s.deps : 0,
-          pen = s.regime === "long" ? Math.min(p.pension, s.pension) : 0,
+            s.regime === "long" ? (s.self ? p.self : 0) + p.dep * deps : 0,
+          pen = s.regime === "long" ? Math.min(p.pension, pension) : 0,
           extraIns =
             s.regime === "long"
-              ? (s.professional || 0) +
-                (+s.year === 2026 ? s.voluntary || 0 : 0)
+              ? professional + (+s.year === 2026 ? voluntary : 0)
               : 0,
-          other = s.regime === "long" ? s.charity + s.deduct + extraIns : 0,
+          other = s.regime === "long" ? charity + deduct + extraIns : 0,
           x =
             s.regime === "long"
               ? Math.max(0, taxable - emp - family - pen - other)
               : taxable;
-        const bands = s.regime === "long" ? progressive(x, p) : [],
+        const rawBands = s.regime === "long" ? progressive(x, p) : [],
+          bands = round ? settleBands(rawBands) : rawBands.map((v) => ({ ...v })),
           tax = rnd(
             s.regime === "long"
               ? bands.reduce((a, b) => a + b.tax, 0)
@@ -2840,7 +4512,7 @@
                   ? taxable * 0.1
                   : 0,
           ),
-          cut = s.unionfee + s.othercut,
+          cut = unionfee + othercut,
           net = cash - emp - tax - cut;
         return {
           houseTax,
@@ -2848,6 +4520,7 @@
           p,
           ref,
           min,
+          autoBase,
           base,
           b,
           u,
@@ -2872,77 +4545,146 @@
           cut,
           net,
           gross,
-          cost:
-            cash + s.benefit + (s.housing || 0) + (s.benefitExtra || 0) + er,
+          regAllow,
+          cost: cash + benefit + housing + benefitExtra + er,
         };
       }
+      /* Trạng thái nghiệm Net → Gross (BUG-003/004). */
+      const SOLVE_STATUS = {
+        EXACT: { label: "Chính xác", cls: "ok" },
+        APPROXIMATE: { label: "Xấp xỉ do làm tròn", cls: "warn" },
+        MULTIPLE_SOLUTIONS: { label: "Nhiều nghiệm", cls: "ok" },
+        UNREACHABLE: { label: "Không có nghiệm đúng", cls: "bad" },
+        INVALID_INPUT: { label: "Dữ liệu không hợp lệ", cls: "bad" },
+        OUT_OF_RANGE: { label: "Vượt phạm vi", cls: "bad" },
+      };
       function solve(s) {
-        if (s.mode === "gross") return calc(s, s.amount);
-        const target = s.amount,
-          max = 1e13;
-        const total =
-          (s.si ? s.esi : 0) + (s.hi ? s.ehi : 0) + (s.ui ? s.eui : 0);
-        if (s.baseMode === "salary" && total >= 50)
+        const target = Number.isFinite(+s.amount) ? Math.round(+s.amount) : NaN;
+        if (s.mode !== "net")
+          return {
+            ...calc(s, s.amount),
+            solveStatus: "EXACT",
+            targetNet: calc(s, s.amount).net,
+            actualNet: calc(s, s.amount).net,
+          };
+        const max = 1e13;
+        if (!Number.isFinite(target) || target < 0)
           return {
             ...calc(s, 0),
-            solveError:
-              "Net → Gross không hỗ trợ tổng tỷ lệ BH người lao động từ 50% trở lên. Hãy kiểm tra tỷ lệ.",
+            solveStatus: "INVALID_INPUT",
+            targetNet: target,
+            actualNet: calc(s, 0).net,
+            solveMessage: "Net mục tiêu phải là số nguyên không âm.",
           };
-        let ranges = [[0, max]];
-        const z = calc(s, 0, false);
-        if (
-          s.regime === "short" &&
-          !s.commit &&
-          !(+s.year === 2026 && +s.month >= 7 && s.request10) &&
-          z.taxable < z.p.threshold
-        ) {
-          let lo = 0,
-            hi = max;
-          while (lo < hi) {
-            const m = Math.floor((lo + hi) / 2);
-            if (calc(s, m, false).taxable >= z.p.threshold) hi = m;
-            else lo = m + 1;
-          }
-          ranges =
-            lo > 0
-              ? [
-                  [0, lo - 1],
-                  [lo, max],
-                ]
-              : [[0, max]];
+        if (s.baseMode === "salary") {
+          const total =
+            (s.si ? +s.esi || 0 : 0) +
+            (s.hi ? +s.ehi || 0 : 0) +
+            (s.ui ? +s.eui || 0 : 0);
+          if (total >= 50)
+            return {
+              ...calc(s, 0),
+              solveStatus: "INVALID_INPUT",
+              targetNet: target,
+              actualNet: calc(s, 0).net,
+              solveMessage:
+                "Tổng tỷ lệ BH người lao động từ 50% trở lên: không thể giải ngược an toàn. Hãy kiểm tra tỷ lệ.",
+            };
+        }
+        const z = calc(s, 0),
+          top = calc(s, max);
+        if (target < z.net)
+          return {
+            ...z,
+            solveStatus: "UNREACHABLE",
+            targetNet: target,
+            actualNet: z.net,
+            solveMessage:
+              "Net mục tiêu thấp hơn Net tối thiểu khi Gross = 0 (do các khoản cộng thêm và khấu trừ hiện tại). Giảm bớt khoản cộng/khấu trừ hoặc tăng Net mục tiêu.",
+          };
+        if (top.net < target)
+          return {
+            ...top,
+            solveStatus: "OUT_OF_RANGE",
+            targetNet: target,
+            actualNet: top.net,
+            solveMessage:
+              "Net mục tiêu vượt quá khả năng giải trong giới hạn 10.000 tỷ đồng Gross.",
+          };
+        if (target === z.net)
+          return {
+            ...z,
+            solveStatus: "EXACT",
+            targetNet: target,
+            actualNet: z.net,
+            solveMessage: "Gross = 0 đã cho đúng Net mục tiêu.",
+          };
+        let lo = 0,
+          hi = max;
+        while (lo < hi) {
+          const m = Math.floor((lo + hi) / 2);
+          if (calc(s, m, false).net >= target) hi = m;
+          else lo = m + 1;
         }
         let best = null;
-        for (const [a, b] of ranges) {
-          let lo = a,
-            hi = b;
-          while (lo < hi) {
-            const m = Math.floor((lo + hi) / 2);
-            if (calc(s, m, false).net >= target) hi = m;
-            else lo = m + 1;
-          }
-          for (let g = Math.max(a, lo - 30); g <= Math.min(b, lo + 30); g++) {
-            const d = calc(s, g);
-            if (
-              d.net >= target &&
-              (!best ||
-                d.net - target < best.net - target ||
-                (d.net === best.net && d.gross < best.gross))
-            )
-              best = d;
-          }
+        for (let g = Math.max(0, lo - 4); g <= Math.min(max, lo + 4); g++) {
+          const d = calc(s, g),
+            gap = Math.abs(d.net - target);
+          if (
+            !best ||
+            gap < best.gap ||
+            (gap === best.gap && d.gross < best.d.gross)
+          )
+            best = { d, gap };
         }
-        return (
-          best || {
-            ...calc(s, max),
-            solveError: "Không tìm được Gross trong giới hạn 10.000 tỷ đồng.",
-          }
-        );
+        const d = best.d;
+        let solveStatus = "EXACT",
+          solveMessage = "";
+        if (d.net !== target) {
+          solveStatus = best.gap <= 1 ? "APPROXIMATE" : "UNREACHABLE";
+          solveMessage =
+            "Không tồn tại mức Gross cho đúng Net mục tiêu trong phạm vi làm tròn; kết quả gần nhất được hiển thị và không được coi là chuyển đổi chính xác.";
+        } else if (lo > 0 && calc(s, lo - 1).net === target) {
+          solveStatus = "MULTIPLE_SOLUTIONS";
+          solveMessage =
+            "Nhiều mức Gross (do làm tròn) cho cùng Net; đang hiển thị mức nhỏ nhất.";
+        }
+        return {
+          ...d,
+          solveStatus,
+          solveMessage,
+          targetNet: target,
+          actualNet: d.net,
+        };
       }
+      const SOLVE_FAIL = new Set(["INVALID_INPUT", "OUT_OF_RANGE"]);
+      const solveOk = (d) => !!d && !SOLVE_FAIL.has(d.solveStatus);
+
+      const VIEWS = [
+        "salary",
+        "annual",
+        "compare",
+        "other",
+        "tools",
+        "batch",
+        "rules",
+      ];
       let mode = "gross",
         scenarios = [],
         last,
         state,
         activeView = "salary";
+      let sources = [];
+      let workApplied = { taxable: 0, exempt: 0 };
+      let annualApplied = Array.from({ length: 12 }, () => null);
+      let prefs = { basic: false, onboarded: false, compact: false };
+      let historyStack = [],
+        futureStack = [],
+        lastSnapshot = "",
+        historyTimer;
+      let cmdActions = [],
+        cmdShown = [],
+        cmdIndex = 0;
       const annualKeys = [
         "ayear",
         "aself",
@@ -3001,6 +4743,85 @@
       }
       const line = (label, value, total = false) =>
         `<div class="line${total ? " total" : ""}"><span>${label}</span><b>${typeof value === "number" ? money(value) : value}</b></div>`;
+      function paintSolve(d, s) {
+        const st = SOLVE_STATUS[d.solveStatus] || SOLVE_STATUS.EXACT,
+          badge = $("solveStatus"),
+          note = $("solverNote");
+        if (badge) {
+          badge.textContent = st.label;
+          badge.className = "status-badge " + st.cls;
+        }
+        if (!note) return;
+        if (s.mode === "gross" && d.solveStatus === "EXACT") {
+          note.hidden = true;
+          note.textContent = "";
+          return;
+        }
+        const gap = Math.abs((d.actualNet ?? d.net) - (d.targetNet ?? d.net));
+        note.hidden = false;
+        note.className =
+          "solver-note " +
+          (d.solveStatus === "EXACT" || d.solveStatus === "MULTIPLE_SOLUTIONS"
+            ? "ok"
+            : d.solveStatus === "APPROXIMATE"
+              ? ""
+              : "bad");
+        note.textContent =
+          d.solveMessage ||
+          (gap
+            ? `Net mục tiêu ${money(d.targetNet)} · Net đạt được ${money(d.actualNet ?? d.net)} · lệch ${money(gap)}.`
+            : `Đã khớp chính xác Net mục tiêu ${money(d.targetNet ?? d.net)}.`);
+      }
+      function receiptData(d, s) {
+        const id =
+          "TL-" +
+          (s.year || "2026") +
+          "-" +
+          String(
+            (Date.now() % 1000000) ^
+              ((d.gross || 0) % 997) ^
+              ((d.tax || 0) % 991),
+          )
+            .padStart(6, "0")
+            .slice(-6);
+        return {
+          id,
+          engine: ENGINE_VERSION,
+          policy: d.p.policyVersion,
+          method:
+            s.regime === "long"
+              ? "Progressive PIT"
+              : s.regime === "foreign"
+                ? "Non-resident 20%"
+                : s.commit
+                  ? "No withholding"
+                  : "10% withholding",
+          period: `${String(s.month).padStart(2, "0")}/${s.year}`,
+        };
+      }
+      function renderReceipt(d, s) {
+        if (!$("receipt")) return;
+        const meta = receiptData(d, s),
+          gap = Math.abs((d.actualNet ?? d.net) - (d.targetNet ?? d.net));
+        $("receipt").innerHTML = [
+          `<div class="receipt-head"><span>Calculation ID <code>${meta.id}</code></span><span>Engine <code>${meta.engine}</code></span><span>Policy <code>${esc(meta.policy)}</code></span><span>Kỳ <code>${meta.period}</code></span></div>`,
+          line("Phương pháp", meta.method),
+          line("Gross cơ bản", d.gross),
+          line("Phụ cấp thường xuyên (đóng BH)", d.regAllow || 0),
+          line("Căn cứ đóng BH", d.base),
+          line("Bảo hiểm NLĐ", d.emp),
+          line("Thu nhập tính thuế", d.x),
+          line("Thuế TNCN", d.tax),
+          line("Net thực nhận", d.net, true),
+          s.mode === "net"
+            ? line(
+                "Đối chiếu Net mục tiêu",
+                gap ? `${money(d.net)} / mục tiêu ${money(d.targetNet)} (lệch ${money(gap)})` : "Khớp",
+              )
+            : "",
+          `<div class="receipt-formula">Net = tiền mặt ${fmt(d.cash)} − BH ${fmt(d.emp)} − thuế ${fmt(d.tax)} − khấu trừ ${fmt(d.cut)} = ${fmt(d.net)} ₫</div>`,
+        ].join("");
+      }
       function recalc() {
         const rr = raw("regime"),
           bb = raw("baseMode");
@@ -3021,8 +4842,11 @@
         state = s;
         last = d;
         $("base").disabled = s.baseMode !== "custom";
+        paintSolve(d, s);
+        if ($("policyVersion"))
+          text("policyVersion", "Policy " + d.p.policyVersion);
         text("netOut", money(d.net));
-        text("mobileNet", d.solveError ? "Không có nghiệm" : money(d.net));
+        text("mobileNet", money(d.net));
         text("taxOut", money(d.tax));
         text("empOut", money(d.emp));
         text("costOut", money(d.cost));
@@ -3031,6 +4855,7 @@
           "heroSub",
           "Gross cơ bản " +
             money(d.gross) +
+            (d.regAllow ? " + phụ cấp thường xuyên " + money(d.regAllow) : "") +
             " · Thu nhập tính thuế " +
             money(d.x),
         );
@@ -3067,7 +4892,8 @@
           .join("");
         $("payLines").innerHTML = [
           line("Gross cơ bản", d.gross),
-          line("Thưởng + phụ cấp", s.bonus + s.allow),
+          line("Phụ cấp thường xuyên (đóng BH)", s.regAllow),
+          line("Thưởng + phụ cấp khác", s.bonus + s.allow),
           line("Tiền mặt miễn thuế", s.exempt),
           line("Tổng tiền mặt", d.cash, true),
           line("BHXH NLĐ", -d.esi),
@@ -3090,9 +4916,14 @@
           line("Tổng chi phí", d.cost, true),
         ].join("");
         $("caps").innerHTML = [
-          line("Lương đóng khai báo", d.base),
-          line("Căn cứ BHXH/BHYT", d.b),
-          line("Căn cứ BHTN", d.u),
+          line(
+            s.baseMode === "custom"
+              ? "Lương đóng khai báo"
+              : "Căn cứ tự động (lương + phụ cấp thường xuyên)",
+            d.base,
+          ),
+          line("Căn cứ BHXH/BHYT sau trần", d.b),
+          line("Căn cứ BHTN sau trần", d.u),
           line("Trần BHXH/BHYT", d.ref * 20),
           line("Trần BHTN", d.min * 20),
           line("Lương tối thiểu vùng", d.min),
@@ -3149,9 +4980,12 @@
           warns.push(
             "Kiểm tra diện BH bắt buộc và BHTN theo quốc tịch; chế độ không cư trú không giảm trừ gia cảnh.",
           );
-        if (s.mode === "net" && d.net !== s.amount)
+        if (
+          s.mode === "net" &&
+          (d.solveStatus === "APPROXIMATE" || d.solveStatus === "UNREACHABLE")
+        )
           warns.push(
-            "Net mục tiêu không khớp chính xác do ngưỡng khấu trừ, khoản cộng thêm hoặc làm tròn. Hiển thị kết quả khả dụng.",
+            "Net mục tiêu không khớp chính xác do ngưỡng khấu trừ, khoản cộng thêm hoặc làm tròn. Hiển thị kết quả gần nhất.",
           );
         if (+s.year === 2025 && s.pension && s.regime === "long")
           warns.push(
@@ -3163,7 +4997,6 @@
           );
         if (s.pension > d.pen && s.regime === "long")
           warns.push("Khoản bảo hiểm tự nguyện vượt giới hạn giảm trừ.");
-        if (d.net < 0) warns.push("Thực nhận âm: kiểm tra các khoản khấu trừ.");
         if (s.regime === "short")
           warns.push(
             "Giả định toàn bộ khoản thu nhập khai báo là MỘT lần trả; nếu nhiều lần, tính riêng từng lần.",
@@ -3171,10 +5004,6 @@
         if (s.year === "2025" && s.voluntary)
           warns.push(
             "BHXH/BHYT tự nguyện bổ sung không áp dụng tự động cho kỳ 2025.",
-          );
-        if (s.year === "2025" && s.pension)
-          warns.push(
-            "2025: chỉ nhập hưu trí tự nguyện đủ điều kiện, không nhập phí nhân thọ thông thường.",
           );
         if (s.customRef || s.customMin || rates.some(([k, l, v]) => s[k] !== v))
           warns.push(
@@ -3192,12 +5021,17 @@
           warns.push(
             "Dùng biểu thuế 2026 cho kỳ tính thuế; khi quyết toán nhập số đã khấu trừ thực tế, kể cả điều chỉnh chuyển tiếp.",
           );
-        if (d.solveError) warns.unshift(d.solveError);
+        if (
+          s.mode === "net" &&
+          d.solveMessage &&
+          d.solveStatus !== "EXACT"
+        )
+          warns.unshift(d.solveMessage);
         if (s.housing)
           warns.push(
             "Tiền nhà chịu thuế được giới hạn 15% thu nhập chịu thuế chưa gồm tiền nhà; chi phí DN dùng số thực trả.",
           );
-        text("warnings", warns.join("\n• "));
+        text("warnings", [...new Set(warns)].filter(Boolean).join("\n• "));
         text("familyQuick", money(d.family));
         text(
           "effectiveQuick",
@@ -3205,31 +5039,7 @@
         );
         text("costQuick", d.net > 0 ? (d.cost / d.net).toFixed(2) + "×" : "—");
         syncFields(s, d);
-        if (d.solveError) {
-          for (const id of [
-            "netOut",
-            "taxOut",
-            "empOut",
-            "costOut",
-            "familyQuick",
-            "effectiveQuick",
-            "costQuick",
-            "heroSub",
-            "grossOut",
-            "netPct",
-          ])
-            text(id, "—");
-          for (const id of [
-            "payLines",
-            "erLines",
-            "caps",
-            "brackets",
-            "deductionLines",
-            "bar",
-            "legend",
-          ])
-            $(id).innerHTML = "";
-        }
+        renderReceipt(d, s);
         persist();
       }
       const beforeSafe = (d) => d.before;
@@ -3245,31 +5055,73 @@
           ]),
         );
       }
-      function annualCalc(a, rows) {
+      function sourceTotals(list) {
+        const inc = { taxable: 0, insurance: 0, tax: 0, months: 0 },
+          out = { taxable: 0, insurance: 0, tax: 0, months: 0 },
+          excluded = [];
+        (list || []).forEach((src) => {
+          const months = clamp(Math.floor(+src.months || 0), 0, 12),
+            taxable = Math.max(0, +src.taxable || 0),
+            insurance = Math.max(0, +src.insurance || 0),
+            tax = Math.max(0, +src.tax || 0),
+            avg = months ? taxable : 0,
+            isExcluded = src.treatment === "separate";
+          if (isExcluded) {
+            out.taxable += months * taxable;
+            out.insurance += months * insurance;
+            out.tax += months * tax;
+            out.months += months;
+            excluded.push({
+              ...src,
+              months,
+              avg,
+              eligible:
+                months > 0 &&
+                avg <= 15000000 &&
+                Math.abs(tax - r(avg * 0.1)) <= 1,
+            });
+          } else {
+            inc.taxable += months * taxable;
+            inc.insurance += months * insurance;
+            inc.tax += months * tax;
+            inc.months += months;
+          }
+        });
+        return { inc, out, excluded };
+      }
+      function annualCalc(a, rows, srcs = []) {
         const p = policy(a.ayear, 12, 0),
           sums = rows.reduce(
             (acc, row) => acc.map((v, i) => v + row[i]),
             [0, 0, 0, 0],
           ),
+          src = sourceTotals(srcs),
           pen = rows.reduce((n, row) => n + Math.min(row[2], p.pension), 0),
           family = p.self * a.aself + p.dep * a.adeps,
-          med = +a.ayear === 2026 ? Math.min(a.amed, 23000000) : 0,
-          edu = +a.ayear === 2026 ? Math.min(a.aedu, 24000000) : 0,
+          med = Math.min(a.amed, p.medicalCap || 0),
+          edu = Math.min(a.aedu, p.educationCap || 0),
+          taxableIncome = sums[0] + src.inc.taxable,
+          insurance = sums[1] + src.inc.insurance,
           x = Math.max(
             0,
-            sums[0] - sums[1] - pen - family - med - edu - a.aother,
+            taxableIncome - insurance - pen - family - med - edu - a.aother,
           ),
-          before = r(progressive(x, p, 12).reduce((n, b) => n + b.tax, 0)),
+          bands = settleBands(progressive(x, p, 12)),
+          before = bands.reduce((n, b) => n + b.tax, 0),
           credit = Math.min(before, a.acredit),
           tax = before - credit,
-          paid = sums[3] + a.apaid;
+          paid = sums[3] + src.inc.tax + a.apaid;
         return {
           sums,
+          src,
           pen,
           family,
           med,
           edu,
+          taxableIncome,
+          insurance,
           x,
+          bands,
           before,
           credit,
           tax,
@@ -3285,11 +5137,45 @@
           )
           .join("");
       }
+      function renderSources() {
+        if (!$("sourceRows")) return;
+        $("sourceRows").innerHTML = sources.length
+          ? sources
+              .map(
+                (src, i) =>
+                  `<tr><td><input data-src-row="${i}" data-src-col="name" value="${esc(src.name || "")}" aria-label="Tên nguồn ${i + 1}"></td>` +
+                  [
+                    ["months", "Số tháng", "number", 1, 12, 0],
+                    ["taxable", "Thu nhập chịu thuế/tháng", "money"],
+                    ["insurance", "BH bắt buộc/tháng", "money"],
+                    ["tax", "Thuế đã khấu trừ/tháng", "money"],
+                  ]
+                    .map(
+                      ([k, label, type, min, max, step]) =>
+                        `<td><input ${
+                          type === "money" ? "data-money" : ""
+                        } data-src-row="${i}" data-src-col="${k}" type="${type}" inputmode="numeric" ${
+                          min !== undefined ? `min="${min}" max="${max}" step="${step}"` : ""
+                        } value="${
+                          type === "money" ? fmt(src[k]) : +src[k] || 0
+                        }" aria-label="${label} nguồn ${i + 1}"></td>`,
+                    )
+                    .join("") +
+                  `<td><select data-src-row="${i}" data-src-col="treatment" aria-label="Xử lý nguồn ${i + 1}"><option value="settle"${
+                    src.treatment !== "separate" ? " selected" : ""
+                  }>Gộp vào quyết toán</option><option value="separate"${
+                    src.treatment === "separate" ? " selected" : ""
+                  }>Tách (đã khấu trừ 10%)</option></select></td>` +
+                  `<td><button class="mini" data-src-delete="${i}" aria-label="Xóa nguồn ${i + 1}">${icon("clear")}<span>Xóa</span></button></td></tr>`,
+              )
+              .join("")
+          : '<tr><td colspan="7" class="empty">Chưa có nguồn ngoài bảng. Thêm khi có thu nhập từ đơn vị khác.</td></tr>';
+      }
       function renderAnnual() {
         $("amed").disabled = $("aedu").disabled = raw("ayear") !== "2026";
         if (!checkValid("annual")) return;
         const a = annualConfig(),
-          d = annualCalc(a, annual);
+          d = annualCalc(a, annual, sources);
         text("aTax", money(d.tax));
         text("aPaid", money(d.paid));
         text(
@@ -3304,9 +5190,14 @@
         $("aDiff").className = d.diff > 0 ? "neg" : "pos";
         $("annualFoot").innerHTML =
           `<tr><th>Tổng cộng</th>${d.sums.map((x) => `<th>${fmt(x)}</th>`).join("")}</tr>`;
+        if ($("sourceFoot"))
+          $("sourceFoot").innerHTML =
+            `<tr><th>Tổng nguồn gộp quyết toán</th><th>${d.src.inc.months}</th><th>${fmt(d.src.inc.taxable)}</th><th>${fmt(d.src.inc.insurance)}</th><th>${fmt(d.src.inc.tax)}</th><th colspan="2">${d.src.out.months ? "Tách: " + fmt(d.src.out.tax) + " ₫ thuế" : ""}</th></tr>`;
         $("annualLines").innerHTML = [
-          line("Tổng thu nhập chịu thuế", d.sums[0]),
-          line("BH bắt buộc", -d.sums[1]),
+          line("Thu nhập chịu thuế — bảng 12 tháng", d.sums[0]),
+          line("Thu nhập từ nguồn gộp quyết toán", d.src.inc.taxable),
+          line("Tổng thu nhập chịu thuế", d.taxableIncome, true),
+          line("BH bắt buộc (bảng + nguồn gộp)", -d.insurance),
           line("Hưu trí / nhân thọ được trừ theo năm", -d.pen),
           line("Giảm trừ gia cảnh", -d.family),
           line("Y tế đủ điều kiện", -d.med),
@@ -3318,9 +5209,18 @@
             "Thuế nước ngoài đủ điều kiện được trừ (đã xác định)",
             -d.credit,
           ),
-          line("Thuế phải nộp", d.tax, true),
-          line("Đã nộp", d.paid),
+          line("Nghĩa vụ thuế cả năm", d.tax, true),
+          line(
+            "Đã tạm khấu trừ (bảng 12 tháng + nguồn gộp + bổ sung)",
+            d.paid,
+          ),
           line(d.diff >= 0 ? "Nộp thêm" : "Nộp thừa", Math.abs(d.diff), true),
+          d.src.out.months
+            ? line(
+                "Nguồn tách khỏi quyết toán — thu nhập / thuế đã khấu trừ",
+                `${money(d.src.out.taxable)} / ${money(d.src.out.tax)}`,
+              )
+            : "",
         ].join("");
         $("amed").disabled = $("aedu").disabled = +a.ayear !== 2026;
         const aw = [];
@@ -3348,9 +5248,23 @@
           );
         if (annual.some((row) => row[1] > row[0]))
           aw.push("Có tháng BH bắt buộc vượt thu nhập: kiểm tra chứng từ.");
+        if (checked("aDelegated") && (sources.length || a.amed || a.aedu))
+          aw.push(
+            "Đã chọn ủy quyền quyết toán nhưng có nguồn khác hoặc giảm trừ y tế/giáo dục: kiểm tra lại điều kiện ủy quyền; nhiều trường hợp phải tự quyết toán.",
+          );
+        d.src.excluded.forEach((src) => {
+          if (src.months && src.avg > 15000000)
+            aw.push(
+              `Nguồn “${src.name || "không tên"}” tách quyết toán nhưng bình quân ${money(src.avg)}/tháng vượt 15 triệu: kiểm tra điều kiện Điều 51.`,
+            );
+          if (src.months && Math.abs(src.tax - r(src.avg * 0.1)) > 1)
+            aw.push(
+              `Nguồn “${src.name || "không tên"}” tách quyết toán nhưng thuế khấu trừ không khớp 10% thu nhập tháng: kiểm tra chứng từ.`,
+            );
+        });
         text(
           "annualWarn",
-          aw.join("\n") ||
+          [...new Set(aw)].join("\n") ||
             "Nhập số đã khấu trừ thực tế; kết quả không phải xác nhận hoàn thuế.",
         );
         persist();
@@ -3373,10 +5287,10 @@
           ? data
               .map(
                 ({ name, s, d, i }) =>
-                  `<tr><td>${esc(name)}</td><td>${esc(s.month)}/${esc(s.year)}</td><td>${fmt(d.gross)}</td><td>${fmt(d.net)}</td><td>${fmt(d.emp)}</td><td>${fmt(d.tax)}</td><td>${fmt(d.cost)}</td><td><button class="mini" data-load="${i}">Mở</button> <button class="mini" data-delete="${i}">Xóa</button></td></tr>`,
+                  `<tr><td>${esc(name)}</td><td>${esc(s.month)}/${esc(s.year)}</td><td>${fmt(d.gross)}</td><td>${fmt(d.net)}</td><td>${fmt(d.emp)}</td><td>${fmt(d.tax)}</td><td>${fmt(d.cost)}</td><td>${esc((SOLVE_STATUS[d.solveStatus] || SOLVE_STATUS.EXACT).label)}</td><td><button class="mini" data-load="${i}">${icon("open")}<span>Mở</span></button> <button class="mini" data-delete="${i}">${icon("clear")}<span>Xóa</span></button></td></tr>`,
               )
               .join("")
-          : '<tr><td colspan="8" class="empty">Chưa có kịch bản. Lưu từ bảng lương hoặc thêm đối chiếu hai năm.</td></tr>';
+          : '<tr><td colspan="9" class="empty">Chưa có kịch bản. Lưu từ bảng lương hoặc thêm đối chiếu hai năm.</td></tr>';
         const max = Math.max(1, ...data.map((v) => v.d.net));
         $("compareBars").innerHTML = data.length
           ? data
@@ -3389,19 +5303,29 @@
         persist();
       }
       function saveScenario() {
-        if (!checkValid("salary") || last.solveError)
+        if (!checkValid("salary") || !solveOk(last))
           return toast("Hãy sửa thông tin bảng lương trước.");
         if (scenarios.length >= 100) return toast("Tối đa 100 kịch bản.");
-        const name = prompt(
-          "Tên kịch bản:",
-          `Phương án ${scenarios.length + 1}`,
-        );
-        if (name === null) return;
+        const d = $("scenarioDialog"),
+          input = $("scenarioName");
+        if (!d || !input) return;
+        input.value = `Phương án ${scenarios.length + 1}`;
+        if (!d.open) d.showModal();
+        input.focus();
+        input.select();
+      }
+      function commitScenario() {
+        const d = $("scenarioDialog"),
+          input = $("scenarioName");
+        if (!d || !input) return;
+        const name = (input.value || "").trim().slice(0, 100) || "Phương án";
         scenarios.push({
-          name: name.trim().slice(0, 100) || "Phương án",
+          name,
           s: current(),
         });
+        if (d.open) d.close();
         renderScenarios();
+        scheduleHistory();
         toast("Đã lưu kịch bản.");
       }
       const otherTypes = {
@@ -3520,11 +5444,46 @@
       }
       function snapshot() {
         return {
-          version: 1,
+          version: 2,
+          schema: "taxlab-backup-v2",
+          engine: ENGINE_VERSION,
+          savedAt: new Date().toISOString(),
           salary: state || current(),
           annualConfig: annualConfig(),
+          annualDelegated: checked("aDelegated"),
           annual,
+          sources,
           scenarios,
+          workApplied,
+          annualApplied,
+          tools: {
+            salary: raw("tSalary"),
+            days: raw("tDays"),
+            paid: raw("tPaid"),
+            hours: raw("tHours"),
+            hourly: raw("tHourly"),
+            year: raw("tYear"),
+            night: raw("tNight"),
+            week: raw("tWeek"),
+            rest: raw("tRest"),
+            holiday: raw("tHoliday"),
+            nweek: raw("tNWeek"),
+            nweek2: raw("tNWeek2"),
+            nrest: raw("tNRest"),
+            nholiday: raw("tNHoliday"),
+            eligible: checked("tEligible"),
+            uAvg: raw("uAvg"),
+            uMonths: raw("uMonths"),
+            uRegion: raw("uRegion"),
+            uYear: raw("uYear"),
+            uEligible: checked("uEligible"),
+          },
+          batch: {
+            year: raw("bYear"),
+            month: raw("bMonth"),
+            region: raw("bRegion"),
+            input: raw("bInput"),
+          },
           other: {
             type: raw("otype"),
             value: num("ovalue"),
@@ -3532,10 +5491,12 @@
             period: raw("operiod"),
             exempt: checked("oexempt"),
           },
+          prefs,
           dark: document.body.classList.contains("dark"),
         };
       }
       let ready = false;
+      let storageWarned = false;
       function persist() {
         if (
           !ready ||
@@ -3544,12 +5505,23 @@
           return;
         try {
           localStorage.setItem("taxlab-v1", JSON.stringify(snapshot()));
-          if ($("storageStatus")) text("storageStatus", "Đã lưu trên thiết bị");
+          if ($("storageStatus")) {
+            text("storageStatus", "Đã lưu trên thiết bị");
+            $("storageStatus").classList.remove("neg");
+          }
         } catch (e) {
           const status = $("storageStatus");
-          if (status)
+          if (status) {
             status.textContent =
-              "Không lưu được trên thiết bị — hãy xuất JSON.";
+              e && e.name === "QuotaExceededError"
+                ? "Bộ nhớ trình duyệt đầy — hãy xuất JSON và xóa bớt."
+                : "Không lưu được trên thiết bị — hãy xuất JSON.";
+            status.classList.add("neg");
+          }
+          if (!storageWarned) {
+            storageWarned = true;
+            toast("Không thể tự lưu dữ liệu cục bộ. Hãy xuất JSON để sao lưu.");
+          }
         }
       }
       let timer;
@@ -3557,12 +5529,12 @@
         text("toast", t);
         $("toast").hidden = false;
         clearTimeout(timer);
-        timer = setTimeout(() => ($("toast").hidden = true), 2800);
+        timer = setTimeout(() => ($("toast").hidden = true), 3200);
       }
-      function restore(obj) {
+      function restore(obj, keepHistory = false) {
         if (
           !obj ||
-          obj.version !== 1 ||
+          ![1, 2].includes(obj.version) ||
           !obj.salary ||
           typeof obj.salary !== "object"
         )
@@ -3610,6 +5582,20 @@
               );
           });
         }
+        $("aDelegated").checked = !!obj.annualDelegated;
+        sources = Array.isArray(obj.sources)
+          ? obj.sources
+              .slice(0, 30)
+              .filter((v) => v && typeof v === "object")
+              .map((v) => ({
+                name: String(v.name || "").slice(0, 100),
+                months: clamp(Math.floor(+v.months || 0), 0, 12),
+                taxable: parse(v.taxable),
+                insurance: parse(v.insurance),
+                tax: parse(v.tax),
+                treatment: v.treatment === "separate" ? "separate" : "settle",
+              }))
+          : [];
         if (Array.isArray(obj.annual) && obj.annual.length === 12)
           annual = obj.annual.map((row) =>
             Array.from({ length: 4 }, (_, i) =>
@@ -3624,6 +5610,63 @@
               name: String(v.name || "Phương án").slice(0, 100),
               s: sanitize(v.s),
             }));
+        workApplied = { taxable: 0, exempt: 0 };
+        annualApplied = Array.from({ length: 12 }, () => null);
+        if (obj.workApplied && typeof obj.workApplied === "object")
+          workApplied = {
+            taxable: Math.max(0, parse(obj.workApplied.taxable)),
+            exempt: Math.max(0, parse(obj.workApplied.exempt)),
+          };
+        if (
+          Array.isArray(obj.annualApplied) &&
+          obj.annualApplied.length === 12
+        )
+          annualApplied = obj.annualApplied.map((v) =>
+            v && typeof v === "object"
+              ? {
+                  taxable: parse(v.taxable),
+                  emp: parse(v.emp),
+                  pension: parse(v.pension),
+                  tax: parse(v.tax),
+                  other: parse(v.other),
+                }
+              : null,
+          );
+        if (obj.tools && typeof obj.tools === "object") {
+          const map = {
+            salary: "tSalary",
+            days: "tDays",
+            paid: "tPaid",
+            hours: "tHours",
+            hourly: "tHourly",
+            year: "tYear",
+            night: "tNight",
+            week: "tWeek",
+            rest: "tRest",
+            holiday: "tHoliday",
+            nweek: "tNWeek",
+            nweek2: "tNWeek2",
+            nrest: "tNRest",
+            nholiday: "tNHoliday",
+            uAvg: "uAvg",
+            uMonths: "uMonths",
+            uRegion: "uRegion",
+            uYear: "uYear",
+          };
+          for (const [k, id] of Object.entries(map))
+            if (k in obj.tools && $(id)) set(id, String(obj.tools[k]));
+          $("tEligible").checked = !!obj.tools.eligible;
+          $("uEligible").checked = !!obj.tools.uEligible;
+        }
+        if (obj.batch && typeof obj.batch === "object") {
+          ["bYear", "bMonth", "bRegion"].forEach((k) => {
+            const key = k.slice(1).toLowerCase();
+            if ([...$(k).options].some((o) => o.value === String(obj.batch[key])))
+              set(k, String(obj.batch[key]));
+          });
+          if (typeof obj.batch.input === "string")
+            set("bInput", obj.batch.input.slice(0, 150000));
+        }
         if (obj.other) {
           if (Object.hasOwn(otherTypes, obj.other.type))
             set("otype", obj.other.type);
@@ -3632,12 +5675,21 @@
           set("operiod", obj.other.period === "old" ? "old" : "new");
           $("oexempt").checked = !!obj.other.exempt;
         }
+        if (obj.prefs && typeof obj.prefs === "object") {
+          prefs.basic = !!obj.prefs.basic;
+          prefs.onboarded = !!obj.prefs.onboarded;
+          prefs.compact = !!obj.prefs.compact;
+        }
         document.body.classList.toggle("dark", !!obj.dark);
+        applyPrefs();
         buildAnnual();
+        renderSources();
         recalc();
         renderAnnual();
         renderScenarios();
         renderOther();
+        if (typeof renderTools === "function") renderTools();
+        if (!keepHistory) resetHistory();
       }
       function download(name, body, type) {
         const url = URL.createObjectURL(new Blob([body], { type })),
@@ -3666,12 +5718,14 @@
         return [
           ["Khoản mục", "VNĐ"],
           ["Gross cơ bản", d.gross],
+          ["Phụ cấp thường xuyên (đóng BH)", d.regAllow || 0],
           ["Tổng tiền mặt", d.cash],
           ["Thu nhập chịu thuế", d.taxable],
           ["Tiền nhà chịu thuế", d.houseTax],
           ["Giảm trừ gia cảnh", d.family],
           ["Giảm trừ hưu trí", d.pen],
           ["Giảm trừ bổ sung", d.other],
+          ["Căn cứ đóng BH", d.base],
           ["BHXH NLĐ", d.esi],
           ["BHYT NLĐ", d.ehi],
           ["BHTN NLĐ", d.eui],
@@ -3687,7 +5741,8 @@
           ["Tổng chi phí DN", d.cost],
         ];
       }
-      function showView(v) {
+      function showView(v, updateHash = true) {
+        if (!VIEWS.includes(v)) v = "salary";
         activeView = v;
         document
           .querySelectorAll(".view")
@@ -3697,6 +5752,14 @@
           if (el.dataset.view === v) el.setAttribute("aria-current", "page");
           else el.removeAttribute("aria-current");
         });
+        if (updateHash && location.hash !== "#" + v)
+          try {
+            history.replaceState(null, "", "#" + v);
+          } catch (e) {
+            try {
+              location.hash = v;
+            } catch (err) {}
+          }
         window.scrollTo({ top: 0, behavior: "instant" });
       }
       $("month").innerHTML = Array.from(
@@ -3712,6 +5775,24 @@
           )
           .join("") +
         `<label class="field"><span>Mức tham chiếu riêng (0 = tự động)</span><input id="customRef" data-money value="0"></label><label class="field"><span>Lương tối thiểu riêng (0 = tự động)</span><input id="customMin" data-money value="0"></label>`;
+      function setFieldError(el, valid) {
+        const holder = el.closest(".field") || el.parentElement;
+        if (!holder) return;
+        let msg = holder.querySelector(":scope > .field-error");
+        if (valid) {
+          if (msg) msg.remove();
+          return;
+        }
+        if (!msg) {
+          msg = document.createElement("small");
+          msg.className = "field-error";
+          holder.append(msg);
+        }
+        msg.textContent =
+          el.type === "number"
+            ? "Giá trị phải nằm trong giới hạn cho phép."
+            : "Số tiền phải là số nguyên không âm, tối đa 10.000 tỷ.";
+      }
       function checkValid(view) {
         let invalid = [];
         document
@@ -3725,6 +5806,7 @@
                 ? validMoney(el.value)
                 : el.value !== "" && el.validity.valid);
             el.setAttribute("aria-invalid", String(!valid));
+            setFieldError(el, valid);
             if (!valid) invalid.push(el.id || el.getAttribute("aria-label"));
           });
         let el =
@@ -3779,19 +5861,103 @@
         $("saveScenario").disabled =
           $("csvSalary").disabled =
           $("copySalary").disabled =
-            !!d.solveError;
+            !solveOk(d);
       }
       const initial = current();
       buildAnnual();
+      function formatMoneyInput(el) {
+        if (!validMoney(el.value)) return;
+        const raw = el.value,
+          caret = el.selectionStart ?? raw.length,
+          digitsBefore = raw.slice(0, caret).replace(/\D/g, "").length,
+          digits = raw.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+        if (!digits) {
+          el.value = "";
+          return;
+        }
+        const formatted = Number(digits).toLocaleString("vi-VN");
+        let count = 0,
+          pos = formatted.length;
+        for (let i = 0; i < formatted.length; i++) {
+          if (/\d/.test(formatted[i])) count++;
+          if (count >= Math.max(1, digitsBefore)) {
+            pos = i + 1;
+            break;
+          }
+        }
+        el.value = formatted;
+        try {
+          el.setSelectionRange(pos, pos);
+        } catch (e) {}
+      }
+      function updateSourceFromInput(t) {
+        const i = +t.dataset.srcRow,
+          col = t.dataset.srcCol;
+        if (!sources[i] || !col) return;
+        if (col === "name") sources[i].name = t.value.slice(0, 100);
+        else if (col === "months")
+          sources[i].months = clamp(Math.floor(+t.value || 0), 0, 12);
+        else if (col === "treatment")
+          sources[i].treatment =
+            t.value === "separate" ? "separate" : "settle";
+        else if (validMoney(t.value)) sources[i][col] = parse(t.value);
+        renderAnnual();
+      }
       document.addEventListener("input", (e) => {
         const t = e.target;
+        if (t.matches("[data-money]") && t.dataset.row === undefined)
+          formatMoneyInput(t);
         if (t.dataset.row !== undefined) {
           if (validMoney(t.value))
             annual[+t.dataset.row][+t.dataset.col] = parse(t.value);
           renderAnnual();
-        } else if (t.closest("#salary")) recalc();
-        else if (t.closest("#annual")) renderAnnual();
-        else if (t.closest("#other")) renderOther();
+          scheduleHistory();
+        } else if (t.dataset.srcRow !== undefined) {
+          updateSourceFromInput(t);
+          scheduleHistory();
+        } else if (t.closest("#salary")) {
+          if (["bonus", "exempt"].includes(t.id))
+            workApplied = { taxable: 0, exempt: 0 };
+          recalc();
+          scheduleHistory();
+        } else if (t.closest("#annual")) {
+          renderAnnual();
+          scheduleHistory();
+        } else if (t.closest("#other")) {
+          renderOther();
+          scheduleHistory();
+        }
+        if (t.closest("#tools")) {
+          renderTools();
+          scheduleHistory();
+        }
+        if (t.id === "bFilter") renderBatchRows();
+        else if (t.closest("#batch")) clearBatch();
+      });
+      document.addEventListener("change", (e) => {
+        const t = e.target;
+        if (t.dataset && t.dataset.srcRow !== undefined) {
+          updateSourceFromInput(t);
+          scheduleHistory();
+        } else if (t.closest("#salary")) {
+          if (["bonus", "exempt"].includes(t.id))
+            workApplied = { taxable: 0, exempt: 0 };
+          recalc();
+          scheduleHistory();
+        } else if (t.closest("#annual")) {
+          renderAnnual();
+          scheduleHistory();
+        } else if (t.closest("#tools")) {
+          renderTools();
+          scheduleHistory();
+        } else if (t.closest("#other")) {
+          renderOther();
+          scheduleHistory();
+        } else if (t.id === "bFilter") {
+          renderBatchRows();
+        } else if (t.closest("#batch")) {
+          clearBatch();
+        }
       });
       document.addEventListener("focusout", (e) => {
         if (e.target.matches("[data-money]") && validMoney(e.target.value))
@@ -3804,32 +5970,50 @@
         if (b.dataset.mode && mode !== b.dataset.mode && checkValid("salary")) {
           const d = last;
           mode = b.dataset.mode;
-          if (d && !d.solveError)
+          if (d && solveOk(d))
             set("amount", fmt(mode === "net" ? Math.max(0, d.net) : d.gross));
           syncMode();
           recalc();
+          scheduleHistory();
         }
         if (b.dataset.load !== undefined) {
           const v = scenarios[+b.dataset.load];
           if (v) {
             apply(v.s);
+            workApplied = { taxable: 0, exempt: 0 };
             recalc();
             showView("salary");
+            scheduleHistory();
           }
         }
         if (b.dataset.delete !== undefined) {
           scenarios.splice(+b.dataset.delete, 1);
           renderScenarios();
+          scheduleHistory();
+        }
+        if (b.dataset.srcDelete !== undefined) {
+          sources.splice(+b.dataset.srcDelete, 1);
+          renderSources();
+          renderAnnual();
+          scheduleHistory();
+        }
+        if (b.dataset.action === "expert") {
+          prefs.basic = false;
+          applyPrefs();
+          recalc();
+          scheduleHistory();
         }
       });
       $("reset").onclick = () => {
         apply(initial);
+        workApplied = { taxable: 0, exempt: 0 };
         recalc();
+        scheduleHistory();
         toast("Đã đặt lại bảng lương.");
       };
       $("saveScenario").onclick = $("saveCurrent").onclick = saveScenario;
       $("compareYears").onclick = () => {
-        if (!checkValid("salary") || last.solveError)
+        if (!checkValid("salary") || !solveOk(last))
           return toast("Kiểm tra bảng lương trước.");
         if (scenarios.length > 98) return toast("Danh sách đã đầy.");
         [2025, 2026].forEach((year) =>
@@ -3844,9 +6028,10 @@
           }),
         );
         renderScenarios();
+        scheduleHistory();
       };
       $("fillAnnual").onclick = () => {
-        if (!checkValid("salary") || last.solveError)
+        if (!checkValid("salary") || !solveOk(last))
           return toast("Kiểm tra bảng lương trước.");
         if (state.regime === "foreign")
           return toast("Quyết toán năm chỉ dành cho cá nhân cư trú.");
@@ -3861,7 +6046,7 @@
         set("aedu", 0);
         set("acredit", 0);
         set("apaid", 0);
-        set("aself", s.self ? 12 : 0);
+        set("aself", 12);
         set("adeps", s.regime === "long" ? s.deps * 12 : 0);
         set(
           "aother",
@@ -3870,14 +6055,31 @@
               12,
           ),
         );
+        const otherMonthly =
+          s.regime === "long" ? s.charity + s.deduct + last.extraIns : 0;
+        annualApplied = Array.from({ length: 12 }, () => null);
         annual = annual.map((_, i) => {
           const d = calc({ ...s, month: String(i + 1) }, last.gross);
-          return [d.taxable, d.emp, s.regime === "long" ? s.pension : 0, d.tax];
+          const row = [
+            d.taxable,
+            d.emp,
+            s.regime === "long" ? s.pension : 0,
+            d.tax,
+          ];
+          annualApplied[i] = {
+            taxable: row[0],
+            emp: row[1],
+            pension: row[2],
+            tax: row[3],
+            other: otherMonthly,
+          };
+          return row;
         });
         buildAnnual();
         renderAnnual();
+        scheduleHistory();
         toast(
-          "Đã điền 12 tháng theo cùng Gross và khoản bổ sung; hãy sửa các tháng khác thực tế.",
+          "Đã điền 12 tháng. Giảm trừ bản thân khi quyết toán được tính đủ 12 tháng cho cá nhân cư trú đủ điều kiện, độc lập với lựa chọn khấu trừ hằng tháng.",
         );
       };
       $("clearAnnual").onclick = () => {
@@ -3886,17 +6088,19 @@
           annualKeys
             .filter((k) => k !== "ayear")
             .forEach((k) => set(k, k === "aself" ? 12 : 0));
+          annualApplied = Array.from({ length: 12 }, () => null);
           buildAnnual();
           renderAnnual();
+          scheduleHistory();
         }
       };
       $("csvSalary").onclick = () => {
-        if (checkValid("salary") && !last.solveError)
+        if (checkValid("salary") && solveOk(last))
           csv("taxlab-bang-luong.csv", salaryRows());
       };
       $("csvAnnual").onclick = () => {
         if (!checkValid("annual")) return;
-        const d = annualCalc(annualConfig(), annual);
+        const d = annualCalc(annualConfig(), annual, sources);
         csv("taxlab-quyet-toan.csv", [
           [
             "Tháng",
@@ -3906,8 +6110,17 @@
             "Thuế đã khấu trừ",
           ],
           ...annual.map((v, i) => [i + 1, ...v]),
+          ...sources.map((s, i) => [
+            "Nguồn: " + (s.name || i + 1),
+            (s.months || 0) + " tháng",
+            s.treatment === "separate" ? "Tách quyết toán" : "Gộp quyết toán",
+            s.taxable || 0,
+            s.tax || 0,
+          ]),
+          ["Thu nhập chịu thuế cả năm", d.taxableIncome],
+          ["BH bắt buộc cả năm", d.insurance],
           ["Thuế phải nộp", d.tax],
-          ["Đã nộp", d.paid],
+          ["Đã nộp / khấu trừ", d.paid],
           ["Chênh lệch (dương: nộp thêm)", d.diff],
         ]);
       };
@@ -3938,7 +6151,7 @@
           }),
         ]);
       $("copySalary").onclick = async () => {
-        if (!checkValid("salary") || last.solveError) return;
+        if (!checkValid("salary") || !solveOk(last)) return;
         const content = salaryRows()
           .map(([k, v]) => `${k}: ${typeof v === "number" ? money(v) : v}`)
           .join("\n");
@@ -3969,7 +6182,7 @@
           !checkValid(activeView)
         )
           return toast("Sửa dữ liệu không hợp lệ trước khi in.");
-        if (activeView === "salary" && last.solveError)
+        if (activeView === "salary" && !solveOk(last))
           return toast("Chưa có nghiệm lương hợp lệ.");
         if (activeView === "tools" && !workLast)
           return toast("Sửa dữ liệu tiện ích trước khi in.");
@@ -3978,7 +6191,7 @@
         window.print();
       };
       $("backup").onclick = () => {
-        if (["salary", "annual", "other"].every(checkValid) && !last.solveError)
+        if (["salary", "annual", "other"].every(checkValid) && solveOk(last))
           download(
             "taxlab-backup.json",
             JSON.stringify(snapshot(), null, 2),
@@ -4021,53 +6234,68 @@
         set("customMin", 0);
         recalc();
         set("preset", "");
+        scheduleHistory();
         toast("Đã áp dụng mẫu; kiểm tra điều kiện thực tế.");
       };
       $("transferMonth").onclick = () => {
         if (
           !state ||
           !checkValid("salary") ||
-          last.solveError ||
+          !solveOk(last) ||
           state.regime === "foreign"
         )
           return toast("Chỉ chuyển bảng lương hợp lệ của cá nhân cư trú.");
         if (raw("ayear") !== state.year)
           return toast("Năm quyết toán phải trùng với năm bảng lương.");
-        const i = +state.month - 1;
+        const i = +state.month - 1,
+          old = annualApplied[i] || {
+            taxable: 0,
+            emp: 0,
+            pension: 0,
+            tax: 0,
+            other: 0,
+          },
+          add = [
+            last.taxable,
+            last.emp,
+            state.regime === "long" ? state.pension : 0,
+            last.tax,
+          ],
+          otherNew =
+            state.regime === "long"
+              ? state.charity + state.deduct + last.extraIns
+              : 0;
         if (
           annual[i].some(Boolean) &&
           !confirm(
-            "Cộng thêm thu nhập vào tháng " +
+            "Thay thế khoản đã chuyển trước đó của tháng " +
               (i + 1) +
-              "? Kiểm tra tránh trùng dữ liệu.",
+              " bằng bảng lương hiện tại? Không cộng trùng.",
           )
         )
           return;
+        const oldRow = [old.taxable, old.emp, old.pension, old.tax];
         annual[i] = annual[i].map(
-          (v, j) =>
-            v +
-            [
-              last.taxable,
-              last.emp,
-              state.regime === "long" ? state.pension : 0,
-              last.tax,
-            ][j],
+          (v, j) => Math.max(0, v - oldRow[j]) + add[j],
         );
         set(
           "aother",
-          fmt(
-            num("aother") +
-              (state.regime === "long"
-                ? state.charity + state.deduct + last.extraIns
-                : 0),
-          ),
+          fmt(Math.max(0, num("aother") - (old.other || 0) + otherNew)),
         );
+        annualApplied[i] = {
+          taxable: add[0],
+          emp: add[1],
+          pension: add[2],
+          tax: add[3],
+          other: otherNew,
+        };
         buildAnnual();
         renderAnnual();
+        scheduleHistory();
         toast(
-          "Đã cộng thu nhập vào tháng " +
+          "Đã cập nhật tháng " +
             (i + 1) +
-            ". Kiểm tra giảm trừ gia cảnh riêng.",
+            ", thay thế khoản chuyển trước đó. Kiểm tra giảm trừ gia cảnh riêng.",
         );
       };
       $("privacyClear").onclick = () => {
@@ -4078,19 +6306,54 @@
         ) {
           try {
             localStorage.removeItem("taxlab-v1");
+            localStorage.removeItem("taxlab-prefs-v4");
+            localStorage.removeItem("taxlab-recovery-v1");
           } catch (e) {}
           location.reload();
         }
       };
+      let startupNotice = "";
       try {
+        readPrefs();
         const stored = localStorage.getItem("taxlab-v1");
-        if (stored) restore(JSON.parse(stored));
-      } catch (e) {}
+        if (stored) {
+          try {
+            restore(JSON.parse(stored));
+          } catch (err) {
+            try {
+              localStorage.setItem("taxlab-recovery-v1", stored);
+            } catch (e) {}
+            startupNotice =
+              "Bản lưu cục bộ không đọc được (" +
+              (err && err.message ? err.message : "dữ liệu hỏng") +
+              "). Đang dùng dữ liệu mặc định; bản cũ được giữ ở khóa taxlab-recovery-v1.";
+            if ($("storageStatus")) {
+              $("storageStatus").textContent =
+                "Không đọc được bản lưu cục bộ — dùng dữ liệu mặc định.";
+              $("storageStatus").classList.add("neg");
+            }
+          }
+        }
+      } catch (e) {
+        startupNotice =
+          "Trình duyệt không cho phép đọc bộ nhớ cục bộ. Dữ liệu sẽ không tự lưu; hãy xuất JSON để sao lưu.";
+        if ($("storageStatus")) {
+          $("storageStatus").textContent =
+            "Bộ nhớ cục bộ bị chặn — hãy xuất JSON để sao lưu.";
+          $("storageStatus").classList.add("neg");
+        }
+      }
       ready = true;
+      applyPrefs();
       recalc();
       renderAnnual();
+      renderSources();
       renderScenarios();
       renderOther();
+      resetHistory();
+      routeFromHash();
+      if (startupNotice) setTimeout(() => toast(startupNotice), 300);
+      setTimeout(() => showWelcome(), 500);
 
       const HELP_DATA = {
           amount: [
@@ -4139,6 +6402,12 @@
             "Phụ cấp chịu thuế",
             "Nhập phần phụ cấp tiền mặt phải chịu thuế. Không phải mọi khoản phụ cấp đều miễn thuế. Phần phụ cấp cố định thường xuyên có thể phải tính vào căn cứ BH; chỉnh mức lương đóng riêng nếu cần.",
             "Nếu phụ cấp 2 triệu chịu thuế và đã nằm trong Gross, không nhập lại.",
+            "wage",
+          ],
+          regAllow: [
+            "Phụ cấp thường xuyên (đóng BH)",
+            "Phụ cấp cố định, thường xuyên được cộng vào căn cứ đóng bảo hiểm tự động cùng lương cơ bản. Khoản này vẫn là tiền mặt và vẫn chịu thuế. Không nhập khoản đã nằm trong Gross cơ bản.",
+            "Lương 30 triệu + phụ cấp trách nhiệm 5 triệu → căn cứ BH tự động 35 triệu, trước khi áp trần.",
             "wage",
           ],
           exempt: [
@@ -4308,6 +6577,12 @@
             "Từ thiện, bảo hiểm nghề nghiệp, BHXH/BHYT tự nguyện đủ điều kiện (2026) và giảm trừ hợp lệ khác chưa khai ở bảng. Không nhập trùng BH bắt buộc, hưu trí, y tế, giáo dục.",
             "Tổng khoản giảm trừ có chứng từ, không phải tổng chi phí sinh hoạt.",
             "wage",
+          ],
+          aDelegated: [
+            "Ủy quyền quyết toán",
+            "Chỉ chọn khi đủ điều kiện ủy quyền cho nơi trả lương chính. Có thu nhập từ nơi khác hoặc giảm trừ y tế/giáo dục thường phải tự quyết toán; công cụ chỉ cảnh báo, không xác nhận điều kiện.",
+            "Nhiều nguồn thu nhập không tự động loại trừ ủy quyền nhưng cần kiểm tra từng trường hợp.",
+            "withhold",
           ],
           amed: [
             "Giảm trừ chi phí y tế",
@@ -4523,6 +6798,18 @@
           file: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h8"/>',
           plus: '<path d="M12 5v14M5 12h14"/>',
           check: '<path d="m5 12 5 5L19 7"/>',
+          search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+          menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+          undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/>',
+          redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9h-9a7 7 0 0 0 0 14h3"/>',
+          sliders:
+            '<path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+          layout:
+            '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+          open: '<path d="M13 5h6v6M19 5l-8 8M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
+          clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+          transfer:
+            '<path d="M4 8h14m-4-4 4 4-4 4M20 16H6m4-4-4 4 4 4"/>',
         };
       function icon(k) {
         return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.help}</svg>`;
@@ -4584,23 +6871,39 @@
           }
         }
         const btnIcons = {
+          paletteBtn: "search",
+          moreActions: "menu",
+          undo: "undo",
+          redo: "redo",
           theme: "moon",
           helpCenter: "help",
           print: "printer",
           backup: "download",
           restore: "upload",
           privacyClear: "clear",
+          modeToggle: "sliders",
+          densityToggle: "layout",
           reset: "reset",
           saveScenario: "save",
           csvSalary: "download",
           copySalary: "copy",
+          copyReceipt: "copy",
           fillAnnual: "calendar",
           transferMonth: "plus",
           clearAnnual: "clear",
           csvAnnual: "download",
+          addSource: "plus",
           saveCurrent: "save",
           compareYears: "chart",
           csvCompare: "download",
+          tTransfer: "transfer",
+          bSample: "file",
+          bRun: "calculator",
+          bExport: "download",
+          helpRules: "book",
+          helpOk: "check",
+          welcomeOk: "check",
+          scenarioSave: "save",
         };
         for (const [id, k] of Object.entries(btnIcons)) {
           const b = $(id);
@@ -4608,7 +6911,9 @@
           const t = b.textContent.trim();
           b.innerHTML =
             icon(k) +
-            (id === "theme" ? "" : `<span class="action-text">${t}</span>`);
+            (["theme", "undo", "redo"].includes(id)
+              ? ""
+              : `<span class="action-text">${t}</span>`);
           b.setAttribute("aria-label", b.getAttribute("aria-label") || t);
           b.title = b.title || t;
         }
@@ -4618,13 +6923,18 @@
           compare: "chart",
           other: "wallet",
           rules: "book",
-          tools: "calculator",
+          tools: "clock",
           batch: "file",
         };
         document
           .querySelectorAll("[data-view]")
           .forEach((b) =>
             b.insertAdjacentHTML("afterbegin", icon(navIcons[b.dataset.view])),
+          );
+        document
+          .querySelectorAll("[data-sheet-icon]")
+          .forEach((b) =>
+            b.insertAdjacentHTML("afterbegin", icon(b.dataset.sheetIcon)),
           );
         document.querySelectorAll(".panel h2").forEach((h) => {
           const t = h.textContent;
@@ -4660,6 +6970,525 @@
             ),
           );
       }
+      /* ==========================================================
+         V4 UX: preferences, undo/redo, command palette, onboarding,
+         deep links, receipt copy and source rows.
+         ========================================================== */
+      function readPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem("taxlab-prefs-v4") || "null");
+          if (p && typeof p === "object") {
+            prefs.basic = !!p.basic;
+            prefs.onboarded = !!p.onboarded;
+            prefs.compact = !!p.compact;
+          }
+        } catch (e) {}
+      }
+      function savePrefs() {
+        try {
+          localStorage.setItem(
+            "taxlab-prefs-v4",
+            JSON.stringify({
+              basic: !!prefs.basic,
+              onboarded: !!prefs.onboarded,
+              compact: !!prefs.compact,
+            }),
+          );
+        } catch (e) {}
+      }
+      function applyPrefs() {
+        document.body.classList.toggle("basic", !!prefs.basic);
+        document.body.classList.toggle("density-compact", !!prefs.compact);
+        const setBtnText = (el, txt) => {
+          const s = el.querySelector(".action-text");
+          if (s) s.textContent = txt;
+          else el.textContent = txt;
+        };
+        const d = $("densityToggle");
+        if (d) {
+          setBtnText(d, prefs.compact ? "Thoáng" : "Gọn");
+          d.setAttribute("aria-pressed", String(!!prefs.compact));
+          d.title = prefs.compact
+            ? "Chuyển về mật độ thoáng (mặc định)"
+            : "Chuyển sang mật độ gọn để xem nhiều nội dung hơn";
+        }
+        const b = $("modeToggle");
+        if (b) {
+          setBtnText(b, prefs.basic ? "Chuyên gia" : "Cơ bản");
+          b.setAttribute("aria-pressed", String(!!prefs.basic));
+          b.title = prefs.basic
+            ? "Chuyển sang chế độ Chuyên gia (hiện đầy đủ trường nâng cao)"
+            : "Chuyển sang chế độ Cơ bản (ẩn bớt trường nâng cao)";
+        }
+        savePrefs();
+      }
+      function showWelcome(force = false) {
+        if (!force && prefs.onboarded) return;
+        const d = $("welcomeDialog");
+        if (d && !d.open) d.showModal();
+      }
+      function closeWelcome(mark = true) {
+        const d = $("welcomeDialog");
+        if (d && d.open) d.close();
+        if (mark && !prefs.onboarded) {
+          prefs.onboarded = true;
+          applyPrefs();
+          persist();
+        }
+      }
+      function historyPayload() {
+        const o = snapshot();
+        delete o.savedAt;
+        return JSON.stringify(o);
+      }
+      function updateHistoryButtons() {
+        if ($("undo")) $("undo").disabled = !historyStack.length;
+        if ($("redo")) $("redo").disabled = !futureStack.length;
+      }
+      function resetHistory() {
+        historyStack = [];
+        futureStack = [];
+        clearTimeout(historyTimer);
+        historyTimer = null;
+        lastSnapshot = historyPayload();
+        updateHistoryButtons();
+      }
+      function commitHistory() {
+        if (!ready) return;
+        const cur = historyPayload();
+        if (cur === lastSnapshot) return;
+        historyStack.push(lastSnapshot);
+        if (historyStack.length > 60) historyStack.shift();
+        futureStack = [];
+        lastSnapshot = cur;
+        updateHistoryButtons();
+      }
+      function scheduleHistory() {
+        if (!ready) return;
+        clearTimeout(historyTimer);
+        historyTimer = setTimeout(commitHistory, 450);
+      }
+      function flushHistory() {
+        if (historyTimer) {
+          clearTimeout(historyTimer);
+          historyTimer = null;
+          commitHistory();
+        }
+      }
+      function undo() {
+        flushHistory();
+        if (!historyStack.length) return toast("Không còn thao tác để hoàn tác.");
+        futureStack.push(lastSnapshot);
+        const target = historyStack.pop();
+        try {
+          restore(JSON.parse(target), true);
+          lastSnapshot = historyPayload();
+          updateHistoryButtons();
+          toast("Đã hoàn tác thao tác gần nhất.");
+        } catch (e) {
+          historyStack.push(target);
+          futureStack.pop();
+          updateHistoryButtons();
+          toast("Không thể khôi phục bước này.");
+        }
+      }
+      function redo() {
+        flushHistory();
+        if (!futureStack.length) return toast("Không còn thao tác để làm lại.");
+        historyStack.push(lastSnapshot);
+        const target = futureStack.pop();
+        try {
+          restore(JSON.parse(target), true);
+          lastSnapshot = historyPayload();
+          updateHistoryButtons();
+          toast("Đã làm lại thao tác.");
+        } catch (e) {
+          futureStack.push(target);
+          historyStack.pop();
+          updateHistoryButtons();
+          toast("Không thể làm lại bước này.");
+        }
+      }
+      function focusField(id) {
+        const el = $(id);
+        if (!el) return;
+        if (el.closest(".expert-only") && prefs.basic) {
+          prefs.basic = false;
+          applyPrefs();
+        }
+        const view = el.closest(".view");
+        if (view && view.id) showView(view.id);
+        try {
+          el.scrollIntoView({ block: "center", behavior: "smooth" });
+        } catch (e) {}
+        setTimeout(() => {
+          try {
+            el.focus({ preventScroll: true });
+            if (
+              el.tagName === "INPUT" &&
+              !["checkbox", "radio", "file"].includes(el.type) &&
+              el.select
+            )
+              el.select();
+          } catch (e) {}
+        }, 40);
+      }
+      function commandActions() {
+        const nav = [
+          ["Lương & thuế", "Tính Gross → Net, bảo hiểm, chi phí DN", "salary"],
+          ["Quyết toán năm", "Cộng nhiều nguồn, nghĩa vụ thuế cả năm", "annual"],
+          ["So sánh kịch bản", "So sánh offer và chính sách 2025/2026", "compare"],
+          ["Thuế thu nhập khác", "Chứng khoán, bất động sản, trúng thưởng…", "other"],
+          ["Tiện ích lương & OT", "Tính ngày công, làm thêm giờ, thất nghiệp", "tools"],
+          ["Bảng lương hàng loạt", "Tính nhiều nhân sự từ CSV/TSV", "batch"],
+          ["Chính sách & căn cứ", "Biểu thuế, giảm trừ, bảo hiểm", "rules"],
+        ].map(([label, hint, v]) => ({
+          group: "Điều hướng",
+          label,
+          hint,
+          keywords: v + " " + label.toLowerCase(),
+          run: () => showView(v),
+        }));
+        const actions = [
+          ["Lưu kịch bản hiện tại", "Ctrl + S", () => $("saveScenario").click()],
+          ["Xuất JSON sao lưu", "Tải toàn bộ dữ liệu", () => $("backup").click()],
+          ["Nhập JSON sao lưu", "Khôi phục dữ liệu", () => $("restore").click()],
+          ["In / lưu PDF", "Bản in theo màn hình hiện tại", () => $("print").click()],
+          ["Đổi giao diện sáng/tối", "Theme", () => $("theme").click()],
+          [
+            prefs.basic ? "Chuyển chế độ Chuyên gia" : "Chuyển chế độ Cơ bản",
+            "Hiện/ẩn trường nâng cao",
+            () => {
+              prefs.basic = !prefs.basic;
+              applyPrefs();
+              recalc();
+              scheduleHistory();
+            },
+          ],
+          [
+            "Xem lại hướng dẫn bắt đầu",
+            "Onboarding",
+            () => showWelcome(true),
+          ],
+          [
+            prefs.compact ? "Chuyển mật độ thoáng" : "Chuyển mật độ gọn",
+            "Thu gọn khoảng cách giao diện",
+            () => toggleDensity(),
+          ],
+          ["Hoàn tác", "Ctrl + Z", undo],
+          ["Làm lại", "Ctrl + Y", redo],
+        ].map(([label, hint, run]) => ({
+          group: "Thao tác",
+          label,
+          hint,
+          keywords: label.toLowerCase(),
+          run,
+        }));
+        const fields = [
+          ["amount", "Số tiền Gross / Net"],
+          ["year", "Năm tính thuế"],
+          ["month", "Tháng tính thuế"],
+          ["regime", "Đối tượng / cách khấu trừ"],
+          ["region", "Vùng lương tối thiểu"],
+          ["deps", "Người phụ thuộc"],
+          ["bonus", "Thưởng / hoa hồng"],
+          ["allow", "Phụ cấp chịu thuế không đóng BH"],
+          ["regAllow", "Phụ cấp thường xuyên đóng BH"],
+          ["exempt", "Khoản miễn thuế tiền mặt"],
+          ["benefit", "Lợi ích hiện vật chịu thuế"],
+          ["housing", "Tiền nhà doanh nghiệp trả"],
+          ["benefitExtra", "Phúc lợi khác của doanh nghiệp"],
+          ["pension", "Hưu trí / nhân thọ"],
+          ["professional", "BH trách nhiệm nghề nghiệp"],
+          ["voluntary", "BHXH/BHYT tự nguyện 2026"],
+          ["charity", "Từ thiện"],
+          ["deduct", "Giảm trừ khác"],
+          ["unionfee", "Đoàn phí"],
+          ["othercut", "Khấu trừ tiền mặt khác"],
+          ["baseMode", "Căn cứ đóng bảo hiểm"],
+          ["base", "Mức lương đóng riêng"],
+          ["customRef", "Mức tham chiếu riêng"],
+          ["customMin", "Lương tối thiểu riêng"],
+          ["ayear", "Năm quyết toán"],
+          ["aself", "Số tháng giảm trừ bản thân"],
+          ["adeps", "Tổng tháng-người phụ thuộc"],
+          ["aother", "Giảm trừ khác cả năm"],
+          ["amed", "Chi phí y tế"],
+          ["aedu", "Chi phí giáo dục"],
+          ["acredit", "Thuế nước ngoài được trừ"],
+          ["apaid", "Thuế đã nộp bổ sung"],
+          ["tSalary", "Lương tháng (tiện ích OT)"],
+          ["tDays", "Ngày công chuẩn"],
+          ["uAvg", "Bình quân BHTN"],
+          ["uMonths", "Tháng đóng BHTN"],
+          ["uYear", "Năm chính sách thất nghiệp"],
+        ].map(([id, label]) => ({
+          group: "Trường dữ liệu",
+          label,
+          hint: "Đi tới trường nhập liệu",
+          keywords: id + " " + label.toLowerCase(),
+          run: () => focusField(id),
+        }));
+        const helps = Object.keys(HELP_DATA)
+          .filter((k) => HELP_DATA[k] && HELP_DATA[k][0])
+          .map((k) => ({
+            group: "Trợ giúp",
+            label: "Giải thích: " + HELP_DATA[k][0],
+            hint: k,
+            keywords: "help trợ giúp " + k + " " + HELP_DATA[k][0].toLowerCase(),
+            run: () => openHelp(k),
+          }));
+        return [...nav, ...actions, ...fields, ...helps];
+      }
+      function paintCmdSelection() {
+        const items = [...$("cmdList").querySelectorAll("[data-cmd-index]")];
+        items.forEach((el, i) => {
+          el.setAttribute("aria-selected", String(i === cmdIndex));
+          if (i === cmdIndex)
+            try {
+              el.scrollIntoView({ block: "nearest" });
+            } catch (e) {}
+        });
+      }
+      function renderCmd() {
+        const q = $("cmdInput").value.trim().toLowerCase();
+        cmdShown = cmdActions.filter((a) => {
+          if (!q) return true;
+          return (
+            (a.label + " " + (a.hint || "") + " " + (a.keywords || ""))
+              .toLowerCase()
+              .includes(q)
+          );
+        });
+        cmdIndex = 0;
+        $("cmdList").innerHTML = cmdShown.length
+          ? cmdShown
+              .slice(0, 60)
+              .map(
+                (a, i) =>
+                  `<li><button class="cmdk-item" type="button" data-cmd-index="${i}" aria-selected="${i === 0}"><span>${esc(a.label)}</span><small>${esc(a.group)}${a.hint ? " · " + esc(a.hint) : ""}</small></button></li>`,
+              )
+              .join("")
+          : '<li class="cmdk-empty">Không tìm thấy chức năng phù hợp.</li>';
+        paintCmdSelection();
+      }
+      function openCmd() {
+        if ($("welcomeDialog").open || $("helpDialog").open) return;
+        cmdActions = commandActions();
+        $("cmdInput").value = "";
+        renderCmd();
+        if (!$("cmdDialog").open) $("cmdDialog").showModal();
+        setTimeout(() => $("cmdInput").focus(), 10);
+      }
+      function runCmd(i) {
+        const a = cmdShown[i];
+        if (!a) return;
+        $("cmdDialog").close();
+        try {
+          a.run();
+        } catch (e) {
+          toast("Không thực hiện được thao tác này.");
+        }
+      }
+      function routeFromHash() {
+        const v = (location.hash || "").replace(/^#\/?/, "").split(/[/?]/)[0];
+        if (VIEWS.includes(v)) showView(v, false);
+      }
+      function receiptText(d, s) {
+        const meta = receiptData(d, s);
+        return [
+          "TAXLAB VN — CALCULATION RECEIPT",
+          "Calculation ID: " + meta.id,
+          "Engine: " + meta.engine,
+          "Policy: " + meta.policy,
+          "Kỳ: " + meta.period,
+          "Phương pháp: " + meta.method,
+          "",
+          "Gross cơ bản: " + money(d.gross),
+          "Phụ cấp thường xuyên (đóng BH): " + money(d.regAllow || 0),
+          "Căn cứ đóng BH: " + money(d.base),
+          "BH người lao động: " + money(d.emp),
+          "Thu nhập tính thuế: " + money(d.x),
+          "Thuế TNCN: " + money(d.tax),
+          "Khấu trừ khác: " + money(d.cut),
+          "Net thực nhận: " + money(d.net),
+          s.mode === "net"
+            ? "Net mục tiêu: " +
+              money(d.targetNet) +
+              " · chênh lệch: " +
+              money(Math.abs(d.net - d.targetNet))
+            : "",
+          "",
+          `Net = tiền mặt ${fmt(d.cash)} − BH ${fmt(d.emp)} − thuế ${fmt(d.tax)} − khấu trừ ${fmt(d.cut)} = ${fmt(d.net)} ₫`,
+          "",
+          "Ước tính tham khảo, không phải chứng từ thuế.",
+        ]
+          .filter(Boolean)
+          .join("\n");
+      }
+      async function copyText(content, ok, fail) {
+        try {
+          await navigator.clipboard.writeText(content);
+          toast(ok);
+        } catch (e) {
+          const t = document.createElement("textarea");
+          t.value = content;
+          document.body.append(t);
+          t.select();
+          try {
+            if (document.execCommand("copy")) toast(ok);
+            else toast(fail);
+          } catch (err) {
+            toast(fail);
+          }
+          t.remove();
+        }
+      }
+      $("modeToggle").onclick = () => {
+        prefs.basic = !prefs.basic;
+        applyPrefs();
+        recalc();
+        scheduleHistory();
+        toast(
+          prefs.basic
+            ? "Đã chuyển sang chế độ Cơ bản; trường nâng cao được ẩn."
+            : "Đã chuyển sang chế độ Chuyên gia.",
+        );
+      };
+      function toggleDensity() {
+        prefs.compact = !prefs.compact;
+        applyPrefs();
+        scheduleHistory();
+        toast(
+          prefs.compact
+            ? "Đã bật mật độ gọn."
+            : "Đã trở về mật độ thoáng.",
+        );
+      }
+      $("densityToggle").onclick = toggleDensity;
+      $("paletteBtn").onclick = openCmd;
+      $("undo").onclick = undo;
+      $("redo").onclick = redo;
+      $("addSource").onclick = () => {
+        if (sources.length >= 30) return toast("Tối đa 30 nguồn thu nhập.");
+        sources.push({
+          name: "Nguồn " + (sources.length + 1),
+          months: 0,
+          taxable: 0,
+          insurance: 0,
+          tax: 0,
+          treatment: "settle",
+        });
+        renderSources();
+        renderAnnual();
+        scheduleHistory();
+        const el = document.querySelector(
+          '[data-src-row="' + (sources.length - 1) + '"][data-src-col="name"]',
+        );
+        if (el) el.focus();
+      };
+      $("copyReceipt").onclick = () => {
+        if (!last || !state) return toast("Chưa có kết quả để sao chép.");
+        copyText(
+          receiptText(last, state),
+          "Đã sao chép Calculation Receipt.",
+          "Không thể sao chép receipt.",
+        );
+      };
+      $("welcomeOk").onclick = $("welcomeSkip").onclick = () => closeWelcome();
+      $("welcomeClose").onclick = () => closeWelcome();
+      $("welcomeDialog").addEventListener("close", () => {
+        if (!prefs.onboarded) {
+          prefs.onboarded = true;
+          applyPrefs();
+          persist();
+        }
+      });
+      $("scenarioClose").onclick = $("scenarioCancel").onclick = () =>
+        $("scenarioDialog").close();
+      $("scenarioSave").onclick = commitScenario;
+      $("scenarioName").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          commitScenario();
+        }
+      });
+      function openActionSheet() {
+        const d = $("actionSheet");
+        if (!d) return;
+        const mode = $("sheetModeLabel"),
+          density = $("sheetDensityLabel"),
+          undoBtn = $("sheetUndo"),
+          redoBtn = $("sheetRedo");
+        if (mode)
+          mode.textContent = prefs.basic
+            ? "Chuyển sang Chuyên gia"
+            : "Chuyển sang Cơ bản";
+        if (density)
+          density.textContent = prefs.compact
+            ? "Chuyển về Thoáng"
+            : "Chuyển sang Gọn";
+        if (undoBtn) undoBtn.disabled = $("undo").disabled;
+        if (redoBtn) redoBtn.disabled = $("redo").disabled;
+        if (!d.open) d.showModal();
+      }
+      function closeActionSheet() {
+        const d = $("actionSheet");
+        if (d && d.open) d.close();
+      }
+      $("moreActions").onclick = openActionSheet;
+      $("sheetClose").onclick = closeActionSheet;
+      $("actionSheet").addEventListener("click", (e) => {
+        if (e.target === $("actionSheet")) closeActionSheet();
+      });
+      document.querySelectorAll("[data-sheet-target]").forEach((b) => {
+        b.onclick = () => {
+          const target = $(b.dataset.sheetTarget);
+          closeActionSheet();
+          if (target && !target.disabled) target.click();
+        };
+      });
+      $("cmdInput").addEventListener("input", renderCmd);
+      $("cmdInput").addEventListener("keydown", (e) => {
+        if (!cmdShown.length) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const len = Math.min(cmdShown.length, 60);
+          cmdIndex =
+            (cmdIndex + (e.key === "ArrowDown" ? 1 : -1) + len) % len;
+          paintCmdSelection();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          runCmd(cmdIndex);
+        }
+      });
+      $("cmdList").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-cmd-index]");
+        if (b) runCmd(+b.dataset.cmdIndex);
+      });
+      $("cmdDialog").addEventListener("click", (e) => {
+        if (e.target === $("cmdDialog")) $("cmdDialog").close();
+      });
+      document.addEventListener("keydown", (e) => {
+        const mod = e.ctrlKey || e.metaKey,
+          key = (e.key || "").toLowerCase(),
+          edit = e.target.closest("input,textarea,select,[contenteditable=true]");
+        if (mod && key === "k") {
+          e.preventDefault();
+          openCmd();
+        } else if (mod && !edit && key === "z") {
+          e.preventDefault();
+          e.shiftKey ? redo() : undo();
+        } else if (mod && !edit && key === "y") {
+          e.preventDefault();
+          redo();
+        } else if (mod && !edit && key === "s") {
+          e.preventDefault();
+          saveScenario();
+        }
+      });
+      window.addEventListener("hashchange", routeFromHash);
+      applyPrefs();
       let previousFocus;
       function openHelp(k) {
         const h = HELP_DATA[k] || HELP_DATA.general;
@@ -4706,9 +7535,10 @@
       decorate();
 
       function validateBackup(o) {
+        const version = +o.version;
         if (
           !o ||
-          o.version !== 1 ||
+          ![1, 2].includes(version) ||
           !o.salary ||
           !o.annualConfig ||
           !Array.isArray(o.annual) ||
@@ -4717,7 +7547,9 @@
           o.scenarios.length > 100 ||
           !o.other
         )
-          throw Error("Bản sao lưu thiếu dữ liệu hoặc không đúng schema v1.");
+          throw Error(
+            "Bản sao lưu thiếu dữ liệu hoặc không đúng schema TaxLab v1/v2.",
+          );
         const good = (s) =>
           s &&
           typeof s === "object" &&
@@ -4766,6 +7598,68 @@
           )
             throw Error("Thông số quyết toán không hợp lệ.");
         }
+        if (o.annualDelegated !== undefined && typeof o.annualDelegated !== "boolean")
+          throw Error("Trạng thái ủy quyền quyết toán không hợp lệ.");
+        if (o.sources !== undefined) {
+          if (!Array.isArray(o.sources) || o.sources.length > 30)
+            throw Error("Danh sách nguồn thu nhập không hợp lệ.");
+          o.sources.forEach((s) => {
+            if (
+              !s ||
+              typeof s !== "object" ||
+              typeof (s.name || "") !== "string" ||
+              String(s.name || "").length > 100 ||
+              !Number.isInteger(+s.months) ||
+              +s.months < 0 ||
+              +s.months > 12 ||
+              !validMoney(s.taxable) ||
+              !validMoney(s.insurance) ||
+              !validMoney(s.tax) ||
+              !["settle", "separate"].includes(s.treatment || "settle")
+            )
+              throw Error("Nguồn thu nhập ngoài bảng không hợp lệ.");
+          });
+        }
+        if (o.workApplied !== undefined) {
+          if (
+            !o.workApplied ||
+            typeof o.workApplied !== "object" ||
+            !validMoney(o.workApplied.taxable) ||
+            !validMoney(o.workApplied.exempt)
+          )
+            throw Error("Trạng thái chuyển OT không hợp lệ.");
+        }
+        if (o.annualApplied !== undefined) {
+          if (!Array.isArray(o.annualApplied) || o.annualApplied.length !== 12)
+            throw Error("Trạng thái chuyển tháng không hợp lệ.");
+          o.annualApplied.forEach((v) => {
+            if (v === null) return;
+            if (
+              !v ||
+              typeof v !== "object" ||
+              !["taxable", "emp", "pension", "tax", "other"].every((k) =>
+                validMoney(v[k] ?? 0),
+              )
+            )
+              throw Error("Trạng thái chuyển tháng không hợp lệ.");
+          });
+        }
+        if (o.tools !== undefined && (!o.tools || typeof o.tools !== "object"))
+          throw Error("Dữ liệu tiện ích không hợp lệ.");
+        if (o.batch !== undefined) {
+          if (!o.batch || typeof o.batch !== "object")
+            throw Error("Dữ liệu bảng lương hàng loạt không hợp lệ.");
+          if (
+            o.batch.input !== undefined &&
+            (typeof o.batch.input !== "string" ||
+              o.batch.input.length > 150000)
+          )
+            throw Error("Dữ liệu bảng lương hàng loạt quá lớn.");
+        }
+        if (o.prefs !== undefined && (!o.prefs || typeof o.prefs !== "object"))
+          throw Error("Tùy chọn giao diện không hợp lệ.");
+        if (o.dark !== undefined && typeof o.dark !== "boolean")
+          throw Error("Tùy chọn giao diện không hợp lệ.");
       }
       function workCalc(a) {
         const base = r((a.salary * a.paid) / a.days),
@@ -4805,18 +7699,29 @@
           gross: base + total,
         };
       }
-      function unemployment(avg, months, region, eligible) {
-        const cap = policy(2026, 12, region).min * 5,
+      function unemployment(avg, months, region, eligible, year) {
+        const y = +year === 2025 ? 2025 : 2026,
+          p = policy(y, 12, region),
+          cap = p.min * 5,
+          paidMonths = clamp(Math.floor(+months || 0), 0, 600),
           duration =
-            months < 12
+            paidMonths < 12
               ? 0
-              : Math.min(12, 3 + Math.floor(Math.max(0, months - 36) / 12)),
-          monthly = eligible && duration ? Math.min(cap, r(avg * 0.6)) : 0;
+              : Math.min(
+                  12,
+                  3 + Math.floor(Math.max(0, paidMonths - 36) / 12),
+                ),
+          monthly =
+            eligible && duration ? Math.min(cap, r(Math.max(0, avg) * 0.6)) : 0;
         return {
           cap,
+          year: y,
+          paidMonths,
+          min: p.min,
           duration: eligible ? duration : 0,
           monthly,
           total: monthly * duration,
+          capped: eligible && monthly > 0 && monthly === cap,
         };
       }
       let workLast = null;
@@ -4827,6 +7732,7 @@
           text("tTotal", "—");
           $("tLines").textContent = "";
           $("uLines").textContent = "";
+          text("uNote", "");
           return;
         }
         const a = {
@@ -4886,13 +7792,30 @@
           +raw("uMonths"),
           +raw("uRegion"),
           checked("uEligible"),
+          +raw("uYear"),
         );
         $("uLines").innerHTML = [
-          line("Trần mỗi tháng", u.cap),
-          line("Số tháng dự kiến", String(u.duration)),
+          line("Năm chính sách", String(u.year)),
+          line("Lương tối thiểu vùng", u.min),
+          line("Trần mỗi tháng (5 lần LTTV)", u.cap),
+          line("Số tháng đóng đã nhập", String(u.paidMonths)),
+          line("Số tháng dự kiến hưởng", String(u.duration)),
           line("Mỗi tháng", u.monthly),
           line("Tổng dự kiến", u.total, true),
         ].join("");
+        const uWarn = [];
+        if (u.paidMonths < 12)
+          uWarn.push("Chưa đủ 12 tháng đóng trong cửa sổ điều kiện.");
+        if (checked("uEligible") && u.paidMonths >= 36 && u.duration >= 12)
+          uWarn.push("Thời gian hưởng đã chạm mức tối đa 12 tháng.");
+        if (u.capped)
+          uWarn.push("Mức hưởng bị giới hạn bởi trần 5 lần lương tối thiểu vùng.");
+        text(
+          "uNote",
+          uWarn.length
+            ? uWarn.join(" ")
+            : "Mức dự kiến theo 60% bình quân và trần vùng; xác nhận hồ sơ với cơ quan BHXH.",
+        );
       }
       $("tTransfer").onclick = () => {
         if (!workLast) return;
@@ -4903,29 +7826,35 @@
           );
         if (
           !confirm(
-            "Chuyển lương theo công, thay thế Gross và cộng khoản OT vào thưởng/miễn thuế? Kiểm tra không tính trùng. Căn cứ BH sẽ không đổi theo ngày công tự động.",
+            "Chuyển lương theo công và thay thế phần OT đã chuyển trước đó (không cộng trùng)? Căn cứ BH không tự đổi theo ngày công.",
           )
         )
           return;
         if (!checkValid("salary"))
           return toast("Sửa dữ liệu bảng lương trước.");
         const s = current(),
-          base = last.base;
-        if (s.bonus + d.taxable > 1e13 || s.exempt + d.exempt > 1e13)
+          base = last ? last.base : s.base,
+          bonus = Math.max(0, s.bonus - workApplied.taxable + d.taxable),
+          exempt = Math.max(0, s.exempt - workApplied.exempt + d.exempt);
+        if (bonus > 1e13 || exempt > 1e13)
           return toast("Tổng khoản nhập vượt giới hạn.");
         apply({
           ...s,
           mode: "gross",
           year: String(a.year),
           amount: d.base,
-          bonus: s.bonus + d.taxable,
-          exempt: s.exempt + d.exempt,
+          bonus,
+          exempt,
           baseMode: s.baseMode === "salary" ? "custom" : s.baseMode,
           base: s.baseMode === "salary" ? base : s.base,
         });
+        workApplied = { taxable: d.taxable, exempt: d.exempt };
         recalc();
+        scheduleHistory();
         showView("salary");
-        toast("Đã chuyển. Kiểm tra căn cứ bảo hiểm và điều kiện miễn thuế.");
+        toast(
+          "Đã cập nhật, thay thế khoản OT chuyển trước đó. Kiểm tra căn cứ BH và điều kiện miễn thuế.",
+        );
       };
       let batchData = [];
       $("bMonth").innerHTML = $("month").innerHTML;
@@ -4937,40 +7866,93 @@
         $("bFoot").innerHTML = "";
         text("bStatus", "Dữ liệu thay đổi — hãy tính lại.");
       }
+      function renderBatchRows() {
+        const q = raw("bFilter").trim().toLowerCase(),
+          rows = q
+            ? batchData.filter((x) => x.id.toLowerCase().includes(q))
+            : batchData.slice();
+        if (!batchData.length) {
+          $("bRows").innerHTML = "";
+          $("bFoot").innerHTML = "";
+          return;
+        }
+        const vals = (d) => [d.gross, d.emp, d.tax, d.net, d.cost];
+        $("bRows").innerHTML = rows.length
+          ? rows
+              .map(
+                ({ id, d, warnings }) =>
+                  "<tr><td>" +
+                  esc(id) +
+                  "</td>" +
+                  vals(d)
+                    .map((v) => "<td>" + fmt(v) + "</td>")
+                    .join("") +
+                  '<td class="grid-error">' +
+                  (warnings.length ? esc([...new Set(warnings)].join("; ")) : "—") +
+                  "</td></tr>",
+              )
+              .join("")
+          : '<tr><td colspan="7" class="empty">Không có mã khớp bộ lọc.</td></tr>';
+        $("bFoot").innerHTML = rows.length
+          ? "<tr><th>Tổng (đang hiển thị)</th>" +
+            vals({ gross: 0, emp: 0, tax: 0, net: 0, cost: 0 })
+              .map(
+                (_, i) =>
+                  "<th>" +
+                  fmt(rows.reduce((a, x) => a + vals(x.d)[i], 0)) +
+                  "</th>",
+              )
+              .join("") +
+            "<th>" +
+            rows.reduce((a, x) => a + x.warnings.length, 0) +
+            " cảnh báo</th></tr>"
+          : "";
+      }
       function runBatch() {
         clearBatch();
-        const rows = raw("bInput")
-          .trim()
-          .split(/\r?\n/)
-          .filter((x) => x.trim());
-        if (
-          !raw("bInput").trim() ||
-          rows.length > 500 ||
-          raw("bInput").length > 150000
-        )
+        const textInput = raw("bInput").trim(),
+          rows = textInput
+            .split(/\r?\n/)
+            .filter((x) => x.trim());
+        if (!textInput || rows.length > 500 || raw("bInput").length > 150000)
           return text("bStatus", "Nhập 1–500 dòng, tối đa 150 KB.");
+        const delim = rows[0] && rows[0].includes("\t") ? "\t" : ",",
+          firstCell = rows[0]
+            ? rows[0].split(delim)[0].trim().toLowerCase()
+            : "",
+          headerSkip =
+            rows.length > 1 &&
+            /^(mã|ma|id|name|tên|ten|nhân viên|nhan vien|employee|stt)$/.test(
+              firstCell,
+            ),
+          dataRows = headerSkip ? rows.slice(1) : rows;
+        if (!dataRows.length)
+          return text("bStatus", "Không có dòng dữ liệu sau tiêu đề.");
         const seen = new Set(),
           out = [],
           errors = [];
-        rows.forEach((row, i) => {
+        dataRows.forEach((row, i) => {
           const parts = row
               .split(row.includes("\t") ? "\t" : ",")
               .map((x) => x.trim()),
-            [id, g, dep, b, bonus = "0"] = parts;
-          const digits = (v) => /^\d+$/.test(v) && validMoney(v);
+            [id, g, dep, b, bonus = "0", regAllow = "0"] = parts;
+          const digits = (v) => /^\d+$/.test(v) && validMoney(v),
+            optional = (v) => v === undefined || v === "" || digits(v);
           if (
             parts.length < 3 ||
-            parts.length > 5 ||
+            parts.length > 6 ||
             !id ||
             id.length > 100 ||
             seen.has(id) ||
             !digits(g) ||
             !digits(dep) ||
             +dep > 100 ||
-            (b !== undefined && b !== "" && !digits(b)) ||
-            !digits(bonus)
+            !optional(b) ||
+            !digits(bonus) ||
+            !digits(regAllow) ||
+            +g + +bonus + +regAllow > 1e13
           ) {
-            errors.push(i + 1);
+            errors.push(i + 1 + (headerSkip ? 1 : 0));
             return;
           }
           seen.add(id);
@@ -4988,13 +7970,22 @@
             baseMode: b === undefined || b === "" ? "salary" : "custom",
             base: +b || 0,
             bonus: +bonus,
+            regAllow: +regAllow,
           };
           moneyIds
-            .filter((k) => !["amount", "base", "bonus"].includes(k))
+            .filter((k) => !["amount", "base", "bonus", "regAllow"].includes(k))
             .forEach((k) => (st[k] = 0));
           ["si", "hi", "ui", "union", "acc"].forEach((k) => (st[k] = true));
-          const d = calc(st, +g);
-          out.push({ id, d });
+          const d = calc(st, +g),
+            warnings = [];
+          if (d.base < d.min && (st.si || st.hi || st.ui))
+            warnings.push("Căn cứ BH dưới lương tối thiểu vùng");
+          if ((st.si || st.hi) && d.base > d.ref * 20)
+            warnings.push("Căn cứ vượt trần BHXH/BHYT");
+          if (st.ui && d.base > d.min * 20)
+            warnings.push("Căn cứ vượt trần BHTN");
+          if (d.net < 0) warnings.push("Net âm");
+          out.push({ id, d, warnings });
         });
         if (errors.length)
           return text(
@@ -5002,69 +7993,88 @@
             "Không tính: sửa dòng " +
               errors.slice(0, 30).join(", ") +
               (errors.length > 30 ? "…" : "") +
-              " (mã trùng hoặc dữ liệu sai).",
+              " (mã trùng hoặc dữ liệu sai; tối đa 6 cột).",
           );
         batchData = out;
-        const vals = (d) => [d.gross, d.emp, d.tax, d.net, d.cost];
-        $("bRows").innerHTML = out
-          .map(
-            ({ id, d }) =>
-              "<tr><td>" +
-              esc(id) +
-              "</td>" +
-              vals(d)
-                .map((v) => "<td>" + fmt(v) + "</td>")
-                .join("") +
-              "</tr>",
-          )
-          .join("");
-        $("bFoot").innerHTML =
-          "<tr><th>Tổng</th>" +
-          vals({ gross: 0, emp: 0, tax: 0, net: 0, cost: 0 })
-            .map(
-              (_, i) =>
-                "<th>" +
-                fmt(out.reduce((a, x) => a + vals(x.d)[i], 0)) +
-                "</th>",
-            )
-            .join("") +
-          "</tr>";
+        renderBatchRows();
+        const warns = out.reduce((a, x) => a + x.warnings.length, 0);
         text(
           "bStatus",
           "Đã tính " +
             out.length +
             " dòng. " +
             out.filter((x) => x.d.base < x.d.min).length +
-            " dòng có căn cứ BH thấp hơn tối thiểu vùng; cần kiểm tra.",
+            " dòng có căn cứ BH thấp hơn tối thiểu vùng; " +
+            warns +
+            " cảnh báo cần kiểm tra.",
         );
         $("bExport").disabled = false;
+        scheduleHistory();
       }
       $("bSample").onclick = () => {
         set(
           "bInput",
-          "NV001,30000000,0,30000000,0\nNV002,45000000,1,40000000,5000000\nNV003,12000000,0,,0",
+          "NV001,30000000,0,30000000,0,0\nNV002,45000000,1,40000000,5000000,5000000\nNV003,12000000,0,,0,0",
         );
         clearBatch();
+        scheduleHistory();
       };
       $("bRun").onclick = runBatch;
       $("bExport").onclick = () => {
         if (batchData.length)
           csv("taxlab-payroll.csv", [
-            ["Mã", "Gross", "BH NLĐ", "Thuế", "Net", "Chi phí DN"],
-            ...batchData.map(({ id, d }) => [
+            [
+              "Mã",
+              "Gross",
+              "Phụ cấp thường xuyên",
+              "Căn cứ BH",
+              "BH NLĐ",
+              "Thuế",
+              "Net",
+              "Chi phí DN",
+              "Cảnh báo",
+            ],
+            ...batchData.map(({ id, d, warnings }) => [
               id,
               d.gross,
+              d.regAllow || 0,
+              d.base,
               d.emp,
               d.tax,
               d.net,
               d.cost,
+              [...new Set(warnings)].join("; "),
             ]),
           ]);
       };
-      document.addEventListener("input", (e) => {
-        if (e.target.closest("#tools")) renderTools();
-        if (e.target.closest("#batch")) clearBatch();
-      });
+      const drop = $("bInput");
+      if (drop) {
+        drop.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          drop.classList.add("drag");
+        });
+        drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+        drop.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          drop.classList.remove("drag");
+          const f = e.dataTransfer && e.dataTransfer.files[0];
+          if (!f) return;
+          if (f.size > 150000)
+            return text("bStatus", "Tệp quá lớn; tối đa 150 KB.");
+          try {
+            const txt = await f.text();
+            set("bInput", txt.slice(0, 150000));
+            clearBatch();
+            text(
+              "bStatus",
+              "Đã nhập " + f.name + " — bấm Tính bảng lương.",
+            );
+            scheduleHistory();
+          } catch (err) {
+            text("bStatus", "Không đọc được tệp đã kéo thả.");
+          }
+        });
+      }
       for (const [k, h] of Object.entries({
         tSalary: [
           "Lương tháng",
@@ -5100,6 +8110,11 @@
           "Thời gian đóng",
           "Tổng số tháng đóng chưa được dùng để hưởng trợ cấp.",
           "Không bao gồm tháng đã dùng hưởng.",
+        ],
+        uYear: [
+          "Năm chính sách thất nghiệp",
+          "Chọn năm dùng lương tối thiểu vùng và trần trợ cấp tương ứng. Mức hưởng là 60% bình quân lương đóng, tối đa 5 lần lương tối thiểu vùng theo chính sách đang chọn.",
+          "Kiểm tra thời điểm chấm dứt việc làm và luật áp dụng.",
         ],
         uEligible: [
           "Điều kiện hưởng",
