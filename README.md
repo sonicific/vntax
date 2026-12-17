@@ -19,12 +19,6 @@
   </p>
 
   <p>
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/sonicific/vntax?style=flat-square&color=0f6b5c" />
-    <img alt="Repo size" src="https://img.shields.io/github/repo-size/sonicific/vntax?style=flat-square&color=3569bd" />
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/sonicific/vntax?style=flat-square&color=b97816" />
-  </p>
-
-  <p>
     <a href="#-giới-thiệu">Giới thiệu</a> ·
     <a href="#-tính-năng">Tính năng</a> ·
     <a href="#-bắt-đầu">Bắt đầu</a> ·
@@ -61,18 +55,18 @@
 
 ## ✨ Tính năng
 
-| Nhóm | Chức năng |
-| --- | --- |
-| 💰 **Lương & thuế** | Chuyển đổi **Gross ↔ Net** với trạng thái nghiệm rõ ràng (`EXACT`, `APPROXIMATE`, `MULTIPLE_SOLUTIONS`, `UNREACHABLE`), 3 chế độ khấu trừ, biểu thuế lũy tiến 5 bậc (2026) và 7 bậc (2025), làm tròn nhất quán từng bậc |
-| 🏥 **Bảo hiểm & doanh nghiệp** | BHXH, BHYT, BHTN, TNLĐ-BNN, kinh phí công đoàn; căn cứ đóng tự động gồm lương + phụ cấp thường xuyên; tùy chỉnh tỷ lệ/trần và tính chi phí doanh nghiệp |
-| 📅 **Quyết toán năm** | Bảng 12 tháng, **nhiều nguồn thu nhập** (gộp hoặc tách theo Điều 51), tháng-người phụ thuộc, giảm trừ y tế/giáo dục, thuế nước ngoài, phân biệt **nghĩa vụ thuế** với **số đã khấu trừ** |
-| 📊 **So sánh kịch bản** | Lưu nhiều offer, so sánh Gross/Net/thuế/chi phí DN, đối chiếu chính sách 2025 và 2026 |
-| 🧾 **Thu nhập khác** | Chứng khoán, bất động sản, đầu tư vốn, quỹ, trúng thưởng, thừa kế/quà tặng, bản quyền, nhượng quyền — theo mốc trước/sau 01/07/2026 |
-| 🛠️ **Tiện ích lao động** | Lương theo ngày công & giờ, tăng ca/làm đêm (chuyển sang bảng lương **không cộng trùng**), trợ cấp thất nghiệp theo năm chính sách |
-| 📋 **Bảng lương hàng loạt** | Dán hoặc **kéo thả CSV/TSV**, tối đa 500 nhân sự, 6 cột (có phụ cấp thường xuyên), lọc theo mã, cảnh báo từng dòng, xuất CSV |
-| 🎛️ **Trải nghiệm V4** | Chế độ Cơ bản/Chuyên gia, mật độ Gọn/Thoáng, thanh công cụ thích ứng + action sheet trên màn hình nhỏ, trợ giúp ngữ cảnh, **hoàn tác/làm lại**, Command Palette, onboarding, deep link `#salary/#annual/...`, dark mode, lưu phiên tự động |
-| 🧾 **Calculation Inspector** | Receipt tóm tắt engine, policy version, kỳ tính, các bước và công thức Net; sao chép nhanh để đối chiếu |
-| 📚 **Chính sách** | Bảng tham số theo năm, cách tính và danh mục nguồn pháp lý có liên kết |
+| Nhóm                           | Chức năng                                                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 💰 **Lương & thuế**            | Chuyển đổi **Gross ↔ Net** với trạng thái nghiệm rõ ràng (`EXACT`, `APPROXIMATE`, `MULTIPLE_SOLUTIONS`, `UNREACHABLE`), 3 chế độ khấu trừ, biểu thuế lũy tiến 5 bậc (2026) và 7 bậc (2025), làm tròn nhất quán từng bậc                    |
+| 🏥 **Bảo hiểm & doanh nghiệp** | BHXH, BHYT, BHTN, TNLĐ-BNN, kinh phí công đoàn; căn cứ đóng tự động gồm lương + phụ cấp thường xuyên; tùy chỉnh tỷ lệ/trần và tính chi phí doanh nghiệp                                                                                    |
+| 📅 **Quyết toán năm**          | Bảng 12 tháng, **nhiều nguồn thu nhập** (gộp hoặc tách theo Điều 51), tháng-người phụ thuộc, giảm trừ y tế/giáo dục, thuế nước ngoài, phân biệt **nghĩa vụ thuế** với **số đã khấu trừ**                                                   |
+| 📊 **So sánh kịch bản**        | Lưu nhiều offer, so sánh Gross/Net/thuế/chi phí DN, đối chiếu chính sách 2025 và 2026                                                                                                                                                      |
+| 🧾 **Thu nhập khác**           | Chứng khoán, bất động sản, đầu tư vốn, quỹ, trúng thưởng, thừa kế/quà tặng, bản quyền, nhượng quyền — theo mốc trước/sau 01/07/2026                                                                                                        |
+| 🛠️ **Tiện ích lao động**       | Lương theo ngày công & giờ, tăng ca/làm đêm (chuyển sang bảng lương **không cộng trùng**), trợ cấp thất nghiệp theo năm chính sách                                                                                                         |
+| 📋 **Bảng lương hàng loạt**    | Dán hoặc **kéo thả CSV/TSV**, tối đa 500 nhân sự, 6 cột (có phụ cấp thường xuyên), lọc theo mã, cảnh báo từng dòng, xuất CSV                                                                                                               |
+| 🎛️ **Trải nghiệm V4**          | Chế độ Cơ bản/Chuyên gia, mật độ Gọn/Thoáng, thanh công cụ thích ứng + action sheet trên màn hình nhỏ, trợ giúp ngữ cảnh, **hoàn tác/làm lại**, Command Palette, onboarding, deep link `#salary/#annual/...`, dark mode, lưu phiên tự động |
+| 🧾 **Calculation Inspector**   | Receipt tóm tắt engine, policy version, kỳ tính, các bước và công thức Net; sao chép nhanh để đối chiếu                                                                                                                                    |
+| 📚 **Chính sách**              | Bảng tham số theo năm, cách tính và danh mục nguồn pháp lý có liên kết                                                                                                                                                                     |
 
 ## 🚀 Bắt đầu
 
@@ -120,28 +114,28 @@ Không cần `npm install`, không cần build. Chỉ cần một trình duyệt
 
 ## ⌨️ Phím tắt
 
-| Phím | Thao tác |
-| --- | --- |
-| <kbd>Ctrl</kbd> + <kbd>K</kbd> | Mở Command Palette (tìm chức năng, trường dữ liệu, chính sách) |
-| <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Hoàn tác |
-| <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Làm lại |
-| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Lưu kịch bản hiện tại |
-| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> | Di chuyển và chọn trong Command Palette |
-| <kbd>Esc</kbd> | Đóng hộp thoại |
+| Phím                                       | Thao tác                                                       |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| <kbd>Ctrl</kbd> + <kbd>K</kbd>             | Mở Command Palette (tìm chức năng, trường dữ liệu, chính sách) |
+| <kbd>Ctrl</kbd> + <kbd>Z</kbd>             | Hoàn tác                                                       |
+| <kbd>Ctrl</kbd> + <kbd>Y</kbd>             | Làm lại                                                        |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd>             | Lưu kịch bản hiện tại                                          |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> | Di chuyển và chọn trong Command Palette                        |
+| <kbd>Esc</kbd>                             | Đóng hộp thoại                                                 |
 
 > Trên macOS, dùng <kbd>⌘</kbd> thay cho <kbd>Ctrl</kbd>.
 
 ## 📌 Thông số chính sách
 
-| Thông số | 2025 | 2026 |
-| --- | ---: | ---: |
-| Giảm trừ bản thân | 11 triệu/tháng | 15,5 triệu/tháng |
-| Người phụ thuộc | 4,4 triệu/tháng | 6,2 triệu/tháng |
-| Biểu thuế lũy tiến | 7 bậc | 5 bậc |
-| Trần BHXH / BHYT | 46,8 triệu | 46,8 / 50,6 triệu |
-| Ngưỡng khấu trừ 10% | từ 2 triệu/lần | 2 triệu → 5 triệu từ 01/07/2026 |
-| Hưu trí đủ điều kiện | 1 triệu/tháng | 3 triệu/tháng |
-| Giảm trừ y tế / giáo dục | — | 23 / 24 triệu/năm |
+| Thông số                 |            2025 |                            2026 |
+| ------------------------ | --------------: | ------------------------------: |
+| Giảm trừ bản thân        |  11 triệu/tháng |                15,5 triệu/tháng |
+| Người phụ thuộc          | 4,4 triệu/tháng |                 6,2 triệu/tháng |
+| Biểu thuế lũy tiến       |           7 bậc |                           5 bậc |
+| Trần BHXH / BHYT         |      46,8 triệu |               46,8 / 50,6 triệu |
+| Ngưỡng khấu trừ 10%      |  từ 2 triệu/lần | 2 triệu → 5 triệu từ 01/07/2026 |
+| Hưu trí đủ điều kiện     |   1 triệu/tháng |                   3 triệu/tháng |
+| Giảm trừ y tế / giáo dục |               — |               23 / 24 triệu/năm |
 
 > [!IMPORTANT]
 > Trần bảo hiểm, ngưỡng khấu trừ và một số giảm trừ thay đổi từ **01/07/2026**. Ứng dụng tự chọn thông số theo kỳ tính và hiển thị nguồn tham chiếu trong tab **Chính sách**.
@@ -167,13 +161,13 @@ vntax/
 
 ## 🛠️ Công nghệ
 
-| Thành phần | Lựa chọn |
-| --- | --- |
-| Giao diện | HTML5 + CSS thuần (Grid, Flexbox, CSS variables) |
-| Logic | Vanilla JavaScript (ES2020+), policy registry có phiên bản, không framework |
-| Lưu trữ | `localStorage` + JSON import/export (schema v2, tương thích v1) |
-| Xuất dữ liệu | CSV (Blob), Print / PDF bằng `window.print()` |
-| Font | System font stack tối ưu tiếng Việt, không tải web font |
+| Thành phần   | Lựa chọn                                                                    |
+| ------------ | --------------------------------------------------------------------------- |
+| Giao diện    | HTML5 + CSS thuần (Grid, Flexbox, CSS variables)                            |
+| Logic        | Vanilla JavaScript (ES2020+), policy registry có phiên bản, không framework |
+| Lưu trữ      | `localStorage` + JSON import/export (schema v2, tương thích v1)             |
+| Xuất dữ liệu | CSV (Blob), Print / PDF bằng `window.print()`                               |
+| Font         | System font stack tối ưu tiếng Việt, không tải web font                     |
 
 ## 🗺️ Định hướng
 
